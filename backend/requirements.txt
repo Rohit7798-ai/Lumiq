@@ -1,0 +1,32 @@
+# Core API framework
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+pydantic==2.7.1
+
+# Data science stack
+pandas==2.2.2
+numpy>=1.26.0
+scipy>=1.13.0
+matplotlib==3.9.0
+seaborn>=0.13.2
+plotly>=5.22.0
+
+# LLM / AI
+openai>=1.30.0
+langchain-core>=0.2.0
+langchain-openai>=0.1.8
+langgraph>=0.2.0
+
+# Swarm additions
+scikit-learn>=1.5.0
+statsmodels>=0.14.0
+openpyxl>=3.1.0
+websockets>=12.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Export feature
+nbformat>=5.9.0
+reportlab>=4.1.0

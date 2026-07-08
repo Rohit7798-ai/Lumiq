@@ -1,0 +1,190 @@
+/* AnalysisDashboard.css — Premium Dashboard Animations & Effects */
+
+/* ── KPI Counter Roll Animation ────────────────────────────────────────── */
+@keyframes counterRoll {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardEntrance {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  0% { opacity: 0; transform: translateX(20px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  0% { opacity: 0; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ── Dashboard container ───────────────────────────────────────────────── */
+.analysis-dashboard {
+  --dash-blue: #3b82f6;      /* desaturated categorical blue */
+  --dash-purple: #8b5cf6;    /* desaturated categorical violet */
+  --dash-emerald: #10b981;   /* desaturated categorical emerald */
+  --dash-pink: #d946ef;
+  --dash-amber: #f59e0b;     /* desaturated categorical amber */
+  --dash-red: #ef4444;       /* desaturated categorical red */
+  --dash-indigo: #2563eb;    /* signature blue */
+  --dash-teal: #60a5fa;      /* signature blue light */
+}
+
+/* ── Animated card entrances ───────────────────────────────────────────── */
+.dash-kpi-card {
+  animation: cardEntrance 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.dash-kpi-card:nth-child(1) { animation-delay: 0.05s; }
+.dash-kpi-card:nth-child(2) { animation-delay: 0.1s; }
+.dash-kpi-card:nth-child(3) { animation-delay: 0.15s; }
+.dash-kpi-card:nth-child(4) { animation-delay: 0.2s; }
+.dash-kpi-card:nth-child(5) { animation-delay: 0.25s; }
+.dash-kpi-card:nth-child(6) { animation-delay: 0.3s; }
+
+.dash-section-enter {
+  animation: slideInUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.dash-section-enter:nth-child(1) { animation-delay: 0.1s; }
+.dash-section-enter:nth-child(2) { animation-delay: 0.2s; }
+.dash-section-enter:nth-child(3) { animation-delay: 0.3s; }
+.dash-section-enter:nth-child(4) { animation-delay: 0.4s; }
+
+.dash-insight-card {
+  animation: slideInRight 0.4s ease-out forwards;
+  opacity: 0;
+}
+
+.dash-insight-card:nth-child(1) { animation-delay: 0.05s; }
+.dash-insight-card:nth-child(2) { animation-delay: 0.1s; }
+.dash-insight-card:nth-child(3) { animation-delay: 0.15s; }
+.dash-insight-card:nth-child(4) { animation-delay: 0.2s; }
+
+/* ── KPI value counter ─────────────────────────────────────────────────── */
+.dash-kpi-value {
+  animation: counterRoll 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+/* ── Trend indicators ──────────────────────────────────────────────────── */
+.dash-trend-up {
+  color: #10b981;
+}
+
+.dash-trend-down {
+  color: #ef4444;
+}
+
+.dash-trend-stable {
+  color: #71717a;
+}
+
+/* ── Severity badges ───────────────────────────────────────────────────── */
+.dash-severity-high {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+.dash-severity-medium {
+  background: rgba(245, 158, 11, 0.08);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.15);
+}
+
+.dash-severity-low {
+  background: rgba(16, 185, 129, 0.08);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.theme-dark .dash-severity-high {
+  background: rgba(248, 113, 113, 0.1);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.2);
+}
+
+.theme-dark .dash-severity-medium {
+  background: rgba(251, 191, 36, 0.1);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.2);
+}
+
+.theme-dark .dash-severity-low {
+  background: rgba(52, 211, 153, 0.1);
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.2);
+}
+
+/* ── Category badges ───────────────────────────────────────────────────── */
+.dash-cat-trend { background: rgba(37, 99, 235, 0.08); color: #2563eb; border: 1px solid rgba(37, 99, 235, 0.15); }
+.dash-cat-anomaly { background: rgba(245, 158, 11, 0.08); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.15); }
+.dash-cat-opportunity { background: rgba(16, 185, 129, 0.08); color: #059669; border: 1px solid rgba(16, 185, 129, 0.15); }
+.dash-cat-risk { background: rgba(239, 68, 68, 0.08); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.15); }
+.dash-cat-correlation { background: rgba(139, 92, 246, 0.08); color: #7c3aed; border: 1px solid rgba(139, 92, 246, 0.15); }
+
+.theme-dark .dash-cat-trend { background: rgba(96, 165, 250, 0.1); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.2); }
+.theme-dark .dash-cat-anomaly { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.2); }
+.theme-dark .dash-cat-opportunity { background: rgba(52, 211, 153, 0.1); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.2); }
+.theme-dark .dash-cat-risk { background: rgba(248, 113, 113, 0.1); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.2); }
+.theme-dark .dash-cat-correlation { background: rgba(167, 139, 250, 0.1); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.2); }
+
+/* ── Custom scrollbar for dashboard ────────────────────────────────────── */
+.dash-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dash-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 3px;
+}
+
+.dash-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 3px;
+}
+
+.dash-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.theme-dark .dash-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.theme-dark .dash-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* ── Print styles ──────────────────────────────────────────────────────── */
+@media print {
+  .analysis-dashboard {
+    background: white !important;
+    color: black !important;
+  }
+
+  .dash-widget {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .dash-kpi-card,
+  .dash-section-enter,
+  .dash-insight-card,
+  .dash-kpi-value {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

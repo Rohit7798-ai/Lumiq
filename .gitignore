@@ -1,0 +1,29 @@
+# Python env and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+.venv-codex/
+uploads/test_temp/
+uploads/*
+!uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Environment variables
+backend/.env
+.env
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node files
+node_modules/
+.next/
+dist/
+build/
