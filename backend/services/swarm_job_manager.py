@@ -11,9 +11,8 @@ Manages swarm analysis jobs:
 import asyncio
 import logging
 import os
-import shutil
 import time
-from typing import Any, Callable, Coroutine, Dict, List, Optional, Set
+from typing import Any
 
 from services.swarm_graph import run_swarm_pipeline
 from services.swarm_models import SwarmJob, SwarmLogEntry, SwarmWSMessage
@@ -21,11 +20,11 @@ from services.swarm_models import SwarmJob, SwarmLogEntry, SwarmWSMessage
 logger = logging.getLogger("julius.swarm.jobs")
 
 # ── In-memory job store ──────────────────────────────────────────────
-_jobs: Dict[str, SwarmJob] = {}
+_jobs: dict[str, SwarmJob] = {}
 
 # ── WebSocket connections per job ────────────────────────────────────
 # Maps job_id → set of asyncio.Queue (one per connected WebSocket client)
-_ws_subscribers: Dict[str, Set[asyncio.Queue]] = {}
+_ws_subscribers: dict[str, set[asyncio.Queue]] = {}
 
 # ── Cleanup constants ────────────────────────────────────────────────
 JOB_TTL_SECONDS = 86400  # 24 hours
@@ -36,11 +35,12 @@ CLEANUP_INTERVAL_SECONDS = 3600  # Run cleanup every hour
 # Job CRUD
 # ═══════════════════════════════════════════════════════════════════════
 
+
 def create_job(
     user_query: str,
     data_source_path: str,
     data_source_type: str = "csv",
-    options: Optional[Dict[str, Any]] = None,
+    options: dict[str, Any] | None = None,
 ) -> SwarmJob:
     """Create a new swarm analysis job."""
     job = SwarmJob(
@@ -54,20 +54,20 @@ def create_job(
     return job
 
 
-def get_job(job_id: str) -> Optional[SwarmJob]:
+def get_job(job_id: str) -> SwarmJob | None:
     """Get a job by ID."""
     return _jobs.get(job_id)
 
 
 def update_job(
     job_id: str,
-    status: Optional[str] = None,
-    current_agent: Optional[str] = None,
-    progress: Optional[int] = None,
-    log_entry: Optional[SwarmLogEntry] = None,
-    result: Optional[Dict[str, Any]] = None,
-    error: Optional[str] = None,
-) -> Optional[SwarmJob]:
+    status: str | None = None,
+    current_agent: str | None = None,
+    progress: int | None = None,
+    log_entry: SwarmLogEntry | None = None,
+    result: dict[str, Any] | None = None,
+    error: str | None = None,
+) -> SwarmJob | None:
     """Update job fields. Returns updated job or None if not found."""
     job = _jobs.get(job_id)
     if not job:
@@ -92,7 +92,7 @@ def update_job(
     return job
 
 
-def list_jobs(limit: int = 50) -> List[SwarmJob]:
+def list_jobs(limit: int = 50) -> list[SwarmJob]:
     """List recent jobs, most recent first."""
     sorted_jobs = sorted(_jobs.values(), key=lambda j: j.created_at, reverse=True)
     return sorted_jobs[:limit]
@@ -102,13 +102,16 @@ def list_jobs(limit: int = 50) -> List[SwarmJob]:
 # WebSocket Broadcasting
 # ═══════════════════════════════════════════════════════════════════════
 
+
 def subscribe_ws(job_id: str) -> asyncio.Queue:
     """Subscribe a WebSocket client to job updates. Returns a Queue to read from."""
     if job_id not in _ws_subscribers:
         _ws_subscribers[job_id] = set()
     queue: asyncio.Queue = asyncio.Queue(maxsize=100)
     _ws_subscribers[job_id].add(queue)
-    logger.info(f"📡 WS subscriber added for job {job_id} (total: {len(_ws_subscribers[job_id])})")
+    logger.info(
+        f"📡 WS subscriber added for job {job_id} (total: {len(_ws_subscribers[job_id])})"
+    )
     return queue
 
 
@@ -141,6 +144,7 @@ async def broadcast_ws(job_id: str, message: SwarmWSMessage) -> None:
 # Pipeline Execution (Background Task)
 # ═══════════════════════════════════════════════════════════════════════
 
+
 async def run_job(job_id: str) -> None:
     """Run the swarm pipeline for a job as a background task.
 
@@ -153,13 +157,16 @@ async def run_job(job_id: str) -> None:
 
     # Mark as running
     update_job(job_id, status="running", current_agent="router_agent", progress=5)
-    await broadcast_ws(job_id, SwarmWSMessage(
-        agent="system",
-        action="pipeline_started",
-        message="🚀 Swarm pipeline starting...",
-        progress=5,
-        status="running",
-    ))
+    await broadcast_ws(
+        job_id,
+        SwarmWSMessage(
+            agent="system",
+            action="pipeline_started",
+            message="🚀 Swarm pipeline starting...",
+            progress=5,
+            status="running",
+        ),
+    )
 
     # ── State update callback for real-time broadcasting ─────────────
     async def on_state_update(node_name: str, state_update: dict, full_state: dict):
@@ -178,16 +185,21 @@ async def run_job(job_id: str) -> None:
             message=message,
             progress=progress,
         )
-        update_job(job_id, current_agent=agent_name, progress=progress, log_entry=log_entry)
+        update_job(
+            job_id, current_agent=agent_name, progress=progress, log_entry=log_entry
+        )
 
         # Broadcast to WebSocket subscribers
-        await broadcast_ws(job_id, SwarmWSMessage(
-            agent=agent_name,
-            action=latest_log.get("action", "processing"),
-            message=message,
-            progress=progress,
-            status="running",
-        ))
+        await broadcast_ws(
+            job_id,
+            SwarmWSMessage(
+                agent=agent_name,
+                action=latest_log.get("action", "processing"),
+                message=message,
+                progress=progress,
+                status="running",
+            ),
+        )
 
     # ── Run the pipeline ─────────────────────────────────────────────
     try:
@@ -208,13 +220,16 @@ async def run_job(job_id: str) -> None:
                 progress=100,
                 error=final_state["error"],
             )
-            await broadcast_ws(job_id, SwarmWSMessage(
-                agent="system",
-                action="pipeline_failed",
-                message=f"❌ Pipeline failed: {final_state['error']}",
-                progress=100,
-                status="failed",
-            ))
+            await broadcast_ws(
+                job_id,
+                SwarmWSMessage(
+                    agent="system",
+                    action="pipeline_failed",
+                    message=f"❌ Pipeline failed: {final_state['error']}",
+                    progress=100,
+                    status="failed",
+                ),
+            )
         else:
             dashboard_config = final_state.get("dashboard_config", {})
             charts = final_state.get("charts", [])
@@ -233,29 +248,36 @@ async def run_job(job_id: str) -> None:
                 result=result,
                 current_agent="done",
             )
-            await broadcast_ws(job_id, SwarmWSMessage(
-                agent="system",
-                action="pipeline_completed",
-                message="🎉 Dashboard ready!",
-                progress=100,
-                status="completed",
-            ))
+            await broadcast_ws(
+                job_id,
+                SwarmWSMessage(
+                    agent="system",
+                    action="pipeline_completed",
+                    message="🎉 Dashboard ready!",
+                    progress=100,
+                    status="completed",
+                ),
+            )
 
     except Exception as e:
         logger.error(f"💥 Job {job_id} crashed: {e}")
         update_job(job_id, status="failed", error=str(e), progress=100)
-        await broadcast_ws(job_id, SwarmWSMessage(
-            agent="system",
-            action="pipeline_error",
-            message=f"💥 Unexpected error: {str(e)}",
-            progress=100,
-            status="failed",
-        ))
+        await broadcast_ws(
+            job_id,
+            SwarmWSMessage(
+                agent="system",
+                action="pipeline_error",
+                message=f"💥 Unexpected error: {e!s}",
+                progress=100,
+                status="failed",
+            ),
+        )
 
 
 # ═══════════════════════════════════════════════════════════════════════
 # Cleanup Background Task
 # ═══════════════════════════════════════════════════════════════════════
+
 
 async def cleanup_old_jobs() -> None:
     """Remove jobs and temp files older than 24 hours. Run periodically."""
@@ -273,7 +295,9 @@ async def cleanup_old_jobs() -> None:
             job = _jobs.pop(job_id, None)
             if job:
                 # Clean up temp files
-                cleaned_path = os.path.join("uploads", "cleaned", f"cleaned_{job_id}.csv")
+                cleaned_path = os.path.join(
+                    "uploads", "cleaned", f"cleaned_{job_id}.csv"
+                )
                 if os.path.exists(cleaned_path):
                     try:
                         os.remove(cleaned_path)

@@ -1,13 +1,15 @@
-import pytest
 import os
 import tempfile
-import pandas as pd
 from unittest.mock import AsyncMock, MagicMock, patch
-from services.langgraph_agent import agent_graph
+
+import pandas as pd
+import pytest
 from services.dashboard_agent import dashboard_agent_graph
+from services.langgraph_agent import agent_graph
 
 # Mock API Key to bypass environment check
 os.environ["NVIDIA_NIM_API_KEY"] = "dummy_key_for_testing"
+
 
 # Helper to create temporary CSV files
 def create_temp_csv(data: dict) -> str:
@@ -19,13 +21,11 @@ def create_temp_csv(data: dict) -> str:
     temp_file.close()
     return temp_file.name
 
+
 @pytest.mark.asyncio
 async def test_langgraph_correction_loop():
     """Test that langgraph_agent successfully retries on error and self-corrects."""
-    data_path = create_temp_csv({
-        "Name": ["Alice", "Bob"],
-        "Score": [88, 95]
-    })
+    data_path = create_temp_csv({"Name": ["Alice", "Bob"], "Score": [88, 95]})
 
     # Sequential LLM calls:
     # 1. First code generation (will fail because of a syntax error)
@@ -34,7 +34,9 @@ async def test_langgraph_correction_loop():
         # Call 1: Generate bad code (missing closing quote/brace or invalid pandas code)
         MagicMock(content="result = {'type': 'text', 'narrative': 'Broken code..."),
         # Call 2: Generate corrected code
-        MagicMock(content="result = {'type': 'text', 'narrative': 'Fixed code!', 'data': df['Score'].mean()}"),
+        MagicMock(
+            content="result = {'type': 'text', 'narrative': 'Fixed code!', 'data': df['Score'].mean()}"
+        ),
     ]
 
     mock_llm = MagicMock()
@@ -49,11 +51,11 @@ async def test_langgraph_correction_loop():
             "result": None,
             "error": None,
             "output_type": None,
-            "attempts": 0
+            "attempts": 0,
         }
-        
+
         final_state = await agent_graph.ainvoke(initial_state)
-        
+
         assert final_state["error"] is None
         assert final_state["attempts"] == 2
         assert final_state["result"]["data"] == 91.5
@@ -66,17 +68,16 @@ async def test_langgraph_correction_loop():
 @pytest.mark.asyncio
 async def test_dashboard_correction_loop():
     """Test that dashboard_agent successfully retries on error and self-corrects."""
-    data_path = create_temp_csv({
-        "Name": ["Alice", "Bob"],
-        "Score": [88, 95]
-    })
+    data_path = create_temp_csv({"Name": ["Alice", "Bob"], "Score": [88, 95]})
 
     # Sequential LLM calls:
     # 1. First code generation (fails)
     # 2. Second code generation (succeeds)
     mock_responses = [
         MagicMock(content="result = {'type': 'text', 'narrative': 'Broken..."),
-        MagicMock(content="result = {'type': 'text', 'narrative': 'Fixed!', 'data': df['Score'].max(), 'action': None, 'suggested_questions': ['q1', 'q2', 'q3']}"),
+        MagicMock(
+            content="result = {'type': 'text', 'narrative': 'Fixed!', 'data': df['Score'].max(), 'action': None, 'suggested_questions': ['q1', 'q2', 'q3']}"
+        ),
     ]
 
     mock_llm = MagicMock()
@@ -93,11 +94,11 @@ async def test_dashboard_correction_loop():
             "result": None,
             "error": None,
             "output_type": None,
-            "attempts": 0
+            "attempts": 0,
         }
-        
+
         final_state = await dashboard_agent_graph.ainvoke(initial_state)
-        
+
         assert final_state["error"] is None
         assert final_state["attempts"] == 2
         assert final_state["result"]["data"] == 95

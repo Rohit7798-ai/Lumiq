@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -10,11 +10,14 @@
   --accent: #2563eb;
   --accent-rgb: 37, 99, 235;
 
-  --font-geist-sans: "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-geist-mono: "Geist Mono", SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  --font-geist-sans:
+    "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  --font-geist-mono:
+    "Geist Mono", SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
   --font-hanken-grotesk: "Hanken Grotesk", sans-serif;
   --font-jetbrains-mono: "JetBrains Mono", monospace;
-  
+
   --background: var(--bg);
   --foreground: var(--text-primary);
   --color-primary: var(--text-primary);
@@ -29,7 +32,7 @@
   --text-secondary: #a1a1aa;
   --accent: #60a5fa;
   --accent-rgb: 96, 165, 250;
-  
+
   --background: var(--bg);
   --foreground: var(--text-primary);
 }
@@ -142,7 +145,7 @@ body {
 }
 
 .material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
+  font-family: "Material Symbols Outlined";
   font-weight: normal;
   font-style: normal;
   font-size: 24px;
@@ -153,9 +156,13 @@ body {
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
-  -webkit-font-feature-settings: 'liga';
+  -webkit-font-feature-settings: "liga";
   -webkit-font-smoothing: antialiased;
-  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 300,
+    "GRAD" 0,
+    "opsz" 24;
 }
 
 .drop-zone-active {
@@ -188,12 +195,12 @@ body {
 /* Site-wide Background Grid */
 .grid-bg {
   background-size: 40px 40px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(0, 0, 0, 0.015) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
 }
 .theme-dark .grid-bg {
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
 }
@@ -212,8 +219,12 @@ body {
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -223,10 +234,20 @@ body {
 }
 
 @keyframes scan {
-  0% { top: 0%; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
 }
 
 .animate-scan-line {
@@ -234,13 +255,24 @@ body {
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.5), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--accent-rgb), 0.5),
+    transparent
+  );
   animation: scan 2s ease-in-out infinite;
 }
 
 @keyframes pulse-ring {
-  0% { transform: scale(0.9); opacity: 0.8; }
-  100% { transform: scale(1.35); opacity: 0; }
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
 }
 
 .animate-pulse-ring-custom {
@@ -248,8 +280,13 @@ body {
 }
 
 @keyframes shine {
-  0% { left: -120%; }
-  45%, 100% { left: 120%; }
+  0% {
+    left: -120%;
+  }
+  45%,
+  100% {
+    left: 120%;
+  }
 }
 
 .btn-shine {
@@ -264,14 +301,23 @@ body {
   left: -120%;
   width: 40px;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
   transform: skewX(-25deg);
   animation: shine 3.5s ease-in-out infinite;
 }
 
 @keyframes shimmer-sweep {
-  0% { transform: translateX(-150%) skewX(-20deg); }
-  100% { transform: translateX(150%) skewX(-20deg); }
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(150%) skewX(-20deg);
+  }
 }
 
 .animate-shimmer-sweep {
@@ -284,27 +330,46 @@ body {
   position: absolute;
   inset: 0;
   transform: translateX(-150%) skewX(-20deg);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
   animation: shimmer-sweep 3s ease-in-out infinite;
 }
 
 .card-lift-hover {
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .card-lift-hover:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.04), 0 0 1px 1px var(--border);
+  box-shadow:
+    0 8px 24px -8px rgba(0, 0, 0, 0.04),
+    0 0 1px 1px var(--border);
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-10px) scale(1.01); }
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.01);
+  }
 }
 
 @keyframes float-reverse {
-  0%, 100% { transform: translateY(0px) scale(1.01); }
-  50% { transform: translateY(10px) scale(1); }
+  0%,
+  100% {
+    transform: translateY(0px) scale(1.01);
+  }
+  50% {
+    transform: translateY(10px) scale(1);
+  }
 }
 
 .animate-float-slow {
@@ -316,8 +381,12 @@ body {
 }
 
 @keyframes slow-spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-slow-spin {
@@ -385,7 +454,8 @@ body {
    ═══════════════════════════════════════════════════════════════════ */
 
 @keyframes agent-pulse {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.3);
   }
   50% {
@@ -399,12 +469,16 @@ body {
 
 /* Progress bar shimmer */
 @keyframes progress-shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 .animate-progress-shimmer::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(

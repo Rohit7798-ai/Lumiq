@@ -112,22 +112,88 @@ interface AnalysisDashboardProps {
 }
 
 // ── Helpers ─────────────────────────────────────────────────────────────
-const KPI_COLOR_MAP_DARK: Record<string, { bg: string; border: string; text: string; glow: string }> = {
-  blue:    { bg: "bg-[#141416]", border: "border-zinc-800", text: "text-zinc-400", glow: "" },
-  emerald: { bg: "bg-[#141416]", border: "border-zinc-800", text: "text-zinc-400", glow: "" },
-  purple:  { bg: "bg-[#141416]", border: "border-zinc-800", text: "text-zinc-400", glow: "" },
-  amber:   { bg: "bg-[#141416]", border: "border-zinc-800", text: "text-zinc-400", glow: "" },
-  pink:    { bg: "bg-[#141416]", border: "border-zinc-800", text: "text-zinc-400", glow: "" },
-  red:     { bg: "bg-[#141416]", border: "border-zinc-800", text: "text-zinc-400", glow: "" },
+const KPI_COLOR_MAP_DARK: Record<
+  string,
+  { bg: string; border: string; text: string; glow: string }
+> = {
+  blue: {
+    bg: "bg-[#141416]",
+    border: "border-zinc-800",
+    text: "text-zinc-400",
+    glow: "",
+  },
+  emerald: {
+    bg: "bg-[#141416]",
+    border: "border-zinc-800",
+    text: "text-zinc-400",
+    glow: "",
+  },
+  purple: {
+    bg: "bg-[#141416]",
+    border: "border-zinc-800",
+    text: "text-zinc-400",
+    glow: "",
+  },
+  amber: {
+    bg: "bg-[#141416]",
+    border: "border-zinc-800",
+    text: "text-zinc-400",
+    glow: "",
+  },
+  pink: {
+    bg: "bg-[#141416]",
+    border: "border-zinc-800",
+    text: "text-zinc-400",
+    glow: "",
+  },
+  red: {
+    bg: "bg-[#141416]",
+    border: "border-zinc-800",
+    text: "text-zinc-400",
+    glow: "",
+  },
 };
 
-const KPI_COLOR_MAP_LIGHT: Record<string, { bg: string; border: string; text: string; glow: string }> = {
-  blue:    { bg: "bg-white", border: "border-zinc-200", text: "text-zinc-500", glow: "shadow-sm" },
-  emerald: { bg: "bg-white", border: "border-zinc-200", text: "text-zinc-500", glow: "shadow-sm" },
-  purple:  { bg: "bg-white", border: "border-zinc-200", text: "text-zinc-500", glow: "shadow-sm" },
-  amber:   { bg: "bg-white", border: "border-zinc-200", text: "text-zinc-500", glow: "shadow-sm" },
-  pink:    { bg: "bg-white", border: "border-zinc-200", text: "text-zinc-500", glow: "shadow-sm" },
-  red:     { bg: "bg-white", border: "border-zinc-200", text: "text-zinc-500", glow: "shadow-sm" },
+const KPI_COLOR_MAP_LIGHT: Record<
+  string,
+  { bg: string; border: string; text: string; glow: string }
+> = {
+  blue: {
+    bg: "bg-white",
+    border: "border-zinc-200",
+    text: "text-zinc-500",
+    glow: "shadow-sm",
+  },
+  emerald: {
+    bg: "bg-white",
+    border: "border-zinc-200",
+    text: "text-zinc-500",
+    glow: "shadow-sm",
+  },
+  purple: {
+    bg: "bg-white",
+    border: "border-zinc-200",
+    text: "text-zinc-500",
+    glow: "shadow-sm",
+  },
+  amber: {
+    bg: "bg-white",
+    border: "border-zinc-200",
+    text: "text-zinc-500",
+    glow: "shadow-sm",
+  },
+  pink: {
+    bg: "bg-white",
+    border: "border-zinc-200",
+    text: "text-zinc-500",
+    glow: "shadow-sm",
+  },
+  red: {
+    bg: "bg-white",
+    border: "border-zinc-200",
+    text: "text-zinc-500",
+    glow: "shadow-sm",
+  },
 };
 
 const COL_SPAN_MAP: Record<number, string> = {
@@ -146,10 +212,10 @@ const COL_SPAN_MAP: Record<number, string> = {
 };
 
 const CATEGORY_ICON: Record<string, React.ReactNode> = {
-  trend:       <Activity size={14} />,
-  anomaly:     <AlertTriangle size={14} />,
+  trend: <Activity size={14} />,
+  anomaly: <AlertTriangle size={14} />,
   opportunity: <Rocket size={14} />,
-  risk:        <Shield size={14} />,
+  risk: <Shield size={14} />,
   correlation: <Layers size={14} />,
 };
 
@@ -158,19 +224,31 @@ const getKpiGridClass = (count: number) => {
   if (count === 2) return "grid-cols-1 sm:grid-cols-2";
   if (count === 3) return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
   if (count === 4) return "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4";
-  if (count === 5) return "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5";
+  if (count === 5)
+    return "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5";
   return "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6";
 };
 
 // ── Component ───────────────────────────────────────────────────────────
-export default function AnalysisDashboard({ data, filename, onClose }: AnalysisDashboardProps) {
+export default function AnalysisDashboard({
+  data,
+  filename,
+  onClose,
+}: AnalysisDashboardProps) {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [expandedInsight, setExpandedInsight] = useState<number | null>(null);
-  const [activeFilters, setActiveFilters] = useState<Record<string, string>>({});
-  const [collapsedSections, setCollapsedSections] = useState<Set<string>>(new Set());
-  const [drillDownWidget, setDrillDownWidget] = useState<DashboardWidget | null>(null);
+  const [activeFilters, setActiveFilters] = useState<Record<string, string>>(
+    {},
+  );
+  const [collapsedSections, setCollapsedSections] = useState<Set<string>>(
+    new Set(),
+  );
+  const [drillDownWidget, setDrillDownWidget] =
+    useState<DashboardWidget | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedNarratives, setExpandedNarratives] = useState<Record<string, boolean>>({});
+  const [expandedNarratives, setExpandedNarratives] = useState<
+    Record<string, boolean>
+  >({});
   const [showExportMenu, setShowExportMenu] = useState(false);
   const dashRef = useRef<HTMLDivElement>(null);
   const exportMenuRef = useRef<HTMLDivElement>(null);
@@ -178,7 +256,10 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
   // Click outside menu listener
   React.useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (exportMenuRef.current && !exportMenuRef.current.contains(event.target as Node)) {
+      if (
+        exportMenuRef.current &&
+        !exportMenuRef.current.contains(event.target as Node)
+      ) {
         setShowExportMenu(false);
       }
     }
@@ -189,16 +270,28 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
   // Color scheme helper
   const c = isDarkMode
     ? {
-        bg: "bg-zinc-950", bgCard: "bg-[#141416] border border-zinc-800", bgPanel: "bg-zinc-950 border border-zinc-800 shadow-sm",
-        border: "border-zinc-800", borderHover: "hover:border-zinc-700",
-        text: "text-zinc-50", textSub: "text-zinc-400", textMuted: "text-zinc-500",
-        input: "bg-zinc-900 border-zinc-800 text-white rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-blue-600/20 focus:outline-none transition-all duration-200",
+        bg: "bg-zinc-950",
+        bgCard: "bg-[#141416] border border-zinc-800",
+        bgPanel: "bg-zinc-950 border border-zinc-800 shadow-sm",
+        border: "border-zinc-800",
+        borderHover: "hover:border-zinc-700",
+        text: "text-zinc-50",
+        textSub: "text-zinc-400",
+        textMuted: "text-zinc-500",
+        input:
+          "bg-zinc-900 border-zinc-800 text-white rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-blue-600/20 focus:outline-none transition-all duration-200",
       }
     : {
-        bg: "bg-zinc-50", bgCard: "bg-white border border-zinc-200", bgPanel: "bg-white border border-zinc-200 shadow-sm",
-        border: "border-zinc-200", borderHover: "hover:border-zinc-300 shadow-sm",
-        text: "text-zinc-900", textSub: "text-zinc-650", textMuted: "text-zinc-400",
-        input: "bg-white border-zinc-200 text-zinc-800 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-blue-600/20 focus:outline-none transition-all duration-200 shadow-sm",
+        bg: "bg-zinc-50",
+        bgCard: "bg-white border border-zinc-200",
+        bgPanel: "bg-white border border-zinc-200 shadow-sm",
+        border: "border-zinc-200",
+        borderHover: "hover:border-zinc-300 shadow-sm",
+        text: "text-zinc-900",
+        textSub: "text-zinc-650",
+        textMuted: "text-zinc-400",
+        input:
+          "bg-white border-zinc-200 text-zinc-800 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-blue-600/20 focus:outline-none transition-all duration-200 shadow-sm",
       };
 
   // Filter insights by search
@@ -209,7 +302,7 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
       (ins) =>
         ins.title.toLowerCase().includes(q) ||
         ins.description.toLowerCase().includes(q) ||
-        ins.category.toLowerCase().includes(q)
+        ins.category.toLowerCase().includes(q),
     );
   }, [data.insights, searchQuery]);
 
@@ -252,7 +345,9 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
   };
 
   const handleExportJSON = () => {
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(data, null, 2)], {
+      type: "application/json",
+    });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = `Analysis_Dashboard_${filename.replace(".csv", "")}.json`;
@@ -260,7 +355,10 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
   };
 
   // Render a single widget's chart content
-  const renderWidgetContent = (widget: DashboardWidget, isFullscreen = false) => {
+  const renderWidgetContent = (
+    widget: DashboardWidget,
+    isFullscreen = false,
+  ) => {
     const height = isFullscreen ? "calc(100vh - 300px)" : `${widget.h}px`;
 
     if (widget.type === "chart" && widget.option) {
@@ -290,7 +388,10 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
 
     if (widget.type === "image_chart" && widget.image) {
       return (
-        <div className="flex items-center justify-center p-4" style={{ height }}>
+        <div
+          className="flex items-center justify-center p-4"
+          style={{ height }}
+        >
           <img
             src={`data:image/png;base64,${widget.image}`}
             alt={widget.title}
@@ -300,18 +401,29 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
       );
     }
 
-    if (widget.type === "table" && Array.isArray(widget.data) && widget.data.length > 0) {
+    if (
+      widget.type === "table" &&
+      Array.isArray(widget.data) &&
+      widget.data.length > 0
+    ) {
       const cols = Object.keys(widget.data[0]);
       return (
-        <div className="overflow-auto dash-scroll rounded-xl" style={{ maxHeight: height }}>
+        <div
+          className="overflow-auto dash-scroll rounded-xl"
+          style={{ maxHeight: height }}
+        >
           <table className="w-full text-xs border-collapse">
-            <thead className={`sticky top-0 ${isDarkMode ? "bg-gray-800" : "bg-slate-200"}`}>
+            <thead
+              className={`sticky top-0 ${isDarkMode ? "bg-gray-800" : "bg-slate-200"}`}
+            >
               <tr>
                 {cols.map((col) => (
                   <th
                     key={col}
                     className={`px-3 py-2 text-left font-bold whitespace-nowrap border-b ${
-                      isDarkMode ? "text-gray-400 border-gray-700" : "text-slate-500 border-slate-300"
+                      isDarkMode
+                        ? "text-gray-400 border-gray-700"
+                        : "text-slate-500 border-slate-300"
                     }`}
                   >
                     {col}
@@ -323,13 +435,21 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
               {widget.data.slice(0, 100).map((row: any, i: number) => (
                 <tr
                   key={i}
-                  className={i % 2 === 0 ? (isDarkMode ? "bg-gray-900/30" : "bg-slate-50/50") : ""}
+                  className={
+                    i % 2 === 0
+                      ? isDarkMode
+                        ? "bg-gray-900/30"
+                        : "bg-slate-50/50"
+                      : ""
+                  }
                 >
                   {cols.map((col, j) => (
                     <td
                       key={j}
                       className={`px-3 py-1.5 whitespace-nowrap border-b ${
-                        isDarkMode ? "text-gray-300 border-gray-800/40" : "text-slate-700 border-slate-200"
+                        isDarkMode
+                          ? "text-gray-300 border-gray-800/40"
+                          : "text-slate-700 border-slate-200"
                       }`}
                     >
                       {row[col] === null || row[col] === undefined ? (
@@ -349,9 +469,14 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
 
     // Text / scalar fallback
     return (
-      <div className="flex items-center justify-center p-8" style={{ minHeight: "120px" }}>
+      <div
+        className="flex items-center justify-center p-8"
+        style={{ minHeight: "120px" }}
+      >
         <p className={`text-sm ${c.textSub}`}>
-          {widget.data !== undefined && widget.data !== null ? String(widget.data) : widget.narrative || "No data available"}
+          {widget.data !== undefined && widget.data !== null
+            ? String(widget.data)
+            : widget.narrative || "No data available"}
         </p>
       </div>
     );
@@ -369,17 +494,33 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
           <div className="flex items-start justify-between flex-wrap gap-4">
             <div className="flex items-center gap-4 flex-wrap sm:flex-nowrap">
               <div className="p-2.5 rounded-lg bg-zinc-150 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-750 shrink-0">
-                <Sparkles size={20} className="text-blue-600 dark:text-blue-400" />
+                <Sparkles
+                  size={20}
+                  className="text-blue-600 dark:text-blue-400"
+                />
               </div>
               <div className="min-w-0">
-                <h2 className={`text-base font-semibold tracking-tight ${c.text} truncate`}>
+                <h2
+                  className={`text-base font-semibold tracking-tight ${c.text} truncate`}
+                >
                   Analysis Dashboard
                 </h2>
-                <p className={`text-xs ${c.textMuted} mt-1 leading-relaxed break-words`}>
+                <p
+                  className={`text-xs ${c.textMuted} mt-1 leading-relaxed break-words`}
+                >
                   Generated from{" "}
-                  <span className="text-blue-600 dark:text-blue-400 font-mono break-all inline-block">{filename}</span> •{" "}
-                  <span className="inline-block">{data.metadata.artifactCount} analysis artifacts</span> •{" "}
-                  <span className="inline-block font-mono">{data.metadata.totalRows.toLocaleString()}</span> records
+                  <span className="text-blue-600 dark:text-blue-400 font-mono break-all inline-block">
+                    {filename}
+                  </span>{" "}
+                  •{" "}
+                  <span className="inline-block">
+                    {data.metadata.artifactCount} analysis artifacts
+                  </span>{" "}
+                  •{" "}
+                  <span className="inline-block font-mono">
+                    {data.metadata.totalRows.toLocaleString()}
+                  </span>{" "}
+                  records
                 </p>
               </div>
             </div>
@@ -427,7 +568,8 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                         isDarkMode ? "hover:bg-zinc-900" : "hover:bg-zinc-50"
                       }`}
                     >
-                      <FileText size={13} className="text-zinc-500" /> PDF Document
+                      <FileText size={13} className="text-zinc-500" /> PDF
+                      Document
                     </button>
                     <button
                       onClick={() => {
@@ -438,7 +580,8 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                         isDarkMode ? "hover:bg-zinc-900" : "hover:bg-zinc-50"
                       }`}
                     >
-                      <ImageIcon size={13} className="text-zinc-500" /> PNG Image
+                      <ImageIcon size={13} className="text-zinc-500" /> PNG
+                      Image
                     </button>
                     <button
                       onClick={() => {
@@ -449,7 +592,8 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                         isDarkMode ? "hover:bg-zinc-900" : "hover:bg-zinc-50"
                       }`}
                     >
-                      <Settings size={13} className="text-zinc-500" /> JSON Config
+                      <Settings size={13} className="text-zinc-500" /> JSON
+                      Config
                     </button>
                   </div>
                 )}
@@ -506,8 +650,8 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
               <div
                 key={idx}
                 className={`dash-kpi-card p-5 rounded-xl border transition-all duration-200 flex flex-col justify-between ${
-                  isDarkMode 
-                    ? "bg-[#141416] border-zinc-800 shadow-sm" 
+                  isDarkMode
+                    ? "bg-[#141416] border-zinc-800 shadow-sm"
                     : "bg-white border-zinc-200 shadow-sm"
                 }`}
               >
@@ -515,15 +659,24 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                   <div className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400 mb-1 break-words">
                     {kpi.label}
                   </div>
-                  <div className={`dash-kpi-value text-2xl font-mono font-semibold ${c.text} mt-1`} style={{ animationDelay: `${0.3 + idx * 0.1}s` }}>
+                  <div
+                    className={`dash-kpi-value text-2xl font-mono font-semibold ${c.text} mt-1`}
+                    style={{ animationDelay: `${0.3 + idx * 0.1}s` }}
+                  >
                     {kpi.value}
                   </div>
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                    {kpi.trend === "up" && <TrendingUp size={14} className="text-emerald-500" />}
-                    {kpi.trend === "down" && <TrendingDown size={14} className="text-red-500" />}
-                    {kpi.trend === "stable" && <Minus size={14} className="text-zinc-550" />}
+                    {kpi.trend === "up" && (
+                      <TrendingUp size={14} className="text-emerald-500" />
+                    )}
+                    {kpi.trend === "down" && (
+                      <TrendingDown size={14} className="text-red-500" />
+                    )}
+                    {kpi.trend === "stable" && (
+                      <Minus size={14} className="text-zinc-550" />
+                    )}
                     <span
                       className={`text-xs font-semibold ${
                         kpi.trend === "up"
@@ -536,7 +689,11 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                       {kpi.trend_value}
                     </span>
                   </div>
-                  <p className={`text-[10px] mt-2 ${c.textMuted} leading-relaxed break-words`}>{kpi.description}</p>
+                  <p
+                    className={`text-[10px] mt-2 ${c.textMuted} leading-relaxed break-words`}
+                  >
+                    {kpi.description}
+                  </p>
                 </div>
               </div>
             );
@@ -546,13 +703,16 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
 
       {/* ─── Interactive Filter Bar ───────────────────────────────────── */}
       {data.filterConfig &&
-        (data.filterConfig.dimensions.length > 0 || data.filterConfig.dateColumn) && (
+        (data.filterConfig.dimensions.length > 0 ||
+          data.filterConfig.dateColumn) && (
           <div
             className={`p-4 rounded-xl border ${c.border} ${c.bgPanel} space-y-3`}
           >
             <div className="flex items-center gap-2">
               <Search size={14} className="text-blue-600 dark:text-blue-400" />
-              <span className={`text-xs font-bold uppercase tracking-wider ${c.textSub}`}>
+              <span
+                className={`text-xs font-bold uppercase tracking-wider ${c.textSub}`}
+              >
                 Dashboard Filters
               </span>
               {Object.keys(activeFilters).length > 0 && (
@@ -568,7 +728,9 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
             <div className="flex flex-wrap gap-3">
               {data.filterConfig.dimensions.map((dim) => (
                 <div key={dim.name} className="space-y-0.5">
-                  <label className={`text-[9px] font-bold uppercase tracking-wider ${c.textMuted}`}>
+                  <label
+                    className={`text-[9px] font-bold uppercase tracking-wider ${c.textMuted}`}
+                  >
                     {dim.name}
                   </label>
                   <select
@@ -576,7 +738,8 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                     onChange={(e) =>
                       setActiveFilters((prev) => ({
                         ...prev,
-                        [dim.name]: e.target.value === "All" ? "" : e.target.value,
+                        [dim.name]:
+                          e.target.value === "All" ? "" : e.target.value,
                       }))
                     }
                     className={`block border p-1.5 text-[11px] rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 min-w-[130px] ${c.input}`}
@@ -593,7 +756,9 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
 
               {data.filterConfig.dateColumn && (
                 <div className="space-y-0.5">
-                  <label className={`text-[9px] font-bold uppercase tracking-wider ${c.textMuted}`}>
+                  <label
+                    className={`text-[9px] font-bold uppercase tracking-wider ${c.textMuted}`}
+                  >
                     Date Range
                   </label>
                   <div className="flex items-center gap-1">
@@ -667,14 +832,20 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                     <BarChart3 size={15} />
                   </div>
                   <div className="text-left">
-                    <h3 className={`text-sm font-semibold ${c.text}`}>{section.title}</h3>
-                    <p className={`text-[11px] ${c.textMuted}`}>{section.description}</p>
+                    <h3 className={`text-sm font-semibold ${c.text}`}>
+                      {section.title}
+                    </h3>
+                    <p className={`text-[11px] ${c.textMuted}`}>
+                      {section.description}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <span
                     className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
-                      isDarkMode ? "bg-zinc-900 text-zinc-400" : "bg-zinc-100 text-zinc-550"
+                      isDarkMode
+                        ? "bg-zinc-900 text-zinc-400"
+                        : "bg-zinc-100 text-zinc-550"
                     }`}
                   >
                     {section.widgets.length} widgets
@@ -699,7 +870,9 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                         {/* Widget header */}
                         <div
                           className={`px-4 py-3 border-b flex items-center justify-between ${
-                            isDarkMode ? "border-zinc-800 bg-zinc-900/30" : "border-zinc-150 bg-zinc-50/50"
+                            isDarkMode
+                              ? "border-zinc-800 bg-zinc-900/30"
+                              : "border-zinc-150 bg-zinc-50/50"
                           }`}
                         >
                           <span
@@ -742,9 +915,12 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                                 : "border-zinc-150 bg-zinc-50/30 text-zinc-600"
                             }`}
                           >
-                            <span className="font-semibold text-blue-600 dark:text-blue-400">💡 </span>
+                            <span className="font-semibold text-blue-600 dark:text-blue-400">
+                              💡{" "}
+                            </span>
                             <span>
-                              {expandedNarratives[widget.id] || widget.narrative.length <= 200
+                              {expandedNarratives[widget.id] ||
+                              widget.narrative.length <= 200
                                 ? widget.narrative
                                 : `${widget.narrative.slice(0, 200)}...`}
                             </span>
@@ -759,7 +935,9 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                                 }}
                                 className="ml-1 text-[10px] text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold hover:underline focus:outline-none"
                               >
-                                {expandedNarratives[widget.id] ? "Read less" : "Read more"}
+                                {expandedNarratives[widget.id]
+                                  ? "Read less"
+                                  : "Read more"}
                               </button>
                             )}
                           </div>
@@ -783,7 +961,9 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
               <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-500">
                 <Target size={16} />
               </div>
-              <h3 className={`text-sm font-bold ${c.text}`}>Insights & Recommendations</h3>
+              <h3 className={`text-sm font-bold ${c.text}`}>
+                Insights & Recommendations
+              </h3>
             </div>
 
             <div className="px-5 pb-5 space-y-5">
@@ -810,121 +990,141 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                   )}
                 </div>
               )}
- 
-               {/* Insights grid */}
-               {filteredInsights.length === 0 ? (
-                 <div className="text-center py-12 border border-dashed rounded-lg border-zinc-250 dark:border-zinc-800 text-xs text-zinc-500">
-                   No insights found matching your search.
-                 </div>
-               ) : (
-                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                   {filteredInsights.map((insight, idx) => (
-                     <div
-                       key={idx}
-                       className={`dash-insight-card p-4 rounded-lg border cursor-pointer transition-all duration-200 hover:shadow-sm ${c.border} ${c.bgCard} ${c.borderHover}`}
-                       style={{ animationDelay: `${0.1 + idx * 0.08}s` }}
-                       onClick={() => setExpandedInsight(expandedInsight === idx ? null : idx)}
-                     >
-                       <div className="flex items-start gap-3">
-                         <div
-                           className={`p-1.5 rounded shrink-0 dash-cat-${insight.category}`}
-                         >
-                           {CATEGORY_ICON[insight.category] || <Zap size={14} />}
-                         </div>
-                         <div className="flex-1 min-w-0">
-                           <div className="flex items-center gap-2 mb-1.5">
-                             <span
-                               className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full dash-severity-${insight.severity}`}
-                             >
-                               {insight.severity}
-                             </span>
-                             <span
-                               className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full dash-cat-${insight.category}`}
-                             >
-                               {insight.category}
-                             </span>
-                           </div>
-                           <h4 className={`text-xs font-bold ${c.text} leading-tight`}>
-                             {insight.title}
-                           </h4>
- 
-                           {expandedInsight === idx && (
-                             <div className="mt-3 space-y-2">
-                               <p className={`text-[11px] leading-relaxed ${c.textSub}`}>
-                                 {insight.description}
-                               </p>
-                               {insight.recommendation && (
-                                 <div
-                                   className={`p-2.5 rounded-lg border text-[10px] flex items-start gap-2 ${
-                                     isDarkMode
-                                       ? "bg-zinc-900/40 border-zinc-800 text-zinc-300"
-                                       : "bg-zinc-50 border-zinc-200 text-zinc-700"
-                                   }`}
-                                 >
-                                   <ArrowRight size={12} className="shrink-0 mt-0.5 text-zinc-400" />
-                                   <span className="font-medium">{insight.recommendation}</span>
-                                 </div>
-                               )}
-                             </div>
-                           )}
-                         </div>
-                       </div>
-                     </div>
-                   ))}
-                 </div>
-               )}
- 
-               {/* Recommendations */}
-               {data.recommendations.length > 0 && (
-                 <div
-                   className={`p-5 rounded-lg border ${
-                     isDarkMode
-                       ? "bg-zinc-900/30 border-zinc-805"
-                       : "bg-zinc-50 border-zinc-200"
-                   }`}
-                 >
-                   <h4
-                     className={`text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-2 ${
-                       isDarkMode ? "text-zinc-300" : "text-zinc-800"
-                     }`}
-                   >
-                     <Rocket size={14} className="text-zinc-500" /> Strategic Recommendations
-                   </h4>
-                   <ul className="space-y-2">
-                     {data.recommendations.map((rec, idx) => (
-                       <li
-                         key={idx}
-                         className={`flex items-start gap-2.5 text-xs leading-relaxed ${
-                           isDarkMode ? "text-zinc-300" : "text-zinc-700"
-                         }`}
-                       >
-                         <span className="shrink-0 mt-1 w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500" />
-                         {rec}
-                       </li>
-                     ))}
-                   </ul>
-                 </div>
-               )}
-             </div>
-           </div>
-         )}
- 
-         {/* ─── Metadata Footer ────────────────────────────────────────── */}
-         <div className={`text-center py-4 text-[10px] ${c.textMuted} space-y-1`}>
-           <p>
-             Dashboard generated from <span className="font-mono text-blue-600 dark:text-blue-400">{filename}</span> •{" "}
-             <span className="font-mono">{data.metadata.totalRows.toLocaleString()}</span> rows •{" "}
-             {data.metadata.totalColumns} columns •{" "}
-             {data.metadata.artifactCount} analysis artifacts
-           </p>
-           <p>Powered by AI Analysis Engine</p>
-         </div>
-       </div>
+
+              {/* Insights grid */}
+              {filteredInsights.length === 0 ? (
+                <div className="text-center py-12 border border-dashed rounded-lg border-zinc-250 dark:border-zinc-800 text-xs text-zinc-500">
+                  No insights found matching your search.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {filteredInsights.map((insight, idx) => (
+                    <div
+                      key={idx}
+                      className={`dash-insight-card p-4 rounded-lg border cursor-pointer transition-all duration-200 hover:shadow-sm ${c.border} ${c.bgCard} ${c.borderHover}`}
+                      style={{ animationDelay: `${0.1 + idx * 0.08}s` }}
+                      onClick={() =>
+                        setExpandedInsight(expandedInsight === idx ? null : idx)
+                      }
+                    >
+                      <div className="flex items-start gap-3">
+                        <div
+                          className={`p-1.5 rounded shrink-0 dash-cat-${insight.category}`}
+                        >
+                          {CATEGORY_ICON[insight.category] || <Zap size={14} />}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1.5">
+                            <span
+                              className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full dash-severity-${insight.severity}`}
+                            >
+                              {insight.severity}
+                            </span>
+                            <span
+                              className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-full dash-cat-${insight.category}`}
+                            >
+                              {insight.category}
+                            </span>
+                          </div>
+                          <h4
+                            className={`text-xs font-bold ${c.text} leading-tight`}
+                          >
+                            {insight.title}
+                          </h4>
+
+                          {expandedInsight === idx && (
+                            <div className="mt-3 space-y-2">
+                              <p
+                                className={`text-[11px] leading-relaxed ${c.textSub}`}
+                              >
+                                {insight.description}
+                              </p>
+                              {insight.recommendation && (
+                                <div
+                                  className={`p-2.5 rounded-lg border text-[10px] flex items-start gap-2 ${
+                                    isDarkMode
+                                      ? "bg-zinc-900/40 border-zinc-800 text-zinc-300"
+                                      : "bg-zinc-50 border-zinc-200 text-zinc-700"
+                                  }`}
+                                >
+                                  <ArrowRight
+                                    size={12}
+                                    className="shrink-0 mt-0.5 text-zinc-400"
+                                  />
+                                  <span className="font-medium">
+                                    {insight.recommendation}
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Recommendations */}
+              {data.recommendations.length > 0 && (
+                <div
+                  className={`p-5 rounded-lg border ${
+                    isDarkMode
+                      ? "bg-zinc-900/30 border-zinc-805"
+                      : "bg-zinc-50 border-zinc-200"
+                  }`}
+                >
+                  <h4
+                    className={`text-xs font-bold uppercase tracking-wider mb-3 flex items-center gap-2 ${
+                      isDarkMode ? "text-zinc-300" : "text-zinc-800"
+                    }`}
+                  >
+                    <Rocket size={14} className="text-zinc-500" /> Strategic
+                    Recommendations
+                  </h4>
+                  <ul className="space-y-2">
+                    {data.recommendations.map((rec, idx) => (
+                      <li
+                        key={idx}
+                        className={`flex items-start gap-2.5 text-xs leading-relaxed ${
+                          isDarkMode ? "text-zinc-300" : "text-zinc-700"
+                        }`}
+                      >
+                        <span className="shrink-0 mt-1 w-1.5 h-1.5 rounded-full bg-zinc-400 dark:bg-zinc-500" />
+                        {rec}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* ─── Metadata Footer ────────────────────────────────────────── */}
+        <div
+          className={`text-center py-4 text-[10px] ${c.textMuted} space-y-1`}
+        >
+          <p>
+            Dashboard generated from{" "}
+            <span className="font-mono text-blue-600 dark:text-blue-400">
+              {filename}
+            </span>{" "}
+            •{" "}
+            <span className="font-mono">
+              {data.metadata.totalRows.toLocaleString()}
+            </span>{" "}
+            rows • {data.metadata.totalColumns} columns •{" "}
+            {data.metadata.artifactCount} analysis artifacts
+          </p>
+          <p>Powered by AI Analysis Engine</p>
+        </div>
+      </div>
 
       {/* ─── Drill-Down Overlay ────────────────────────────────────────── */}
       {drillDownWidget && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto bg-black/50 backdrop-blur-sm" 
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 md:p-6 overflow-y-auto bg-black/50 backdrop-blur-sm"
           onClick={() => setDrillDownWidget(null)}
         >
           <div
@@ -936,15 +1136,21 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
             {/* Drill-down header */}
             <div
               className={`sticky top-0 z-10 px-6 py-4 border-b flex items-center justify-between ${
-                isDarkMode ? "bg-zinc-900/95 border-zinc-800 text-zinc-50" : "bg-zinc-50/95 border-zinc-200 text-zinc-900"
+                isDarkMode
+                  ? "bg-zinc-900/95 border-zinc-800 text-zinc-50"
+                  : "bg-zinc-50/95 border-zinc-200 text-zinc-900"
               } backdrop-blur-sm`}
             >
               <div className="flex items-center gap-3">
                 <Eye size={18} className="text-blue-500" />
                 <div>
-                  <h3 className="text-xs sm:text-sm font-semibold">{drillDownWidget.title}</h3>
+                  <h3 className="text-xs sm:text-sm font-semibold">
+                    {drillDownWidget.title}
+                  </h3>
                   {drillDownWidget.query && (
-                    <p className={`text-[10px] ${c.textMuted} font-mono mt-0.5`}>
+                    <p
+                      className={`text-[10px] ${c.textMuted} font-mono mt-0.5`}
+                    >
                       Query: &quot;{drillDownWidget.query}&quot;
                     </p>
                   )}
@@ -961,7 +1167,7 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                 <X size={16} />
               </button>
             </div>
- 
+
             {/* Drill-down body */}
             <div className="p-6 space-y-6 max-w-7xl mx-auto w-full">
               {/* Enlarged chart */}
@@ -972,7 +1178,7 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                   {renderWidgetContent(drillDownWidget, true)}
                 </div>
               </div>
- 
+
               {/* Narrative panel */}
               {drillDownWidget.narrative && (
                 <div
@@ -999,7 +1205,7 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                   </p>
                 </div>
               )}
- 
+
               {/* Data table if available */}
               {drillDownWidget.data &&
                 Array.isArray(drillDownWidget.data) &&
@@ -1009,17 +1215,21 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                   >
                     <div
                       className={`px-4 py-3 border-b ${
-                        isDarkMode ? "border-zinc-800 bg-zinc-900/30" : "border-zinc-150 bg-zinc-50/50"
+                        isDarkMode
+                          ? "border-zinc-800 bg-zinc-900/30"
+                          : "border-zinc-150 bg-zinc-50/50"
                       }`}
                     >
-                      <span className={`text-[11px] font-bold uppercase tracking-wider ${c.textSub}`}>
+                      <span
+                        className={`text-[11px] font-bold uppercase tracking-wider ${c.textSub}`}
+                      >
                         Underlying Data
                       </span>
                     </div>
                     <div className="p-4 font-mono">
                       {renderWidgetContent(
                         { ...drillDownWidget, type: "table", h: 400 },
-                        false
+                        false,
                       )}
                     </div>
                   </div>

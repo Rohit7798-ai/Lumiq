@@ -28,8 +28,20 @@ function Sparkline({ data, color }: { data: number[]; color: string }) {
     .join(" ");
 
   return (
-    <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="opacity-75">
-      <polyline fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" points={points} />
+    <svg
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      className="opacity-75"
+    >
+      <polyline
+        fill="none"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        points={points}
+      />
     </svg>
   );
 }
@@ -48,9 +60,20 @@ function formatValue(value: number | string, format: string): string {
 }
 
 export default function SwarmKPICard({ metric, index }: SwarmKPICardProps) {
-  const trendColor = metric.trend === "up" ? "#10b981" : metric.trend === "down" ? "#ef4444" : "#71717a";
-  const trendArrow = metric.trend === "up" ? "▲" : metric.trend === "down" ? "▼" : "—";
-  const sparklineColor = metric.trend === "up" ? "#10b981" : metric.trend === "down" ? "#ef4444" : "#71717a";
+  const trendColor =
+    metric.trend === "up"
+      ? "#10b981"
+      : metric.trend === "down"
+        ? "#ef4444"
+        : "#71717a";
+  const trendArrow =
+    metric.trend === "up" ? "▲" : metric.trend === "down" ? "▼" : "—";
+  const sparklineColor =
+    metric.trend === "up"
+      ? "#10b981"
+      : metric.trend === "down"
+        ? "#ef4444"
+        : "#71717a";
 
   return (
     <motion.div
@@ -86,7 +109,9 @@ export default function SwarmKPICard({ metric, index }: SwarmKPICardProps) {
           </span>
         )}
         {metric.comparison && (
-          <span className="text-[10px] text-zinc-500 theme-dark:text-zinc-500 font-medium">{metric.comparison}</span>
+          <span className="text-[10px] text-zinc-500 theme-dark:text-zinc-500 font-medium">
+            {metric.comparison}
+          </span>
         )}
       </div>
     </motion.div>

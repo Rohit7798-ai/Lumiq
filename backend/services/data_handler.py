@@ -1,7 +1,13 @@
 import pandas as pd
+
 from services.code_executor import clean_value
 from services.csv_utils import smart_read_csv
-from services.schema_cache import get_cached_schema, set_cached_schema, get_cached_preview, set_cached_preview
+from services.schema_cache import (
+    get_cached_preview,
+    get_cached_schema,
+    set_cached_preview,
+    set_cached_schema,
+)
 
 
 def _is_hashable_series(series: pd.Series) -> bool:
@@ -42,8 +48,8 @@ def get_dataset_preview(file_path: str) -> dict:
         preview_data = df.head(5).fillna("").to_dict(orient="records")
         columns = df.columns.tolist()
 
-        numeric_cols = df.select_dtypes(include=['number']).columns.tolist()
-        categorical_cols = df.select_dtypes(exclude=['number']).columns.tolist()
+        numeric_cols = df.select_dtypes(include=["number"]).columns.tolist()
+        categorical_cols = df.select_dtypes(exclude=["number"]).columns.tolist()
 
         # Fast total-row count: binary line scan (same approach as get_dataset_schema).
         # ponytail: O(n) over bytes, not rows — good enough for 100 MB files.
@@ -62,7 +68,7 @@ def get_dataset_preview(file_path: str) -> dict:
                 "total_columns": len(columns),
                 "numeric_cols_count": len(numeric_cols),
                 "categorical_cols_count": len(categorical_cols),
-            }
+            },
         }
         result = clean_value(result)
         set_cached_preview(file_path, result)
@@ -98,7 +104,9 @@ def get_dataset_schema(file_path: str) -> str:
         schema_info = []
         for col in df_sample.columns:
             dtype = str(df_sample[col].dtype)
-            null_pct = round(df_sample[col].isna().sum() / max(len(df_sample), 1) * 100, 1)
+            null_pct = round(
+                df_sample[col].isna().sum() / max(len(df_sample), 1) * 100, 1
+            )
             n_unique = _safe_nunique(df_sample[col], dropna=True)
             samples = df_sample[col].dropna().head(3).tolist()
             sample_str = ", ".join(repr(s) for s in samples) if samples else "—"
@@ -106,7 +114,9 @@ def get_dataset_schema(file_path: str) -> str:
                 f"  - {col!r}: dtype={dtype}, nulls={null_pct}%, "
                 f"unique={n_unique}, samples=[{sample_str}]"
             )
-        header = f"DataFrame `df` — {total_rows} rows, {len(df_sample.columns)} columns:\n"
+        header = (
+            f"DataFrame `df` — {total_rows} rows, {len(df_sample.columns)} columns:\n"
+        )
         schema = header + "\n".join(schema_info)
         set_cached_schema(file_path, schema)
         return schema
@@ -124,23 +134,28 @@ def _profile_dataset_for_llm(file_path: str) -> str:
         df = smart_read_csv(file_path, nrows=500)
         columns = df.columns.tolist()
         dtypes = df.dtypes
-        
+
         lines = []
         lines.append("DATASET COLUMNS, DTYPES, AND CATEGORICAL VALUES:")
         for col in columns:
             col_dtype = dtypes[col]
             # Categorical columns have object/category or non-numeric types
-            if col_dtype == object or col_dtype.name == 'category' or not pd.api.types.is_numeric_dtype(col_dtype):
+            if (
+                col_dtype == object
+                or col_dtype.name == "category"
+                or not pd.api.types.is_numeric_dtype(col_dtype)
+            ):
                 try:
                     # Get up to 5 unique non-null values
                     unique_vals = df[col].dropna().unique().tolist()[:5]
                 except Exception:
                     unique_vals = []
-                val_str = f" | Up to 5 unique values (for exact filtering): {unique_vals}"
+                val_str = (
+                    f" | Up to 5 unique values (for exact filtering): {unique_vals}"
+                )
             else:
                 val_str = ""
             lines.append(f"  - Column: '{col}' | Dtype: {col_dtype}{val_str}")
         return "\n".join(lines)
     except Exception as e:
-        return f"Error profiling dataset: {str(e)}"
-
+        return f"Error profiling dataset: {e!s}"

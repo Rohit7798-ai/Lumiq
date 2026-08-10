@@ -18,7 +18,6 @@ This module is also used to cache dataset preview data.
 import os
 import threading
 from collections import OrderedDict
-from typing import Optional, Tuple
 
 # ── Thread-safe LRU cache keyed by (file_path, mtime) ────────────────────
 # Uses OrderedDict for O(1) move_to_end / popitem operations.
@@ -26,8 +25,8 @@ from typing import Optional, Tuple
 
 _MAX_CACHE_SIZE = 50
 _lock = threading.Lock()
-_schema_cache: OrderedDict[Tuple[str, int], str] = OrderedDict()
-_preview_cache: OrderedDict[Tuple[str, int], dict] = OrderedDict()
+_schema_cache: OrderedDict[tuple[str, int], str] = OrderedDict()
+_preview_cache: OrderedDict[tuple[str, int], dict] = OrderedDict()
 
 
 def _get_mtime(file_path: str) -> int:
@@ -47,7 +46,7 @@ def _evict_lru(cache: OrderedDict) -> None:
         cache.popitem(last=False)  # O(1) eviction of oldest entry
 
 
-def get_cached_schema(file_path: str) -> Optional[str]:
+def get_cached_schema(file_path: str) -> str | None:
     """Return cached schema string if available and file hasn't changed."""
     key = (file_path, _get_mtime(file_path))
     with _lock:
@@ -66,7 +65,7 @@ def set_cached_schema(file_path: str, schema: str) -> None:
         _evict_lru(_schema_cache)
 
 
-def get_cached_preview(file_path: str) -> Optional[dict]:
+def get_cached_preview(file_path: str) -> dict | None:
     """Return cached dataset preview dict if available and file hasn't changed."""
     key = (file_path, _get_mtime(file_path))
     with _lock:

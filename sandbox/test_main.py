@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 # Import the app from main
 from main import app
 
+
 class TestSandboxAPI(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app)
@@ -21,7 +22,7 @@ class TestSandboxAPI(unittest.TestCase):
 
         payload = {"code": "print('Hello World')"}
         response = self.client.post("/execute", json=payload)
-        
+
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertEqual(data["stdout"], "Hello World\n")
@@ -35,15 +36,15 @@ class TestSandboxAPI(unittest.TestCase):
         self.assertIn("docker", args)
         self.assertIn("run", args)
         self.assertIn("--rm", args)
-        
+
         # Verify network constraint
         network_idx = args.index("--network")
         self.assertEqual(args[network_idx + 1], "none")
-        
+
         # Verify memory constraint
         mem_idx = args.index("-m")
         self.assertEqual(args[mem_idx + 1], "512m")
-        
+
         self.assertIn("ml-sandbox-image", args)
         self.assertIn("python", args)
 
@@ -53,7 +54,7 @@ class TestSandboxAPI(unittest.TestCase):
         # and success on the second call (docker kill)
         mock_run.side_effect = [
             subprocess.TimeoutExpired(cmd=["docker", "run"], timeout=15),
-            MagicMock()  # for docker kill
+            MagicMock(),  # for docker kill
         ]
 
         payload = {"code": "while True: pass"}
@@ -70,6 +71,7 @@ class TestSandboxAPI(unittest.TestCase):
         kill_args = mock_run.call_args_list[1][0][0]
         self.assertIn("docker", kill_args)
         self.assertIn("kill", kill_args)
+
 
 if __name__ == "__main__":
     unittest.main()

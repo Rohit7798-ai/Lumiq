@@ -39,8 +39,11 @@ export default function SwarmPage() {
   const [jobId, setJobId] = useState<string | null>(null);
   const [wsMessages, setWsMessages] = useState<SwarmWSMessage[]>([]);
   const [progress, setProgress] = useState(0);
-  const [pipelineStatus, setPipelineStatus] = useState<"queued" | "running" | "completed" | "failed">("queued");
-  const [dashboardConfig, setDashboardConfig] = useState<DashboardConfig | null>(null);
+  const [pipelineStatus, setPipelineStatus] = useState<
+    "queued" | "running" | "completed" | "failed"
+  >("queued");
+  const [dashboardConfig, setDashboardConfig] =
+    useState<DashboardConfig | null>(null);
   const [error, setError] = useState<string>("");
   const wsCleanupRef = useRef<(() => void) | null>(null);
   const router = useRouter();
@@ -73,7 +76,10 @@ export default function SwarmPage() {
       const response = await submitSwarmAnalysis({
         query: query.trim(),
         filename,
-        options: { dashboard_style: "grid", theme: "dark" } as SwarmAnalyzeOptions,
+        options: {
+          dashboard_style: "grid",
+          theme: "dark",
+        } as SwarmAnalyzeOptions,
       });
 
       setJobId(response.job_id);
@@ -141,12 +147,14 @@ export default function SwarmPage() {
           }, 3000);
           // Stop polling after 5 minutes
           setTimeout(() => clearInterval(pollInterval), 300000);
-        }
+        },
       );
 
       wsCleanupRef.current = cleanup;
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to submit analysis");
+      setError(
+        err instanceof Error ? err.message : "Failed to submit analysis",
+      );
       setPageState("query");
     }
   }, [query, filename, pipelineStatus]);
@@ -163,34 +171,33 @@ export default function SwarmPage() {
         setProgress(0);
         setPipelineStatus("queued");
 
-        const cleanup = connectSwarmWebSocket(
-          response.job_id,
-          (msg) => {
-            setWsMessages((prev) => [...prev, msg]);
-            setProgress(msg.progress);
-            if (msg.status === "completed") {
-              setPipelineStatus("completed");
-              getSwarmResult(response.job_id)
-                .then((result) => {
-                  if (result.dashboard_config) {
-                    setDashboardConfig(result.dashboard_config);
-                    setPageState("dashboard");
-                  }
-                })
-                .catch((err) => setError(err.message));
-            } else if (msg.status === "failed") {
-              setPipelineStatus("failed");
-              setError(msg.message);
-            }
+        const cleanup = connectSwarmWebSocket(response.job_id, (msg) => {
+          setWsMessages((prev) => [...prev, msg]);
+          setProgress(msg.progress);
+          if (msg.status === "completed") {
+            setPipelineStatus("completed");
+            getSwarmResult(response.job_id)
+              .then((result) => {
+                if (result.dashboard_config) {
+                  setDashboardConfig(result.dashboard_config);
+                  setPageState("dashboard");
+                }
+              })
+              .catch((err) => setError(err.message));
+          } else if (msg.status === "failed") {
+            setPipelineStatus("failed");
+            setError(msg.message);
           }
-        );
+        });
         wsCleanupRef.current?.();
         wsCleanupRef.current = cleanup;
       } catch (err: unknown) {
-        setError(err instanceof Error ? err.message : "Failed to submit follow-up");
+        setError(
+          err instanceof Error ? err.message : "Failed to submit follow-up",
+        );
       }
     },
-    [jobId]
+    [jobId],
   );
 
   const handleBackToQuery = useCallback(() => {
@@ -252,7 +259,9 @@ export default function SwarmPage() {
                   </span>
                 </h1>
                 <p className="text-slate-500 theme-dark:text-slate-400 text-xs md:text-sm max-w-lg mx-auto leading-relaxed">
-                  Provide your dataset and query guidelines. Six specialized AI agents will parse, filter, design, critique, and construct your interactive visualization dashboards.
+                  Provide your dataset and query guidelines. Six specialized AI
+                  agents will parse, filter, design, critique, and construct
+                  your interactive visualization dashboards.
                 </p>
 
                 {/* Agent badges */}
@@ -278,7 +287,9 @@ export default function SwarmPage() {
               </div>
 
               <div className="w-full max-w-md bg-white theme-dark:bg-[#013e37]/15 p-6 rounded-3xl border border-slate-200 theme-dark:border-teal-900/25 shadow-md">
-                <FileUpload onUploadSuccess={(fn: string) => handleUploadSuccess(fn)} />
+                <FileUpload
+                  onUploadSuccess={(fn: string) => handleUploadSuccess(fn)}
+                />
               </div>
             </motion.div>
           )}
@@ -301,7 +312,9 @@ export default function SwarmPage() {
                   Describe Your Analysis Goal
                 </h2>
                 <p className="text-slate-500 theme-dark:text-slate-400 text-xs max-w-md mx-auto leading-relaxed">
-                  Outline what trends, aggregations, or dashboards you need. The multi-agent swarm will collaborate to write the code and render ECharts.
+                  Outline what trends, aggregations, or dashboards you need. The
+                  multi-agent swarm will collaborate to write the code and
+                  render ECharts.
                 </p>
               </div>
 
@@ -326,7 +339,10 @@ export default function SwarmPage() {
                     disabled={!query.trim()}
                     className="absolute right-3 bottom-3.5 p-2 rounded-xl bg-[#013e37] hover:bg-[#012622] text-[#ffefb3] disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer group shadow"
                   >
-                    <Zap size={14} className="group-hover:scale-110 transition-transform" />
+                    <Zap
+                      size={14}
+                      className="group-hover:scale-110 transition-transform"
+                    />
                   </button>
                 </div>
 
@@ -342,7 +358,10 @@ export default function SwarmPage() {
                         onClick={() => setQuery(sq)}
                         className="text-left p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-slate-100 hover:border-slate-300 transition text-xs text-slate-600 hover:text-slate-900 cursor-pointer flex items-start gap-2 group theme-dark:bg-[#013e37]/10 theme-dark:border-teal-900/35 theme-dark:text-slate-350 theme-dark:hover:text-white"
                       >
-                        <BarChart3 size={13} className="text-indigo-500 shrink-0 mt-0.5 group-hover:scale-115 transition-transform" />
+                        <BarChart3
+                          size={13}
+                          className="text-indigo-500 shrink-0 mt-0.5 group-hover:scale-115 transition-transform"
+                        />
                         <span>{sq}</span>
                       </button>
                     ))}
@@ -369,8 +388,13 @@ export default function SwarmPage() {
             >
               <div className="text-center space-y-2">
                 <div className="flex items-center justify-center gap-2">
-                  <Loader2 size={16} className="text-[#013e37] theme-dark:text-[#ffefb3] animate-spin" />
-                  <h2 className="font-display text-lg font-bold text-slate-800 theme-dark:text-white">Swarm Collaborating</h2>
+                  <Loader2
+                    size={16}
+                    className="text-[#013e37] theme-dark:text-[#ffefb3] animate-spin"
+                  />
+                  <h2 className="font-display text-lg font-bold text-slate-800 theme-dark:text-white">
+                    Swarm Collaborating
+                  </h2>
                 </div>
                 <p className="text-xs text-slate-400 max-w-md mx-auto italic truncate">
                   &ldquo;{query}&rdquo;

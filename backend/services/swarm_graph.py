@@ -15,7 +15,7 @@ Pipeline:
 
 import asyncio
 import logging
-from typing import Any, Dict
+from typing import Any
 
 from langgraph.graph import END, START, StateGraph
 
@@ -25,12 +25,12 @@ from services.swarm_agents import (
     dashboard_assembler_node,
     data_agent_node,
     decomposer_agent_node,
+    judge_agent_node,
     router_agent_node,
     visualization_agent_node,
-    judge_agent_node,
 )
-from services.tool_executor import tool_executor_node
 from services.swarm_models import SwarmState
+from services.tool_executor import tool_executor_node
 
 logger = logging.getLogger("julius.swarm.graph")
 
@@ -39,6 +39,7 @@ PIPELINE_TIMEOUT_SECONDS = 300
 
 
 # ── Conditional edge: Critic → next agent ────────────────────────────
+
 
 def _critic_routing(state: SwarmState) -> str:
     """Routes from Critic Agent based on review outcome.
@@ -60,6 +61,7 @@ def _critic_routing(state: SwarmState) -> str:
 
 # ── Conditional edge: Judge → next agent ─────────────────────────────
 
+
 def _judge_routing(state: SwarmState) -> str:
     """Routes from Judge Agent based on pipeline quality score.
 
@@ -77,6 +79,7 @@ def _judge_routing(state: SwarmState) -> str:
 
 # ── Error check edge: skip pipeline on load failure ──────────────────
 
+
 def _check_error(state: SwarmState) -> str:
     """If any agent set an error, skip to END."""
     if state.get("error"):
@@ -86,6 +89,7 @@ def _check_error(state: SwarmState) -> str:
 
 
 # ── Build the compiled graph ─────────────────────────────────────────
+
 
 def build_swarm_graph():
     """Builds and compiles the 8-agent swarm StateGraph.
@@ -179,14 +183,15 @@ swarm_graph = build_swarm_graph()
 
 # ── Runner with timeout ──────────────────────────────────────────────
 
+
 async def run_swarm_pipeline(
     user_query: str,
     data_source_path: str,
     data_source_type: str = "csv",
     job_id: str = "",
-    options: Dict[str, Any] = None,
+    options: dict[str, Any] = None,
     on_state_update=None,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Runs the full swarm pipeline with global timeout.
 
     Args:

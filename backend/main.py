@@ -1,40 +1,52 @@
+import asyncio
+import json
 import logging
 import os
-import json
 import time
 import traceback
 import uuid
-import asyncio
 from contextlib import asynccontextmanager
 from functools import partial
+from typing import Any
 
-from fastapi import FastAPI, UploadFile, File, HTTPException, Request, WebSocket, WebSocketDisconnect, BackgroundTasks
+from fastapi import (
+    BackgroundTasks,
+    FastAPI,
+    File,
+    HTTPException,
+    Request,
+    UploadFile,
+    WebSocket,
+    WebSocketDisconnect,
+)
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse, JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel
-from typing import List, Dict, Any, Optional
-
-from services.data_handler import get_dataset_preview, get_dataset_schema
-from services.schema_cache import invalidate as invalidate_cache
 from services.ai_engine import (
     generate_auto_charts_code,
 )
-from services.code_executor import execute_code
-from services.langgraph_agent import agent_graph
-from services.dashboard_generator import generate_dashboard_data
-from services.dashboard_agent import dashboard_agent_graph
 from services.analysis_dashboard import generate_analysis_dashboard
+from services.code_executor import execute_code
+from services.dashboard_agent import dashboard_agent_graph
+from services.dashboard_generator import generate_dashboard_data
+from services.data_handler import get_dataset_preview, get_dataset_schema
+from services.langgraph_agent import agent_graph
+from services.schema_cache import invalidate as invalidate_cache
+from services.swarm_job_manager import (
+    cleanup_old_jobs,
+    create_job,
+    get_job,
+    run_job,
+    subscribe_ws,
+    unsubscribe_ws,
+)
 
 # ── Swarm Module Imports ─────────────────────────────────────────────
 from services.swarm_models import (
-    SwarmAnalyzeRequest, SwarmAnalyzeResponse,
-    SwarmStatusResponse, SwarmResultResponse,
-    SwarmFeedbackRequest, SwarmLogEntry,
-)
-from services.swarm_job_manager import (
-    create_job, get_job, update_job, list_jobs,
-    run_job, subscribe_ws, unsubscribe_ws,
-    cleanup_old_jobs,
+    SwarmAnalyzeRequest,
+    SwarmAnalyzeResponse,
+    SwarmFeedbackRequest,
+    SwarmStatusResponse,
 )
 
 # ── Logging Setup ────────────────────────────────────────────────────────
@@ -53,9 +65,9 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 # ── Rate limiting (simple in-memory per-IP counter) ──────────────────────
 # Limit: 30 requests per minute per IP (resets every 60 seconds)
-_rate_limit_store: Dict[str, List[float]] = {}
+_rate_limit_store: dict[str, list[float]] = {}
 RATE_LIMIT_MAX = 30
-RATE_LIMIT_WINDOW = 60.0   # seconds
+RATE_LIMIT_WINDOW = 60.0  # seconds
 
 
 def _check_rate_limit(ip: str) -> bool:
@@ -78,8 +90,7 @@ def _prune_rate_limit_store() -> None:
     now = time.monotonic()
     window_start = now - RATE_LIMIT_WINDOW
     stale_ips = [
-        ip for ip, ts in _rate_limit_store.items()
-        if not ts or ts[-1] < window_start
+        ip for ip, ts in _rate_limit_store.items() if not ts or ts[-1] < window_start
     ]
     for ip in stale_ips:
         _rate_limit_store.pop(ip, None)
@@ -103,22 +114,24 @@ async def lifespan(app: FastAPI):
     # Startup: launch background cleanup task
     cleanup_task = asyncio.create_task(cleanup_old_jobs())
     logger.info("🤖 Swarm job cleanup task started")
-    
+
     # Pre-warm code sandbox execution process pool
     try:
         from services.code_sandbox import prewarm_sandbox
+
         prewarm_sandbox()
         logger.info("Sandbox pre-warmed successfully")
     except Exception as e:
         logger.error(f"Failed to pre-warm sandbox: {e}")
-        
+
     yield
     # Shutdown: cancel cleanup task
     cleanup_task.cancel()
-    
+
     # Clean up any warm sandbox processes
     try:
         from services.code_sandbox import shutdown_sandbox
+
         shutdown_sandbox()
         logger.info("Sandbox shutdown completed successfully")
     except Exception as e:
@@ -130,8 +143,7 @@ app = FastAPI(title="Julius AI Clone Backend", version="1.0.0", lifespan=lifespa
 
 # CORS: restrict to localhost in dev; can be overridden via env
 ALLOWED_ORIGINS = os.getenv(
-    "CORS_ORIGINS",
-    "http://localhost:3000,http://127.0.0.1:3000"
+    "CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000"
 ).split(",")
 
 app.add_middleware(
@@ -155,7 +167,7 @@ async def rate_limit_middleware(request: Request, call_next):
         logger.warning(f"Rate limit exceeded for IP: {client_ip}")
         return JSONResponse(
             status_code=429,
-            content={"detail": "Too many requests. Please wait before retrying."}
+            content={"detail": "Too many requests. Please wait before retrying."},
         )
 
     # Periodically prune stale entries (every ~100 requests is sufficient)
@@ -180,10 +192,12 @@ class ChatRequest(BaseModel):
     query: str
     filename: str
 
+
 class MessageModel(BaseModel):
     role: str
     content: Any
-    code: Optional[str] = None
+    code: str | None = None
+
 
 class DashboardFiltersModel(BaseModel):
     category: str
@@ -192,26 +206,31 @@ class DashboardFiltersModel(BaseModel):
     endDate: str
     selectedMetric: str
 
+
 class DashboardStateModel(BaseModel):
     filters: DashboardFiltersModel
-    kpis: Dict[str, Any]
-    mappings: Dict[str, Any]
+    kpis: dict[str, Any]
+    mappings: dict[str, Any]
+
 
 class DashboardChatRequest(BaseModel):
     query: str
     filename: str
-    history: List[MessageModel] = []
-    dashboard_state: Optional[DashboardStateModel] = None
+    history: list[MessageModel] = []
+    dashboard_state: DashboardStateModel | None = None
+
 
 class AutoChartRequest(BaseModel):
     filename: str
 
+
 class DashboardRequest(BaseModel):
     filename: str
 
+
 class AnalysisDashboardRequest(BaseModel):
     filename: str
-    artifacts: List[Dict[str, Any]]
+    artifacts: list[dict[str, Any]]
 
 
 # ── Helper: SSE formatting ───────────────────────────────────────────────
@@ -233,6 +252,7 @@ def _get_file_path(filename: str) -> str:
 
 # ── Endpoints ────────────────────────────────────────────────────────────
 
+
 @app.get("/health")
 async def health_check():
     """Health check endpoint for load balancers and uptime monitoring."""
@@ -242,7 +262,7 @@ async def health_check():
 @app.post("/upload")
 async def upload_file(file: UploadFile = File(...)):
     # Validate file extension
-    if not file.filename or not file.filename.lower().endswith('.csv'):
+    if not file.filename or not file.filename.lower().endswith(".csv"):
         raise HTTPException(status_code=400, detail="Only CSV files are supported")
 
     # Sanitize filename (prevent path traversal)
@@ -265,7 +285,7 @@ async def upload_file(file: UploadFile = File(...)):
                     os.remove(file_path)
                     raise HTTPException(
                         status_code=413,
-                        detail=f"File too large. Maximum size is {MAX_UPLOAD_SIZE_BYTES // (1024 * 1024)} MB"
+                        detail=f"File too large. Maximum size is {MAX_UPLOAD_SIZE_BYTES // (1024 * 1024)} MB",
                     )
                 buffer.write(chunk)
     except HTTPException:
@@ -287,11 +307,12 @@ async def upload_file(file: UploadFile = File(...)):
     return {
         "message": "File uploaded successfully",
         "filename": safe_name,
-        "preview": preview
+        "preview": preview,
     }
 
 
 # ── SSE streaming chat endpoint ──────────────────────────────────────────
+
 
 @app.post("/chat/stream")
 async def chat_stream(request: ChatRequest):
@@ -318,18 +339,30 @@ async def chat_stream(request: ChatRequest):
                     "code": None,
                     "result": None,
                     "error": None,
-                    "output_type": None
+                    "output_type": None,
                 }
                 config = {"configurable": {"on_token": on_token}}
                 state = initial_state
                 async for event in agent_graph.astream(initial_state, config=config):
                     for node_name, state_update in event.items():
                         state = {**state, **state_update}
-                        await queue.put({"type": "node_done", "node": node_name, "state": state_update})
+                        await queue.put(
+                            {
+                                "type": "node_done",
+                                "node": node_name,
+                                "state": state_update,
+                            }
+                        )
                 await queue.put({"type": "graph_done"})
                 return state
             except Exception as e:
-                await queue.put({"type": "error", "error": str(e), "traceback": traceback.format_exc()})
+                await queue.put(
+                    {
+                        "type": "error",
+                        "error": str(e),
+                        "traceback": traceback.format_exc(),
+                    }
+                )
                 return None
 
         graph_task = asyncio.create_task(run_graph())
@@ -366,25 +399,29 @@ async def chat_stream(request: ChatRequest):
             elif isinstance(res, list):
                 output_type = "chart_list"
 
-            yield _sse({
-                "phase": "done",
-                "query": request.query,
-                "generated_code": final_state.get("code"),
-                "result": res,
-                "type": output_type,
-                "attempts": 1,
-                "elapsed_seconds": round(elapsed, 1),
-            })
+            yield _sse(
+                {
+                    "phase": "done",
+                    "query": request.query,
+                    "generated_code": final_state.get("code"),
+                    "result": res,
+                    "type": output_type,
+                    "attempts": 1,
+                    "elapsed_seconds": round(elapsed, 1),
+                }
+            )
         else:
-            yield _sse({
-                "phase": "done",
-                "query": request.query,
-                "generated_code": "",
-                "result": {"error": "Graph execution failed"},
-                "type": "text",
-                "attempts": 1,
-                "elapsed_seconds": round(elapsed, 1),
-            })
+            yield _sse(
+                {
+                    "phase": "done",
+                    "query": request.query,
+                    "generated_code": "",
+                    "result": {"error": "Graph execution failed"},
+                    "type": "text",
+                    "attempts": 1,
+                    "elapsed_seconds": round(elapsed, 1),
+                }
+            )
 
     return StreamingResponse(
         event_generator(),
@@ -423,7 +460,7 @@ async def dashboard_chat_stream(request: DashboardChatRequest):
             dashboard_state_dict = {
                 "filters": request.dashboard_state.filters.model_dump(),
                 "kpis": request.dashboard_state.kpis,
-                "mappings": request.dashboard_state.mappings
+                "mappings": request.dashboard_state.mappings,
             }
 
         async def run_graph():
@@ -437,19 +474,34 @@ async def dashboard_chat_stream(request: DashboardChatRequest):
                     "code": None,
                     "result": None,
                     "error": None,
-                    "output_type": None
+                    "output_type": None,
                 }
                 config = {"configurable": {"on_token": on_token}}
                 state = initial_state
-                async for event in dashboard_agent_graph.astream(initial_state, config=config):
+                async for event in dashboard_agent_graph.astream(
+                    initial_state, config=config
+                ):
                     for node_name, state_update in event.items():
                         state = {**state, **state_update}
-                        await queue.put({"type": "node_done", "node": node_name, "state": state_update})
+                        await queue.put(
+                            {
+                                "type": "node_done",
+                                "node": node_name,
+                                "state": state_update,
+                            }
+                        )
                 await queue.put({"type": "graph_done"})
                 return state
             except Exception as e:
                 import traceback
-                await queue.put({"type": "error", "error": str(e), "traceback": traceback.format_exc()})
+
+                await queue.put(
+                    {
+                        "type": "error",
+                        "error": str(e),
+                        "traceback": traceback.format_exc(),
+                    }
+                )
                 return None
 
         graph_task = asyncio.create_task(run_graph())
@@ -486,25 +538,29 @@ async def dashboard_chat_stream(request: DashboardChatRequest):
             elif isinstance(res, list):
                 output_type = "chart_list"
 
-            yield _sse({
-                "phase": "done",
-                "query": request.query,
-                "generated_code": final_state.get("code"),
-                "result": res,
-                "type": output_type,
-                "attempts": 1,
-                "elapsed_seconds": round(elapsed, 1),
-            })
+            yield _sse(
+                {
+                    "phase": "done",
+                    "query": request.query,
+                    "generated_code": final_state.get("code"),
+                    "result": res,
+                    "type": output_type,
+                    "attempts": 1,
+                    "elapsed_seconds": round(elapsed, 1),
+                }
+            )
         else:
-            yield _sse({
-                "phase": "done",
-                "query": request.query,
-                "generated_code": "",
-                "result": {"error": "Graph execution failed"},
-                "type": "text",
-                "attempts": 1,
-                "elapsed_seconds": round(elapsed, 1),
-            })
+            yield _sse(
+                {
+                    "phase": "done",
+                    "query": request.query,
+                    "generated_code": "",
+                    "result": {"error": "Graph execution failed"},
+                    "type": "text",
+                    "attempts": 1,
+                    "elapsed_seconds": round(elapsed, 1),
+                }
+            )
 
     # ── CRITICAL BUG FIX: was missing `return` — endpoint did nothing ────
     return StreamingResponse(
@@ -520,6 +576,7 @@ async def dashboard_chat_stream(request: DashboardChatRequest):
 
 # ── Non-streaming fallback chat ──────────────────────────────────────────
 
+
 @app.post("/chat")
 async def chat(request: ChatRequest):
     file_path = _get_file_path(request.filename)
@@ -533,7 +590,7 @@ async def chat(request: ChatRequest):
         "code": None,
         "result": None,
         "error": None,
-        "output_type": None
+        "output_type": None,
     }
 
     final_state = await agent_graph.ainvoke(initial_state)
@@ -567,11 +624,7 @@ async def auto_charts(request: AutoChartRequest):
     code = await generate_auto_charts_code(schema, sample)
     logger.info("Auto-charts code generated")
     result = await _run_sync(execute_code, code, file_path)
-    return {
-        "generated_code": code,
-        "charts": result,
-        "attempts": 1
-    }
+    return {"generated_code": code, "charts": result, "attempts": 1}
 
 
 @app.post("/dashboard")
@@ -600,7 +653,9 @@ async def get_analysis_dashboard(request: AnalysisDashboardRequest):
 
 
 @app.post("/api/swarm/analyze", response_model=SwarmAnalyzeResponse)
-async def swarm_analyze(request: SwarmAnalyzeRequest, background_tasks: BackgroundTasks):
+async def swarm_analyze(
+    request: SwarmAnalyzeRequest, background_tasks: BackgroundTasks
+):
     """Submit a new swarm analysis job.
 
     Creates a job, queues the 6-agent pipeline to run in the background,
@@ -654,13 +709,17 @@ async def swarm_result(job_id: str):
     if job.status == "running":
         return JSONResponse(
             status_code=202,
-            content={"status": "running", "progress": job.progress, "message": "Pipeline still running..."}
+            content={
+                "status": "running",
+                "progress": job.progress,
+                "message": "Pipeline still running...",
+            },
         )
 
     if job.status == "failed":
         return JSONResponse(
             status_code=500,
-            content={"status": "failed", "error": job.error or "Unknown error"}
+            content={"status": "failed", "error": job.error or "Unknown error"},
         )
 
     result = job.result or {}
@@ -673,16 +732,22 @@ async def swarm_result(job_id: str):
 
 
 @app.post("/api/swarm/feedback")
-async def swarm_feedback(request: SwarmFeedbackRequest, background_tasks: BackgroundTasks):
+async def swarm_feedback(
+    request: SwarmFeedbackRequest, background_tasks: BackgroundTasks
+):
     """Submit feedback to trigger a revision cycle on an existing job."""
     job = get_job(request.job_id)
     if not job:
         raise HTTPException(status_code=404, detail="Job not found")
 
     if job.status != "completed":
-        raise HTTPException(status_code=400, detail="Can only provide feedback on completed jobs")
+        raise HTTPException(
+            status_code=400, detail="Can only provide feedback on completed jobs"
+        )
 
-    logger.info(f"🔄 Swarm feedback received for job {request.job_id}: {request.feedback[:80]}...")
+    logger.info(
+        f"🔄 Swarm feedback received for job {request.job_id}: {request.feedback[:80]}..."
+    )
 
     # Create a new follow-up job with the feedback as the query
     follow_up = create_job(
@@ -694,10 +759,15 @@ async def swarm_feedback(request: SwarmFeedbackRequest, background_tasks: Backgr
 
     background_tasks.add_task(run_job, follow_up.job_id)
 
-    return {"job_id": follow_up.job_id, "status": "queued", "message": "Follow-up analysis queued"}
+    return {
+        "job_id": follow_up.job_id,
+        "status": "queued",
+        "message": "Follow-up analysis queued",
+    }
 
 
 # ── WebSocket: Real-time swarm progress streaming ────────────────────
+
 
 @app.websocket("/ws/swarm/{job_id}")
 async def swarm_websocket(websocket: WebSocket, job_id: str):
@@ -727,7 +797,14 @@ async def swarm_websocket(websocket: WebSocket, job_id: str):
             except asyncio.TimeoutError:
                 # Send heartbeat ping to keep connection alive
                 try:
-                    await websocket.send_json({"agent": "system", "action": "heartbeat", "message": "ping", "progress": -1})
+                    await websocket.send_json(
+                        {
+                            "agent": "system",
+                            "action": "heartbeat",
+                            "message": "ping",
+                            "progress": -1,
+                        }
+                    )
                 except Exception:
                     break
 
@@ -740,7 +817,12 @@ async def swarm_websocket(websocket: WebSocket, job_id: str):
 
 
 # ── Export Endpoint ─────────────────────────────────────────────────────────
-from services.export_service import build_notebook, build_pdf, build_conversation_notebook, build_conversation_pdf
+from services.export_service import (
+    build_conversation_notebook,
+    build_conversation_pdf,
+    build_notebook,
+    build_pdf,
+)
 
 
 class ExportRequest(BaseModel):
@@ -756,7 +838,9 @@ async def export_solution(req: ExportRequest):
     """Generate and return an .ipynb or PDF export of the problem/code/solution."""
     fmt = req.format.lower()
     if fmt not in ("notebook", "pdf"):
-        raise HTTPException(status_code=400, detail="format must be 'notebook' or 'pdf'")
+        raise HTTPException(
+            status_code=400, detail="format must be 'notebook' or 'pdf'"
+        )
 
     if fmt == "notebook":
         data = build_notebook(req.problem, req.user_code, req.solution, req.title)
@@ -792,7 +876,9 @@ async def export_conversation(req: ConversationExportRequest):
     """Export the full chat conversation as a notebook or PDF."""
     fmt = req.format.lower()
     if fmt not in ("notebook", "pdf"):
-        raise HTTPException(status_code=400, detail="format must be 'notebook' or 'pdf'")
+        raise HTTPException(
+            status_code=400, detail="format must be 'notebook' or 'pdf'"
+        )
 
     msgs = [m.model_dump() for m in req.messages]
 
@@ -814,6 +900,7 @@ async def export_conversation(req: ConversationExportRequest):
 
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(
         "main:app",
         host="0.0.0.0",
@@ -821,4 +908,3 @@ if __name__ == "__main__":
         log_level="info",
         access_log=True,
     )
-

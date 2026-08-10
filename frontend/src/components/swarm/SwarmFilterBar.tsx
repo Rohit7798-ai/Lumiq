@@ -24,9 +24,14 @@ const DATE_PRESET_LABELS: Record<string, string> = {
   custom: "Custom",
 };
 
-export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps) {
+export default function SwarmFilterBar({
+  config,
+  onApply,
+}: SwarmFilterBarProps) {
   const [dateRange, setDateRange] = useState("30d");
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(["All"]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([
+    "All",
+  ]);
   const [searchTerm, setSearchTerm] = useState("");
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -67,24 +72,29 @@ export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps)
         {/* Date range presets */}
         <div className="flex items-center gap-1 bg-zinc-100 theme-dark:bg-zinc-900 rounded-lg p-0.5 border border-zinc-200 theme-dark:border-zinc-800">
           <Calendar size={12} className="text-zinc-400 ml-2" />
-          {(config.date_presets || ["7d", "30d", "3mo", "1yr"]).map((preset) => (
-            <button
-              key={preset}
-              onClick={() => setDateRange(preset)}
-              className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
-                dateRange === preset
-                  ? "bg-white text-zinc-900 border border-zinc-250 shadow-sm theme-dark:bg-zinc-800 theme-dark:text-white theme-dark:border-zinc-700"
-                  : "text-zinc-500 hover:text-zinc-900 theme-dark:text-zinc-400 theme-dark:hover:text-white"
-              }`}
-            >
-              {DATE_PRESET_LABELS[preset] || preset}
-            </button>
-          ))}
+          {(config.date_presets || ["7d", "30d", "3mo", "1yr"]).map(
+            (preset) => (
+              <button
+                key={preset}
+                onClick={() => setDateRange(preset)}
+                className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+                  dateRange === preset
+                    ? "bg-white text-zinc-900 border border-zinc-250 shadow-sm theme-dark:bg-zinc-800 theme-dark:text-white theme-dark:border-zinc-700"
+                    : "text-zinc-500 hover:text-zinc-900 theme-dark:text-zinc-400 theme-dark:hover:text-white"
+                }`}
+              >
+                {DATE_PRESET_LABELS[preset] || preset}
+              </button>
+            ),
+          )}
         </div>
 
         {/* Search */}
         <div className="relative flex-1 min-w-[140px] max-w-[240px]">
-          <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
+          <Search
+            size={12}
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+          />
           <input
             type="text"
             value={searchTerm}
@@ -141,7 +151,9 @@ export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps)
           exit={{ height: 0, opacity: 0 }}
           className="mt-3 pt-3 border-t border-zinc-200 theme-dark:border-zinc-800"
         >
-          <div className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wide mb-2">Categories</div>
+          <div className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wide mb-2">
+            Categories
+          </div>
           <div className="flex flex-wrap gap-2">
             {config.category_options.map((cat) => (
               <button
@@ -160,7 +172,9 @@ export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps)
 
           {config.region_options.length > 1 && (
             <>
-              <div className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wide mt-3 mb-2">Regions</div>
+              <div className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wide mt-3 mb-2">
+                Regions
+              </div>
               <div className="flex flex-wrap gap-2">
                 {config.region_options.map((region) => (
                   <button

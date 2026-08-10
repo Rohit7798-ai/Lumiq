@@ -79,12 +79,31 @@ export default function DashboardShell({
   };
 
   const navItems = [
-    { id: "dashboard" as NavItemType, label: "Dashboard", icon: LayoutDashboard },
+    {
+      id: "dashboard" as NavItemType,
+      label: "Dashboard",
+      icon: LayoutDashboard,
+    },
     { id: "projects" as NavItemType, label: "Projects", icon: FolderKanban },
-    { id: "analytics" as NavItemType, label: "Analytics", icon: LineChart, requiresFile: true },
+    {
+      id: "analytics" as NavItemType,
+      label: "Analytics",
+      icon: LineChart,
+      requiresFile: true,
+    },
     { id: "swarm" as NavItemType, label: "Swarm AI", icon: BrainCircuit },
-    { id: "reports" as NavItemType, label: "Reports", icon: FileText, requiresFile: true },
-    { id: "files" as NavItemType, label: "Files", icon: FileSpreadsheet, requiresFile: true },
+    {
+      id: "reports" as NavItemType,
+      label: "Reports",
+      icon: FileText,
+      requiresFile: true,
+    },
+    {
+      id: "files" as NavItemType,
+      label: "Files",
+      icon: FileSpreadsheet,
+      requiresFile: true,
+    },
     { id: "settings" as NavItemType, label: "Settings", icon: SettingsIcon },
   ];
 
@@ -98,7 +117,6 @@ export default function DashboardShell({
 
   return (
     <div className="min-h-screen flex bg-neutral-50 text-zinc-900 theme-dark:bg-[#09090b] theme-dark:text-zinc-100 transition-colors duration-300 font-body antialiased">
-      
       {/* Mobile Drawer Menu Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
@@ -131,18 +149,26 @@ export default function DashboardShell({
                 animate={{ opacity: 1, x: 0 }}
                 className="flex flex-col"
               >
-                <span className="font-display font-semibold text-sm tracking-tight text-zinc-900 theme-dark:text-white">Lumiq</span>
-                <span className="text-[10px] text-zinc-400 theme-dark:text-zinc-500 font-medium">Data Workspace</span>
+                <span className="font-display font-semibold text-sm tracking-tight text-zinc-900 theme-dark:text-white">
+                  Lumiq
+                </span>
+                <span className="text-[10px] text-zinc-400 theme-dark:text-zinc-500 font-medium">
+                  Data Workspace
+                </span>
               </motion.div>
             )}
           </div>
-          
+
           {/* Collapse/Expand Toggle button (Desktop) */}
           <button
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
             className="hidden lg:flex items-center justify-center w-6 h-6 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 theme-dark:bg-zinc-800 theme-dark:border-zinc-700 theme-dark:text-zinc-400 theme-dark:hover:text-white theme-dark:hover:bg-zinc-700 transition-colors"
           >
-            {isSidebarCollapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+            {isSidebarCollapsed ? (
+              <ChevronRight size={14} />
+            ) : (
+              <ChevronLeft size={14} />
+            )}
           </button>
 
           {/* Close button (Mobile) */}
@@ -172,11 +198,12 @@ export default function DashboardShell({
                 }}
                 disabled={isDisabled}
                 className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-lg text-xs font-semibold tracking-wide transition-all duration-200 relative group
-                  ${isActive 
-                    ? "bg-zinc-100 text-zinc-900 theme-dark:bg-zinc-800/60 theme-dark:text-white font-bold" 
-                    : isDisabled 
-                      ? "opacity-35 cursor-not-allowed text-zinc-400" 
-                      : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900 theme-dark:text-zinc-400 theme-dark:hover:bg-zinc-800/40 theme-dark:hover:text-white"
+                  ${
+                    isActive
+                      ? "bg-zinc-100 text-zinc-900 theme-dark:bg-zinc-800/60 theme-dark:text-white font-bold"
+                      : isDisabled
+                        ? "opacity-35 cursor-not-allowed text-zinc-400"
+                        : "text-zinc-500 hover:bg-zinc-50 hover:text-zinc-900 theme-dark:text-zinc-400 theme-dark:hover:bg-zinc-800/40 theme-dark:hover:text-white"
                   }`}
               >
                 {/* Active Indicator Line */}
@@ -186,11 +213,16 @@ export default function DashboardShell({
                     className="absolute left-0 top-2 bottom-2 w-1 bg-blue-600 theme-dark:bg-blue-400 rounded-r-md"
                   />
                 )}
-                
-                <Icon size={16} className={`shrink-0 ${isActive ? "text-blue-600 theme-dark:text-blue-400" : "text-zinc-400 group-hover:text-zinc-900 theme-dark:group-hover:text-white"}`} />
-                
+
+                <Icon
+                  size={16}
+                  className={`shrink-0 ${isActive ? "text-blue-600 theme-dark:text-blue-400" : "text-zinc-400 group-hover:text-zinc-900 theme-dark:group-hover:text-white"}`}
+                />
+
                 {!isSidebarCollapsed && (
-                  <span className="truncate flex-1 text-left">{item.label}</span>
+                  <span className="truncate flex-1 text-left">
+                    {item.label}
+                  </span>
                 )}
 
                 {/* Lock badge for inactive csv actions */}
@@ -223,8 +255,12 @@ export default function DashboardShell({
               </div>
               {!isSidebarCollapsed && (
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-zinc-900 theme-dark:text-white truncate">User Session</p>
-                  <p className="text-[10px] text-zinc-400 theme-dark:text-zinc-500 truncate">analyst@lumiq.ai</p>
+                  <p className="text-xs font-semibold text-zinc-900 theme-dark:text-white truncate">
+                    User Session
+                  </p>
+                  <p className="text-[10px] text-zinc-400 theme-dark:text-zinc-500 truncate">
+                    analyst@lumiq.ai
+                  </p>
                 </div>
               )}
             </button>
@@ -233,12 +269,14 @@ export default function DashboardShell({
             {isProfileDropdownOpen && (
               <div className="absolute bottom-full left-0 mb-2 w-full min-w-[200px] bg-white border border-zinc-200 rounded-xl shadow-lg p-2 z-50 theme-dark:bg-[#141416] theme-dark:border-zinc-800 animate-in fade-in slide-in-from-bottom-2">
                 <div className="px-3 py-2 border-b border-zinc-200 theme-dark:border-zinc-800 text-zinc-500">
-                  <p className="text-[9px] uppercase font-bold tracking-widest text-zinc-400">Active Workspace</p>
+                  <p className="text-[9px] uppercase font-bold tracking-widest text-zinc-400">
+                    Active Workspace
+                  </p>
                   <p className="text-xs font-semibold text-zinc-850 theme-dark:text-white mt-0.5 truncate">
                     {uploadedFilename ? uploadedFilename : "Local Sandbox"}
                   </p>
                 </div>
-                <button 
+                <button
                   onClick={() => {
                     setIsProfileDropdownOpen(false);
                     onNavItemClick("settings");
@@ -268,7 +306,6 @@ export default function DashboardShell({
 
       {/* RIGHT WORKSPACE WRAPPER */}
       <div className="flex-1 flex flex-col min-w-0">
-        
         {/* STICKY TOP NAVIGATION */}
         <header className="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-white border-b border-zinc-200 theme-dark:bg-[#141416]/85 theme-dark:border-zinc-800 backdrop-blur-xl">
           {/* Left: Breadcrumbs & Mobile Menu trigger */}
@@ -282,16 +319,22 @@ export default function DashboardShell({
 
             {/* Breadcrumb Navigation */}
             <nav className="hidden sm:flex items-center gap-2 text-xs font-semibold text-zinc-500 theme-dark:text-zinc-400">
-              <span className="hover:text-zinc-900 transition-colors">Lumiq</span>
+              <span className="hover:text-zinc-900 transition-colors">
+                Lumiq
+              </span>
               <span>/</span>
               {uploadedFilename && (
                 <>
-                  <span className="hover:text-zinc-900 max-w-[120px] truncate text-zinc-700 theme-dark:text-zinc-300">{uploadedFilename}</span>
+                  <span className="hover:text-zinc-900 max-w-[120px] truncate text-zinc-700 theme-dark:text-zinc-300">
+                    {uploadedFilename}
+                  </span>
                   <span>/</span>
                 </>
               )}
               <span className="text-zinc-900 font-bold theme-dark:text-white">
-                {activeNavItem ? getBreadcrumbLabel(activeNavItem.id) : "Overview"}
+                {activeNavItem
+                  ? getBreadcrumbLabel(activeNavItem.id)
+                  : "Overview"}
               </span>
             </nav>
           </div>
@@ -324,7 +367,9 @@ export default function DashboardShell({
               {isNotificationsOpen && (
                 <div className="absolute right-0 mt-3 w-80 bg-white border border-zinc-200 rounded-xl shadow-md p-4 z-50 theme-dark:bg-[#141416] theme-dark:border-zinc-800 animate-in fade-in slide-in-from-top-2">
                   <div className="flex justify-between items-center pb-2 border-b border-zinc-100 theme-dark:border-zinc-800">
-                    <span className="text-xs font-bold text-zinc-900 theme-dark:text-white">Recent Updates</span>
+                    <span className="text-xs font-bold text-zinc-900 theme-dark:text-white">
+                      Recent Updates
+                    </span>
                     <button
                       onClick={() => setIsNotificationsOpen(false)}
                       className="text-[10px] font-bold text-blue-600 hover:underline theme-dark:text-blue-400"
@@ -335,11 +380,18 @@ export default function DashboardShell({
                   <div className="py-3 space-y-3">
                     <div className="flex gap-3">
                       <div className="w-7 h-7 rounded-lg bg-zinc-100 theme-dark:bg-zinc-800 flex items-center justify-center shrink-0">
-                        <ShieldCheck size={14} className="text-zinc-700 theme-dark:text-zinc-200" />
+                        <ShieldCheck
+                          size={14}
+                          className="text-zinc-700 theme-dark:text-zinc-200"
+                        />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-zinc-800 theme-dark:text-zinc-200">Sandbox Ready</p>
-                        <p className="text-[10px] text-zinc-500 theme-dark:text-zinc-400 mt-0.5">Secure AI code sandbox is online.</p>
+                        <p className="text-xs font-semibold text-zinc-800 theme-dark:text-zinc-200">
+                          Sandbox Ready
+                        </p>
+                        <p className="text-[10px] text-zinc-500 theme-dark:text-zinc-400 mt-0.5">
+                          Secure AI code sandbox is online.
+                        </p>
                       </div>
                     </div>
                   </div>

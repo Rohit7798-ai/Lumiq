@@ -35,11 +35,11 @@ import {
 // Lazy-load heavy components to reduce initial bundle size and improve TTI
 const DashboardBuilder = dynamic(
   () => import("../components/DashboardBuilder"),
-  { ssr: false, loading: () => <ComponentLoader label="Dashboard" /> }
+  { ssr: false, loading: () => <ComponentLoader label="Dashboard" /> },
 );
 const AnalysisDashboard = dynamic(
   () => import("../components/AnalysisDashboard"),
-  { ssr: false, loading: () => <ComponentLoader label="Analysis Dashboard" /> }
+  { ssr: false, loading: () => <ComponentLoader label="Analysis Dashboard" /> },
 );
 
 function ComponentLoader({ label }: { label: string }) {
@@ -63,16 +63,29 @@ export default function Home() {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const tab = params.get("tab") as NavItemType;
-      if (tab && ["dashboard", "projects", "analytics", "reports", "files", "settings"].includes(tab)) {
+      if (
+        tab &&
+        [
+          "dashboard",
+          "projects",
+          "analytics",
+          "reports",
+          "files",
+          "settings",
+        ].includes(tab)
+      ) {
         setActiveTab(tab);
       }
     }
   }, []);
 
   // Analysis artifacts state
-  const [analysisArtifacts, setAnalysisArtifacts] = useState<AnalysisArtifact[]>([]);
+  const [analysisArtifacts, setAnalysisArtifacts] = useState<
+    AnalysisArtifact[]
+  >([]);
   const [isGeneratingDashboard, setIsGeneratingDashboard] = useState(false);
-  const [generatedDashboardData, setGeneratedDashboardData] = useState<any>(null);
+  const [generatedDashboardData, setGeneratedDashboardData] =
+    useState<any>(null);
   const [dashboardError, setDashboardError] = useState<string>("");
 
   const handleUploadSuccess = (filename: string, preview: any) => {
@@ -106,7 +119,10 @@ export default function Home() {
     setDashboardError("");
 
     try {
-      const data = await generateAnalysisDashboard(uploadedFilename, analysisArtifacts);
+      const data = await generateAnalysisDashboard(
+        uploadedFilename,
+        analysisArtifacts,
+      );
       setGeneratedDashboardData(data);
       setActiveTab("dashboard");
     } catch (err: any) {
@@ -131,7 +147,9 @@ export default function Home() {
       <div className="w-12 h-12 rounded-lg bg-zinc-100 text-zinc-850 dark:bg-zinc-800 dark:text-white flex items-center justify-center mb-6 border border-zinc-200 dark:border-zinc-700">
         <ShieldAlert size={22} />
       </div>
-      <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-white mb-2">{title}</h3>
+      <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-white mb-2">
+        {title}
+      </h3>
       <p className="text-xs text-zinc-500 theme-dark:text-zinc-400 max-w-sm mb-6 leading-relaxed">
         {desc}
       </p>
@@ -176,21 +194,27 @@ export default function Home() {
                     <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.15] tracking-tight text-zinc-900 theme-dark:text-white">
                       Turn Complex Data <br />
                       <span>into </span>
-                      <span className="text-blue-600 theme-dark:text-blue-400 font-semibold">Concrete Clarity.</span>
+                      <span className="text-blue-600 theme-dark:text-blue-400 font-semibold">
+                        Concrete Clarity.
+                      </span>
                     </h1>
 
                     <p className="font-body text-sm text-zinc-550 theme-dark:text-zinc-400 max-w-xl leading-relaxed">
-                      Ingest your most complex spreadsheets and datasets. Instantly build high-fidelity interactive reports, compute metrics, and query insights in plain English.
+                      Ingest your most complex spreadsheets and datasets.
+                      Instantly build high-fidelity interactive reports, compute
+                      metrics, and query insights in plain English.
                     </p>
 
                     <div className="flex items-center gap-4 pt-2">
                       <button
-                        onClick={() => document.getElementById("file-upload-input")?.click()}
+                        onClick={() =>
+                          document.getElementById("file-upload-input")?.click()
+                        }
                         className="bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 px-6 py-3 rounded-lg font-body font-semibold text-xs transition duration-300 shadow-sm active:scale-95 cursor-pointer flex items-center gap-2"
                       >
                         Start Analyzing <Plus size={14} />
                       </button>
-                      <button 
+                      <button
                         onClick={() => setActiveTab("projects")}
                         className="bg-white hover:bg-zinc-50 text-zinc-800 px-6 py-3 rounded-lg font-body font-semibold text-xs border border-zinc-200 shadow-sm transition duration-300 active:scale-95 flex items-center gap-2 cursor-pointer theme-dark:bg-[#141416] theme-dark:text-white theme-dark:border-zinc-800"
                       >
@@ -210,10 +234,26 @@ export default function Home() {
                 {/* KPI/Stats Highlights */}
                 <section className="grid grid-cols-2 md:grid-cols-4 gap-5">
                   {[
-                    { value: "50+", label: "Formats Supported", desc: "CSV, XLSX, TSV, Parquet & JSON" },
-                    { value: "2.4s", label: "Average Parser speed", desc: "Upload to visual workspace" },
-                    { value: "99.99%", label: "Uptime SLA", desc: "Reliable pipeline computing" },
-                    { value: "10K+", label: "Active Analysts", desc: "Globally and scaling" },
+                    {
+                      value: "50+",
+                      label: "Formats Supported",
+                      desc: "CSV, XLSX, TSV, Parquet & JSON",
+                    },
+                    {
+                      value: "2.4s",
+                      label: "Average Parser speed",
+                      desc: "Upload to visual workspace",
+                    },
+                    {
+                      value: "99.99%",
+                      label: "Uptime SLA",
+                      desc: "Reliable pipeline computing",
+                    },
+                    {
+                      value: "10K+",
+                      label: "Active Analysts",
+                      desc: "Globally and scaling",
+                    },
                   ].map((stat, idx) => (
                     <div
                       key={idx}
@@ -295,7 +335,8 @@ export default function Home() {
                         {uploadedFilename}
                       </h2>
                       <p className="text-[10px] text-zinc-550 mt-0.5">
-                        Dataset is fully parsed and loaded in the secure sandbox.
+                        Dataset is fully parsed and loaded in the secure
+                        sandbox.
                       </p>
                     </div>
                   </div>
@@ -334,7 +375,10 @@ export default function Home() {
                     />
                   </div>
                 ) : (
-                  <DashboardBuilder filename={uploadedFilename} previewData={previewData} />
+                  <DashboardBuilder
+                    filename={uploadedFilename}
+                    previewData={previewData}
+                  />
                 )}
               </div>
             )}
@@ -346,8 +390,12 @@ export default function Home() {
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="flex justify-between items-center pb-4 border-b border-zinc-200 theme-dark:border-zinc-800">
               <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">Workspace Projects</h1>
-                <p className="text-xs text-zinc-500 mt-0.5">List of active data analysis files and uploaded sandboxes.</p>
+                <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">
+                  Workspace Projects
+                </h1>
+                <p className="text-xs text-zinc-500 mt-0.5">
+                  List of active data analysis files and uploaded sandboxes.
+                </p>
               </div>
             </div>
 
@@ -363,8 +411,13 @@ export default function Home() {
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-white truncate">{uploadedFilename}</h3>
-                    <p className="text-[10px] text-zinc-500 mt-0.5">Uploaded recently • {previewData?.data?.length || 0} rows parsed</p>
+                    <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-white truncate">
+                      {uploadedFilename}
+                    </h3>
+                    <p className="text-[10px] text-zinc-500 mt-0.5">
+                      Uploaded recently • {previewData?.data?.length || 0} rows
+                      parsed
+                    </p>
                   </div>
                   <div className="flex gap-2 mt-2">
                     <button
@@ -387,8 +440,13 @@ export default function Home() {
                     <FileSpreadsheet size={18} />
                   </div>
                   <div>
-                    <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-white">No active CSV files</h3>
-                    <p className="text-[10px] text-zinc-500 mt-1 max-w-[200px]">Upload a spreadsheet on the main Dashboard to open a project.</p>
+                    <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-white">
+                      No active CSV files
+                    </h3>
+                    <p className="text-[10px] text-zinc-500 mt-1 max-w-[200px]">
+                      Upload a spreadsheet on the main Dashboard to open a
+                      project.
+                    </p>
                   </div>
                   <button
                     onClick={() => setActiveTab("dashboard")}
@@ -410,11 +468,17 @@ export default function Home() {
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-zinc-300 truncate">Q2_Sales_Report.csv</h3>
-                  <p className="text-[10px] text-zinc-500 mt-0.5 font-mono">Archived 2 days ago • 1,240 rows</p>
+                  <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-zinc-300 truncate">
+                    Q2_Sales_Report.csv
+                  </h3>
+                  <p className="text-[10px] text-zinc-500 mt-0.5 font-mono">
+                    Archived 2 days ago • 1,240 rows
+                  </p>
                 </div>
                 <div className="text-left mt-2">
-                  <span className="text-[10px] text-zinc-500 italic">Read-only repository</span>
+                  <span className="text-[10px] text-zinc-500 italic">
+                    Read-only repository
+                  </span>
                 </div>
               </div>
 
@@ -428,11 +492,17 @@ export default function Home() {
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-zinc-300 truncate">marketing_campaign_dataset.csv</h3>
-                  <p className="text-[10px] text-zinc-500 mt-0.5 font-mono">Archived 1 week ago • 4,500 rows</p>
+                  <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-zinc-300 truncate">
+                    marketing_campaign_dataset.csv
+                  </h3>
+                  <p className="text-[10px] text-zinc-500 mt-0.5 font-mono">
+                    Archived 1 week ago • 4,500 rows
+                  </p>
                 </div>
                 <div className="text-left mt-2">
-                  <span className="text-[10px] text-zinc-500 italic">Read-only repository</span>
+                  <span className="text-[10px] text-zinc-500 italic">
+                    Read-only repository
+                  </span>
                 </div>
               </div>
             </div>
@@ -456,7 +526,10 @@ export default function Home() {
                 <div className="lg:col-span-4 flex flex-col bg-white border border-zinc-200 shadow-sm p-5 rounded-xl theme-dark:bg-[#141416] theme-dark:border-zinc-800 h-[calc(100vh-220px)] min-h-[500px] overflow-hidden">
                   <div className="flex items-center gap-2.5 border-b border-zinc-100 theme-dark:border-zinc-800 pb-4 mb-4">
                     <div className="p-1.5 rounded-lg bg-zinc-100 text-zinc-800 theme-dark:bg-zinc-800 theme-dark:text-zinc-200 border border-zinc-200 theme-dark:border-zinc-700">
-                      <Sparkles size={14} className="text-blue-600 theme-dark:text-blue-400 animate-pulse" />
+                      <Sparkles
+                        size={14}
+                        className="text-blue-600 theme-dark:text-blue-400 animate-pulse"
+                      />
                     </div>
                     <div>
                       <h3 className="font-display text-xs font-bold text-zinc-800 theme-dark:text-white uppercase tracking-wider">
@@ -482,9 +555,12 @@ export default function Home() {
                           <LayoutDashboard size={16} />
                         </div>
                         <div className="space-y-1">
-                          <p className="text-xs font-semibold text-zinc-700 theme-dark:text-zinc-200">No artifacts collected yet</p>
+                          <p className="text-xs font-semibold text-zinc-700 theme-dark:text-zinc-200">
+                            No artifacts collected yet
+                          </p>
                           <p className="text-[10px] text-zinc-500 leading-relaxed max-w-[200px] mx-auto">
-                            Ask questions in the chat to automatically generate visual artifacts.
+                            Ask questions in the chat to automatically generate
+                            visual artifacts.
                           </p>
                         </div>
                       </div>
@@ -502,16 +578,30 @@ export default function Home() {
                             >
                               <div className="flex items-center gap-2.5 min-w-0">
                                 <div className="shrink-0 p-1.5 rounded-lg bg-white theme-dark:bg-zinc-800 border border-zinc-200 theme-dark:border-zinc-700">
-                                  {art.type === "chart" || art.type === "plotly_chart" || art.type === "image_chart" ? (
-                                    <BarChart3 size={13} className="text-zinc-700 dark:text-zinc-300" />
+                                  {art.type === "chart" ||
+                                  art.type === "plotly_chart" ||
+                                  art.type === "image_chart" ? (
+                                    <BarChart3
+                                      size={13}
+                                      className="text-zinc-700 dark:text-zinc-300"
+                                    />
                                   ) : art.type === "table" ? (
-                                    <LayoutDashboard size={13} className="text-zinc-700 dark:text-zinc-300" />
+                                    <LayoutDashboard
+                                      size={13}
+                                      className="text-zinc-700 dark:text-zinc-300"
+                                    />
                                   ) : (
-                                    <MessageSquare size={13} className="text-zinc-700 dark:text-zinc-300" />
+                                    <MessageSquare
+                                      size={13}
+                                      className="text-zinc-700 dark:text-zinc-300"
+                                    />
                                   )}
                                 </div>
                                 <div className="min-w-0">
-                                  <p className="text-xs font-semibold text-zinc-800 theme-dark:text-zinc-100 truncate max-w-[150px] sm:max-w-[180px] lg:max-w-[140px] xl:max-w-[170px]" title={art.title}>
+                                  <p
+                                    className="text-xs font-semibold text-zinc-800 theme-dark:text-zinc-100 truncate max-w-[150px] sm:max-w-[180px] lg:max-w-[140px] xl:max-w-[170px]"
+                                    title={art.title}
+                                  >
                                     {art.title}
                                   </p>
                                   <p className="text-[9px] text-zinc-500 font-mono capitalize mt-0.5">
@@ -569,7 +659,7 @@ export default function Home() {
             ) : (
               renderLockStatePrompt(
                 "Analytics is Locked",
-                "You must upload a CSV file to begin running visual queries and executing Python scripts inside the sandbox."
+                "You must upload a CSV file to begin running visual queries and executing Python scripts inside the sandbox.",
               )
             )}
           </div>
@@ -582,8 +672,13 @@ export default function Home() {
               <div className="space-y-6">
                 <div className="flex justify-between items-center pb-4 border-b border-zinc-200 theme-dark:border-zinc-800">
                   <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">Reports Panel</h1>
-                    <p className="text-xs text-zinc-550 mt-0.5">Consolidated executive summaries and print-ready pdf layouts.</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">
+                      Reports Panel
+                    </h1>
+                    <p className="text-xs text-zinc-550 mt-0.5">
+                      Consolidated executive summaries and print-ready pdf
+                      layouts.
+                    </p>
                   </div>
                   {generatedDashboardData && (
                     <button
@@ -599,24 +694,39 @@ export default function Home() {
                 {generatedDashboardData ? (
                   <div className="p-6 bg-white border border-zinc-200 rounded-xl theme-dark:bg-[#141416] theme-dark:border-zinc-800 space-y-6 shadow-sm">
                     <div className="space-y-2 border-b border-zinc-150 theme-dark:border-zinc-850 pb-4">
-                      <h2 className="text-base font-semibold text-zinc-900 theme-dark:text-white">Executive Report Summary</h2>
-                      <p className="text-xs text-zinc-500">Auto-generated narrative insights of your active sandbox.</p>
+                      <h2 className="text-base font-semibold text-zinc-900 theme-dark:text-white">
+                        Executive Report Summary
+                      </h2>
+                      <p className="text-xs text-zinc-500">
+                        Auto-generated narrative insights of your active
+                        sandbox.
+                      </p>
                     </div>
 
                     <div className="text-xs font-medium text-zinc-700 theme-dark:text-zinc-300 leading-relaxed bg-zinc-50 theme-dark:bg-zinc-900/40 p-5 rounded-lg border border-zinc-200 theme-dark:border-zinc-800 italic">
-                      {generatedDashboardData.executiveSummary || "No narrative executive summary generated yet. Chat with your dataset to gather insights."}
+                      {generatedDashboardData.executiveSummary ||
+                        "No narrative executive summary generated yet. Chat with your dataset to gather insights."}
                     </div>
 
                     <div className="space-y-3">
-                      <h3 className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Key Recommendations</h3>
+                      <h3 className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                        Key Recommendations
+                      </h3>
                       <ul className="space-y-2.5">
-                        {generatedDashboardData.recommendations?.map((rec: string, idx: number) => (
-                           <li key={idx} className="text-xs text-zinc-600 theme-dark:text-zinc-400 flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-zinc-800 theme-dark:bg-zinc-200 mt-1.5 shrink-0" />
-                            <span>{rec}</span>
-                          </li>
-                        )) || (
-                          <span className="text-xs text-zinc-450 italic">No recommendations extracted yet.</span>
+                        {generatedDashboardData.recommendations?.map(
+                          (rec: string, idx: number) => (
+                            <li
+                              key={idx}
+                              className="text-xs text-zinc-600 theme-dark:text-zinc-400 flex items-start gap-2"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-zinc-800 theme-dark:bg-zinc-200 mt-1.5 shrink-0" />
+                              <span>{rec}</span>
+                            </li>
+                          ),
+                        ) || (
+                          <span className="text-xs text-zinc-450 italic">
+                            No recommendations extracted yet.
+                          </span>
                         )}
                       </ul>
                     </div>
@@ -624,9 +734,13 @@ export default function Home() {
                 ) : (
                   <div className="flex flex-col items-center justify-center p-12 text-center bg-white theme-dark:bg-[#141416] border border-zinc-200 theme-dark:border-zinc-800 rounded-xl shadow-sm">
                     <FileText size={32} className="text-zinc-400 mb-4" />
-                    <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-zinc-200">No report generated</h3>
+                    <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-zinc-200">
+                      No report generated
+                    </h3>
                     <p className="text-xs text-zinc-500 max-w-sm mt-1 leading-relaxed">
-                      To generate a report, click the &ldquo;Generate Executive Dashboard&rdquo; button inside the Analytics chat sidebar after collecting charts.
+                      To generate a report, click the &ldquo;Generate Executive
+                      Dashboard&rdquo; button inside the Analytics chat sidebar
+                      after collecting charts.
                     </p>
                   </div>
                 )}
@@ -634,7 +748,7 @@ export default function Home() {
             ) : (
               renderLockStatePrompt(
                 "Reports is Locked",
-                "You must load a CSV and assemble some charts inside the Analytics panel to compile executive summaries."
+                "You must load a CSV and assemble some charts inside the Analytics panel to compile executive summaries.",
               )
             )}
           </div>
@@ -646,8 +760,12 @@ export default function Home() {
             {uploadedFilename && previewData ? (
               <div className="space-y-6 animate-in fade-in duration-300">
                 <div className="pb-4 border-b border-zinc-200 theme-dark:border-zinc-800">
-                  <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">Active Spreadsheet</h1>
-                  <p className="text-xs text-zinc-550 mt-0.5">Explore parsed lines and search values within column fields.</p>
+                  <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">
+                    Active Spreadsheet
+                  </h1>
+                  <p className="text-xs text-zinc-550 mt-0.5">
+                    Explore parsed lines and search values within column fields.
+                  </p>
                 </div>
                 <div className="h-[calc(100vh-260px)] min-h-[450px]">
                   <DatasetPreview previewData={previewData} />
@@ -656,7 +774,7 @@ export default function Home() {
             ) : (
               renderLockStatePrompt(
                 "Files Explorer is Locked",
-                "Please upload a spreadsheet first to view its rows, filter values, and explore attribute names."
+                "Please upload a spreadsheet first to view its rows, filter values, and explore attribute names.",
               )
             )}
           </div>
@@ -666,8 +784,13 @@ export default function Home() {
         {activeTab === "settings" && (
           <div className="space-y-6 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
             <div className="pb-4 border-b border-zinc-200 theme-dark:border-zinc-800">
-              <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">Application Settings</h1>
-              <p className="text-xs text-zinc-550 mt-0.5">Configure model configurations, workspace theme preferences, and API integrations.</p>
+              <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">
+                Application Settings
+              </h1>
+              <p className="text-xs text-zinc-550 mt-0.5">
+                Configure model configurations, workspace theme preferences, and
+                API integrations.
+              </p>
             </div>
 
             <div className="bg-white border border-zinc-200 rounded-xl shadow-sm p-6 space-y-6 theme-dark:bg-[#141416] theme-dark:border-zinc-800">
@@ -680,7 +803,9 @@ export default function Home() {
                   defaultValue="sonnet"
                   className="w-full px-4 py-3 bg-zinc-50 text-zinc-800 placeholder-zinc-400 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-600/20 text-xs font-semibold theme-dark:bg-zinc-900 theme-dark:text-white theme-dark:border-zinc-800"
                 >
-                  <option value="sonnet">Claude 3.5 Sonnet (Recommended)</option>
+                  <option value="sonnet">
+                    Claude 3.5 Sonnet (Recommended)
+                  </option>
                   <option value="gemini-flash">Gemini 3.5 Flash (Fast)</option>
                   <option value="gpt-4o">GPT-4o (Standard)</option>
                 </select>
@@ -698,7 +823,9 @@ export default function Home() {
                     className="w-full px-4 py-3 bg-zinc-50 text-zinc-850 placeholder-zinc-400 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-600/20 text-xs font-semibold theme-dark:bg-zinc-900 theme-dark:text-white theme-dark:border-zinc-800"
                   />
                 </div>
-                <p className="text-[10px] text-zinc-500 font-mono">Used for running custom prompt endpoints if needed.</p>
+                <p className="text-[10px] text-zinc-500 font-mono">
+                  Used for running custom prompt endpoints if needed.
+                </p>
               </div>
 
               {/* Workspace Theme Preference */}
@@ -715,7 +842,9 @@ export default function Home() {
                     className="p-4 rounded-xl border border-zinc-200 hover:border-zinc-300 text-left bg-zinc-50 text-zinc-800 text-xs font-bold flex flex-col gap-1 transition-all theme-dark:bg-zinc-900 theme-dark:text-zinc-300 theme-dark:border-zinc-800"
                   >
                     <span>☀ Brand Light Theme</span>
-                    <span className="text-[10px] font-normal text-zinc-500">Default clean white and neutral gray layouts.</span>
+                    <span className="text-[10px] font-normal text-zinc-500">
+                      Default clean white and neutral gray layouts.
+                    </span>
                   </button>
                   <button
                     onClick={() => {
@@ -725,7 +854,9 @@ export default function Home() {
                     className="p-4 rounded-xl border border-zinc-800 text-left bg-zinc-900 text-white text-xs font-bold flex flex-col gap-1 transition-all"
                   >
                     <span>🌙 Zinc Dark Theme</span>
-                    <span className="text-[10px] font-normal text-zinc-400">Deep dark neutral zinc #09090b layouts.</span>
+                    <span className="text-[10px] font-normal text-zinc-400">
+                      Deep dark neutral zinc #09090b layouts.
+                    </span>
                   </button>
                 </div>
               </div>
