@@ -1,10 +1,9 @@
-import os
-import asyncio
 import logging
+import os
 import time
-import json
-from openai import AsyncOpenAI
+
 from dotenv import load_dotenv
+from openai import AsyncOpenAI
 
 load_dotenv()
 
@@ -16,6 +15,7 @@ NVIDIA_NIM_MODEL = os.getenv("NVIDIA_NIM_MODEL", "meta/llama-3.1-8b-instruct")
 
 # ── Async clients (generator client only) ──────────────────────────────────
 _clients: dict[str, AsyncOpenAI] = {}
+
 
 def _get_client() -> AsyncOpenAI:
     """Lazily initialize and return the async NVIDIA NIM client."""
@@ -104,7 +104,9 @@ async def _stream_nim(
             yield delta.content
 
     elapsed = time.perf_counter() - t0
-    logger.info(f"LLM stream finished in {elapsed:.1f}s  (role={role}, model={model_name})")
+    logger.info(
+        f"LLM stream finished in {elapsed:.1f}s  (role={role}, model={model_name})"
+    )
 
 
 # ── System prompts ───────────────────────────────────────────────────────
@@ -240,6 +242,7 @@ based on what would be most useful. Include a clear `narrative` explaining the k
 
 # ── Public functions ─────────────────────────────────────────────────────
 
+
 async def generate_pandas_code(query: str, schema: str) -> str:
     """
     Generates pandas code to answer the user's query using NVIDIA NIM.
@@ -254,7 +257,7 @@ async def generate_pandas_code(query: str, schema: str) -> str:
         code = code.replace("```python", "").replace("```", "").strip()
         return code
     except Exception as e:
-        return f"result = {{'type': 'text', 'narrative': 'API error.', 'data': 'Error calling NVIDIA NIM API: {str(e)}'}}"
+        return f"result = {{'type': 'text', 'narrative': 'API error.', 'data': 'Error calling NVIDIA NIM API: {e!s}'}}"
 
 
 async def generate_pandas_code_stream(query: str, schema: str):
@@ -268,10 +271,12 @@ async def generate_pandas_code_stream(query: str, schema: str):
     prompt = _build_code_prompt(query, schema)
 
     try:
-        async for token in _stream_nim(_SYS_CODE, prompt, max_tokens=1200, role="generator"):
+        async for token in _stream_nim(
+            _SYS_CODE, prompt, max_tokens=1200, role="generator"
+        ):
             yield token
     except Exception as e:
-        yield f"result = {{'type': 'text', 'narrative': 'API error.', 'data': 'Error calling NVIDIA NIM API: {str(e)}'}}"
+        yield f"result = {{'type': 'text', 'narrative': 'API error.', 'data': 'Error calling NVIDIA NIM API: {e!s}'}}"
 
 
 async def generate_auto_charts_code(schema: str, sample: str) -> str:

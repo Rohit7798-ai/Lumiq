@@ -1,11 +1,12 @@
 import asyncio
-import json
-from typing import TypedDict, Optional, Any, Dict
-from langchain_core.messages import SystemMessage, HumanMessage
+from typing import Any, TypedDict
+
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
-from langgraph.graph import StateGraph, START, END
+from langgraph.graph import END, START, StateGraph
+
 from services.code_executor import execute_code
-from services.data_handler import get_dataset_schema, _profile_dataset_for_llm
+from services.data_handler import _profile_dataset_for_llm
 from services.shared_llm import get_generator_llm
 
 # ── System Prompts ───────────────────────────────────────────────────────
@@ -151,19 +152,22 @@ class AgentState(TypedDict):
     query: str
     file_path: str
     schema: str
-    code: Optional[str]
-    result: Optional[Any]
-    error: Optional[str]
-    output_type: Optional[str]
-    attempts: Optional[int]
+    code: str | None
+    result: Any | None
+    error: str | None
+    output_type: str | None
+    attempts: int | None
 
 
 # ── Graph Nodes ──────────────────────────────────────────────────────────
 
-async def generate_code_node(state: AgentState, config: Optional[RunnableConfig] = None) -> Dict[str, Any]:
+
+async def generate_code_node(
+    state: AgentState, config: RunnableConfig | None = None
+) -> dict[str, Any]:
     """Generates pandas code using a generator LLM."""
     llm = get_generator_llm()
-    
+
     file_path = state.get("file_path")
     if file_path:
         enriched_schema = _profile_dataset_for_llm(file_path)
@@ -171,23 +175,26 @@ async def generate_code_node(state: AgentState, config: Optional[RunnableConfig]
         enriched_schema = "No dataset file available."
 
     dynamic_sys_prompt = (
-        _SYS_CODE + 
-        "\n\nDATASET PROFILING DETAILS (use exact column names and spelling of values):\n" + 
-        enriched_schema
+        _SYS_CODE
+        + "\n\nDATASET PROFILING DETAILS (use exact column names and spelling of values):\n"
+        + enriched_schema
     )
-    
+
     user_content = (
         f"DATASET SCHEMA:\n{state['schema']}\n\n"
         f"USER QUESTION: {state['query']}\n\n"
         "Write Python code to answer the question. Pick the best output type (text/table/chart) "
         "based on what would be most useful. Include a rich, specific `narrative` explaining the key insight."
     )
-    messages = [SystemMessage(content=dynamic_sys_prompt), HumanMessage(content=user_content)]
-    
+    messages = [
+        SystemMessage(content=dynamic_sys_prompt),
+        HumanMessage(content=user_content),
+    ]
+
     on_token = None
     if config and "configurable" in config:
         on_token = config["configurable"].get("on_token")
-        
+
     if on_token:
         code_chunks = []
         async for chunk in llm.astream(messages):
@@ -198,31 +205,25 @@ async def generate_code_node(state: AgentState, config: Optional[RunnableConfig]
     else:
         response = await llm.ainvoke(messages)
         code = response.content
-        
+
     code = code.replace("```python", "").replace("```", "").strip()
-    return {
-        "code": code,
-        "attempts": 1
-    }
+    return {"code": code, "attempts": 1}
 
 
-async def execute_code_node(state: AgentState) -> Dict[str, Any]:
+async def execute_code_node(state: AgentState) -> dict[str, Any]:
     """Executes code in the bounded thread pool to prevent blocking."""
     loop = asyncio.get_running_loop()
     from functools import partial
+
     from services.code_executor import _executor
 
     exec_result = await loop.run_in_executor(
-        _executor,
-        partial(execute_code, state["code"], state["file_path"])
+        _executor, partial(execute_code, state["code"], state["file_path"])
     )
 
     if isinstance(exec_result, dict) and "error" in exec_result:
         error_msg = exec_result.get("traceback", exec_result["error"])
-        return {
-            "error": error_msg,
-            "result": exec_result
-        }
+        return {"error": error_msg, "result": exec_result}
 
     out_type = "text"
     if isinstance(exec_result, dict) and "type" in exec_result:
@@ -233,24 +234,22 @@ async def execute_code_node(state: AgentState) -> Dict[str, Any]:
     # Defensive clean: if code doesn't contain matplotlib/sns plotting calls, strip any leaked image
     if isinstance(exec_result, dict) and "image" in exec_result:
         code_lower = state["code"].lower()
-        if not any(w in code_lower for w in ["plt.", "sns.", "fig.", "plot", "matplotlib"]):
+        if not any(
+            w in code_lower for w in ["plt.", "sns.", "fig.", "plot", "matplotlib"]
+        ):
             exec_result.pop("image", None)
             if exec_result.get("type") == "image_chart":
                 exec_result["type"] = "text"
                 out_type = "text"
 
-    return {
-        "result": exec_result,
-        "output_type": out_type,
-        "error": None
-    }
+    return {"result": exec_result, "output_type": out_type, "error": None}
 
 
-async def fix_code_node(state: AgentState) -> Dict[str, Any]:
+async def fix_code_node(state: AgentState) -> dict[str, Any]:
     """Fixes broken Python code using the debugger LLM prompt _SYS_FIX."""
     llm = get_generator_llm()
     attempts = state.get("attempts", 1) + 1
-    
+
     user_content = (
         f"DATASET SCHEMA:\n{state['schema']}\n\n"
         f"USER QUESTION: {state['query']}\n\n"
@@ -261,15 +260,11 @@ async def fix_code_node(state: AgentState) -> Dict[str, Any]:
     messages = [SystemMessage(content=_SYS_FIX), HumanMessage(content=user_content)]
     response = await llm.ainvoke(messages)
     code = response.content.replace("```python", "").replace("```", "").strip()
-    
-    return {
-        "code": code,
-        "attempts": attempts,
-        "error": None
-    }
+
+    return {"code": code, "attempts": attempts, "error": None}
 
 
-async def finalize_narrative_node(state: AgentState) -> Dict[str, Any]:
+async def finalize_narrative_node(state: AgentState) -> dict[str, Any]:
     """
     Defensive node: ensures result has a narrative without making an extra LLM call.
     The system prompt now mandates a narrative, so this is only a safety net
@@ -294,6 +289,7 @@ async def finalize_narrative_node(state: AgentState) -> Dict[str, Any]:
 
 # ── Routing ───────────────────────────────────────────────────────────────
 
+
 def should_retry(state: AgentState) -> str:
     """Routes to fix_code node if there is an error and max attempts have not been reached."""
     if state.get("error") and state.get("attempts", 0) < 3:
@@ -312,14 +308,11 @@ def build_agent_graph():
 
     builder.add_edge(START, "generate_code")
     builder.add_edge("generate_code", "execute_code")
-    
+
     builder.add_conditional_edges(
         "execute_code",
         should_retry,
-        {
-            "fix_code": "fix_code",
-            "finalize_narrative": "finalize_narrative"
-        }
+        {"fix_code": "fix_code", "finalize_narrative": "finalize_narrative"},
     )
     builder.add_edge("fix_code", "execute_code")
     builder.add_edge("finalize_narrative", END)

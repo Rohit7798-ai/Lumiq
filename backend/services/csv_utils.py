@@ -12,13 +12,12 @@ re-scanning the file on every single request.
 import csv
 import io
 import os
-from typing import Tuple, Dict
-import pandas as pd
 
+import pandas as pd
 
 # ── Header detection cache ────────────────────────────────────────────────
 # Keyed by (file_path, mtime_int). Avoids re-scanning on every request.
-_header_cache: Dict[Tuple[str, int], int] = {}
+_header_cache: dict[tuple[str, int], int] = {}
 
 
 def _get_mtime(file_path: str) -> int:
@@ -81,7 +80,9 @@ def _detect_header_row(file_path: str, max_scan: int = 50) -> int:
             continue
 
         # A header should have mostly text (non-numeric) labels that aren't too long
-        non_numeric_count = sum(1 for f in non_empty_fields if not _is_numeric(f) and len(f) < 60)
+        non_numeric_count = sum(
+            1 for f in non_empty_fields if not _is_numeric(f) and len(f) < 60
+        )
         looks_like_header = (non_numeric_count / len(non_empty_fields)) >= 0.7
 
         if not looks_like_header:
@@ -91,7 +92,7 @@ def _detect_header_row(file_path: str, max_scan: int = 50) -> int:
         consecutive = 0
         numeric_rows = 0
 
-        for next_line in lines[idx + 1:]:
+        for next_line in lines[idx + 1 :]:
             next_stripped = next_line.strip()
             if not next_stripped:
                 break

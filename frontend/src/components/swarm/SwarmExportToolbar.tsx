@@ -10,12 +10,18 @@ interface SwarmExportToolbarProps {
   onExportCSV: () => void;
 }
 
-export default function SwarmExportToolbar({ dashboardRef, filename, onExportCSV }: SwarmExportToolbarProps) {
+export default function SwarmExportToolbar({
+  dashboardRef,
+  filename,
+  onExportCSV,
+}: SwarmExportToolbarProps) {
   const isExporting = useRef(false);
 
   const getCanvasBgColor = () => {
     if (typeof document !== "undefined") {
-      return document.documentElement.classList.contains("theme-dark") ? "#09090b" : "#fafafa";
+      return document.documentElement.classList.contains("theme-dark")
+        ? "#09090b"
+        : "#fafafa";
     }
     return "#fafafa";
   };
@@ -106,8 +112,13 @@ export default function SwarmExportToolbar({ dashboardRef, filename, onExportCSV
                      hover:bg-zinc-50 theme-dark:bg-zinc-900 theme-dark:border-zinc-800 theme-dark:hover:bg-zinc-800 transition-all cursor-pointer shadow-sm"
           title={`Export as ${label}`}
         >
-          <Icon size={12} className="text-zinc-500 theme-dark:text-zinc-400 transition-transform group-hover:scale-105" />
-          <span className="text-[10px] font-bold text-zinc-550 group-hover:text-zinc-900 theme-dark:text-zinc-400 theme-dark:group-hover:text-white transition">{label}</span>
+          <Icon
+            size={12}
+            className="text-zinc-500 theme-dark:text-zinc-400 transition-transform group-hover:scale-105"
+          />
+          <span className="text-[10px] font-bold text-zinc-550 group-hover:text-zinc-900 theme-dark:text-zinc-400 theme-dark:group-hover:text-white transition">
+            {label}
+          </span>
         </button>
       ))}
     </motion.div>

@@ -1,12 +1,14 @@
-import os
 import json
 import logging
-import pandas as pd
-import numpy as np
+import os
 import traceback
+
+import numpy as np
+import pandas as pd
+
 from services.ai_engine import _call_nim
-from services.csv_utils import smart_read_csv
 from services.code_executor import clean_value
+from services.csv_utils import smart_read_csv
 
 logger = logging.getLogger("julius.dashboard_generator")
 
@@ -42,6 +44,7 @@ def _safe_unique_list(series: pd.Series) -> list:
             return series.astype(str).dropna().unique().tolist()
         except Exception:
             return []
+
 
 # Prompt for identifying column mappings from the schema
 SYS_MAPPING = """\
@@ -94,11 +97,14 @@ Return EXACTLY a JSON object with this schema:
 Write deep, professional narrative statements. Do not write generic or basic text.
 """
 
+
 async def identify_column_mappings(schema: str, sample: str) -> dict:
     """Uses LLM to identify the column mappings from schema and sample rows."""
     prompt = f"DATASET SCHEMA:\n{schema}\n\nSAMPLE ROWS:\n{sample}"
     try:
-        response_text = await _call_nim(SYS_MAPPING, prompt, max_tokens=600, role="statistician")
+        response_text = await _call_nim(
+            SYS_MAPPING, prompt, max_tokens=600, role="statistician"
+        )
         # Strip any markdown fences
         response_text = response_text.replace("```json", "").replace("```", "").strip()
         mappings = json.loads(response_text)
@@ -106,6 +112,7 @@ async def identify_column_mappings(schema: str, sample: str) -> dict:
     except Exception as e:
         logger.error(f"LLM column mapping failed: {e}. Falling back to heuristics.")
         return {}
+
 
 def run_heuristics_fallback(df: pd.DataFrame) -> dict:
     """Standard rule-based column mapping heuristics when LLM is unavailable or fails."""
@@ -119,24 +126,30 @@ def run_heuristics_fallback(df: pd.DataFrame) -> dict:
         "profit_col": None,
         "value_col": None,
         "scatter_x_col": None,
-        "scatter_y_col": None
+        "scatter_y_col": None,
     }
-    
+
     # Identify numeric and object/categorical columns
     numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
-    string_cols = df.select_dtypes(include=['object', 'category']).columns.tolist()
-    
+    string_cols = df.select_dtypes(include=["object", "category"]).columns.tolist()
+
     # Date mapping
     for c in cols:
         c_low = c.lower()
-        if any(w in c_low for w in ["date", "time", "year", "month", "created", "timestamp", "dt"]):
+        if any(
+            w in c_low
+            for w in ["date", "time", "year", "month", "created", "timestamp", "dt"]
+        ):
             mappings["date_col"] = c
             break
-            
+
     # Revenue mapping
     for c in numeric_cols:
         c_low = c.lower()
-        if any(w in c_low for w in ["revenue", "sales", "turnover", "total_amount", "grand_total"]):
+        if any(
+            w in c_low
+            for w in ["revenue", "sales", "turnover", "total_amount", "grand_total"]
+        ):
             mappings["revenue_col"] = c
             break
     if not mappings["revenue_col"]:
@@ -148,12 +161,18 @@ def run_heuristics_fallback(df: pd.DataFrame) -> dict:
     # Profit mapping
     for c in numeric_cols:
         c_low = c.lower()
-        if any(w in c_low for w in ["profit", "margin", "net_income", "earnings", "gain"]):
+        if any(
+            w in c_low for w in ["profit", "margin", "net_income", "earnings", "gain"]
+        ):
             mappings["profit_col"] = c
             break
-            
+
     # Value mapping (fallback to first numeric column not mapped to revenue/profit)
-    available_nums = [c for c in numeric_cols if c not in [mappings["revenue_col"], mappings["profit_col"]]]
+    available_nums = [
+        c
+        for c in numeric_cols
+        if c not in [mappings["revenue_col"], mappings["profit_col"]]
+    ]
     if available_nums:
         mappings["value_col"] = available_nums[0]
     else:
@@ -162,7 +181,10 @@ def run_heuristics_fallback(df: pd.DataFrame) -> dict:
     # Categories
     for c in string_cols:
         c_low = c.lower()
-        if any(w in c_low for w in ["category", "type", "genre", "product", "item", "class"]):
+        if any(
+            w in c_low
+            for w in ["category", "type", "genre", "product", "item", "class"]
+        ):
             mappings["category_col"] = c
             break
     if not mappings["category_col"] and string_cols:
@@ -181,7 +203,10 @@ def run_heuristics_fallback(df: pd.DataFrame) -> dict:
     # Regions
     for c in string_cols:
         c_low = c.lower()
-        if any(w in c_low for w in ["region", "country", "city", "state", "territory", "location"]):
+        if any(
+            w in c_low
+            for w in ["region", "country", "city", "state", "territory", "location"]
+        ):
             mappings["region_col"] = c
             break
 
@@ -189,29 +214,30 @@ def run_heuristics_fallback(df: pd.DataFrame) -> dict:
     if len(numeric_cols) >= 2:
         mappings["scatter_x_col"] = numeric_cols[0]
         mappings["scatter_y_col"] = numeric_cols[1]
-        
+
     return mappings
+
 
 def compute_growth_percentage(df: pd.DataFrame, date_col: str, value_col: str) -> float:
     """Calculates percentage growth of a target value column over time."""
     try:
         df_clean = df[[date_col, value_col]].dropna().copy()
-        df_clean[date_col] = pd.to_datetime(df_clean[date_col], errors='coerce')
+        df_clean[date_col] = pd.to_datetime(df_clean[date_col], errors="coerce")
         df_clean = df_clean.dropna()
         if df_clean.empty:
             return 0.0
-            
+
         df_clean = df_clean.sort_values(by=date_col)
         # Group by Month or Quarter
-        df_clean['period'] = df_clean[date_col].dt.to_period('M')
-        period_series = df_clean.groupby('period')[value_col].sum()
-        
+        df_clean["period"] = df_clean[date_col].dt.to_period("M")
+        period_series = df_clean.groupby("period")[value_col].sum()
+
         if len(period_series) >= 2:
             start_val = float(period_series.iloc[0])
             end_val = float(period_series.iloc[-1])
             if start_val > 0:
                 return round(((end_val - start_val) / start_val) * 100, 1)
-                
+
         # If not enough periods, compare first 10% of rows vs last 10% of rows
         n = max(1, int(len(df_clean) * 0.1))
         start_val = df_clean[value_col].head(n).mean()
@@ -222,20 +248,21 @@ def compute_growth_percentage(df: pd.DataFrame, date_col: str, value_col: str) -
         pass
     return 0.0
 
+
 async def generate_dashboard_data(file_path: str) -> dict:
     """Main function that generates dashboard data: column mapping, aggregations, and insights."""
     if not os.path.exists(file_path):
         return {"error": "Dataset file not found"}
-        
+
     try:
         # Load the dataframe
         df = smart_read_csv(file_path)
         if df.empty:
             return {"error": "Dataset is empty"}
-            
+
         total_rows = len(df)
         columns = df.columns.tolist()
-        
+
         # 1. Get schema representation
         schema_info = []
         for col in df.columns:
@@ -243,13 +270,15 @@ async def generate_dashboard_data(file_path: str) -> dict:
             n_unique = _safe_nunique(df[col], dropna=True)
             samples = df[col].dropna().head(2).tolist()
             sample_str = ", ".join(repr(s) for s in samples) if samples else "—"
-            schema_info.append(f"{col} ({dtype}): unique={n_unique}, samples=[{sample_str}]")
+            schema_info.append(
+                f"{col} ({dtype}): unique={n_unique}, samples=[{sample_str}]"
+            )
         schema_summary = "\n".join(schema_info)
         sample_rows_str = df.head(3).to_string()
 
         # 2. Get Column Mappings
         mappings = await identify_column_mappings(schema_summary, sample_rows_str)
-        
+
         # Merge mappings with heuristics if LLM failed/omitted items
         heuristics = run_heuristics_fallback(df)
         for key, val in heuristics.items():
@@ -279,7 +308,7 @@ async def generate_dashboard_data(file_path: str) -> dict:
             "total_revenue": None,
             "profit": None,
             "growth": 0.0,
-            "avg_value": None
+            "avg_value": None,
         }
 
         if revenue_col:
@@ -288,7 +317,7 @@ async def generate_dashboard_data(file_path: str) -> dict:
             kpis["profit"] = float(df[profit_col].sum())
         if value_col:
             kpis["avg_value"] = float(df[value_col].mean())
-            
+
         # Compute growth based on target value or revenue
         growth_source_col = revenue_col or value_col
         if date_col and growth_source_col:
@@ -303,33 +332,34 @@ async def generate_dashboard_data(file_path: str) -> dict:
                     kpis["growth"] = round(((end_val - start_val) / start_val) * 100, 1)
 
         # 4. Generate Chart Data
-        chart_data = {
-            "line": [],
-            "bar": [],
-            "pie": [],
-            "scatter": []
-        }
+        chart_data = {"line": [], "bar": [], "pie": [], "scatter": []}
 
         # Time Series -> Line Chart
         if date_col and value_col:
             try:
                 df_ts = df[[date_col, value_col]].dropna().copy()
-                df_ts[date_col] = pd.to_datetime(df_ts[date_col], errors='coerce')
+                df_ts[date_col] = pd.to_datetime(df_ts[date_col], errors="coerce")
                 df_ts = df_ts.dropna()
                 if not df_ts.empty:
                     df_ts = df_ts.sort_values(by=date_col)
                     # Bucket based on size: Day, Month, or Year
                     time_span = df_ts[date_col].max() - df_ts[date_col].min()
                     if time_span.days > 365 * 2:
-                        period = 'Y'
+                        period = "Y"
                     elif time_span.days > 60:
-                        period = 'M'
+                        period = "M"
                     else:
-                        period = 'D'
-                        
-                    df_ts['date_bucket'] = df_ts[date_col].dt.to_period(period).astype(str)
-                    ts_grouped = df_ts.groupby('date_bucket')[value_col].sum().reset_index()
-                    chart_data["line"] = ts_grouped.rename(columns={"date_bucket": "date", value_col: "value"}).to_dict(orient="records")
+                        period = "D"
+
+                    df_ts["date_bucket"] = (
+                        df_ts[date_col].dt.to_period(period).astype(str)
+                    )
+                    ts_grouped = (
+                        df_ts.groupby("date_bucket")[value_col].sum().reset_index()
+                    )
+                    chart_data["line"] = ts_grouped.rename(
+                        columns={"date_bucket": "date", value_col: "value"}
+                    ).to_dict(orient="records")
             except Exception:
                 pass
 
@@ -337,24 +367,48 @@ async def generate_dashboard_data(file_path: str) -> dict:
         if category_col and value_col:
             try:
                 # Filter out summary/total rows
-                df_clean = df[~df[category_col].astype(str).str.lower().str.contains('total|average|overall|summary', na=False)]
-                cat_grouped = df_clean.groupby(category_col)[value_col].sum().reset_index()
-                cat_grouped = cat_grouped.sort_values(by=value_col, ascending=False).head(10)
-                chart_data["bar"] = cat_grouped.rename(columns={category_col: "category", value_col: "value"}).to_dict(orient="records")
+                df_clean = df[
+                    ~df[category_col]
+                    .astype(str)
+                    .str.lower()
+                    .str.contains("total|average|overall|summary", na=False)
+                ]
+                cat_grouped = (
+                    df_clean.groupby(category_col)[value_col].sum().reset_index()
+                )
+                cat_grouped = cat_grouped.sort_values(
+                    by=value_col, ascending=False
+                ).head(10)
+                chart_data["bar"] = cat_grouped.rename(
+                    columns={category_col: "category", value_col: "value"}
+                ).to_dict(orient="records")
             except Exception:
                 pass
 
         # Proportions -> Pie/Donut (Top 7)
         if proportion_col:
             try:
-                df_clean = df[~df[proportion_col].astype(str).str.lower().str.contains('total|average|overall|summary', na=False)]
+                df_clean = df[
+                    ~df[proportion_col]
+                    .astype(str)
+                    .str.lower()
+                    .str.contains("total|average|overall|summary", na=False)
+                ]
                 if value_col:
-                    prop_grouped = df_clean.groupby(proportion_col)[value_col].sum().reset_index()
-                    prop_grouped = prop_grouped.sort_values(by=value_col, ascending=False).head(7)
-                    chart_data["pie"] = prop_grouped.rename(columns={proportion_col: "segment", value_col: "value"}).to_dict(orient="records")
+                    prop_grouped = (
+                        df_clean.groupby(proportion_col)[value_col].sum().reset_index()
+                    )
+                    prop_grouped = prop_grouped.sort_values(
+                        by=value_col, ascending=False
+                    ).head(7)
+                    chart_data["pie"] = prop_grouped.rename(
+                        columns={proportion_col: "segment", value_col: "value"}
+                    ).to_dict(orient="records")
                 else:
                     # Count frequency
-                    prop_grouped = df_clean[proportion_col].value_counts().reset_index().head(7)
+                    prop_grouped = (
+                        df_clean[proportion_col].value_counts().reset_index().head(7)
+                    )
                     prop_grouped.columns = ["segment", "value"]
                     chart_data["pie"] = prop_grouped.to_dict(orient="records")
             except Exception:
@@ -366,30 +420,39 @@ async def generate_dashboard_data(file_path: str) -> dict:
                 df_scatter = df[[scatter_x_col, scatter_y_col]].dropna()
                 if len(df_scatter) > 500:
                     df_scatter = df_scatter.sample(n=500, random_state=42)
-                chart_data["scatter"] = df_scatter.rename(columns={scatter_x_col: "x", scatter_y_col: "y"}).to_dict(orient="records")
+                chart_data["scatter"] = df_scatter.rename(
+                    columns={scatter_x_col: "x", scatter_y_col: "y"}
+                ).to_dict(orient="records")
             except Exception:
                 pass
 
         # 5. Extract Filter Metadata Options
-        filter_options = {
-            "categories": [],
-            "regions": [],
-            "date_range": None
-        }
+        filter_options = {"categories": [], "regions": [], "date_range": None}
 
         if category_col:
             unique_cats = _safe_unique_list(df[category_col])
-            filter_options["categories"] = [c for c in unique_cats if not any(w in str(c).lower() for w in ['total', 'average', 'summary'])]
-            
+            filter_options["categories"] = [
+                c
+                for c in unique_cats
+                if not any(w in str(c).lower() for w in ["total", "average", "summary"])
+            ]
+
         if region_col:
             unique_regs = _safe_unique_list(df[region_col])
-            filter_options["regions"] = [r for r in unique_regs if not any(w in str(r).lower() for w in ['total', 'average', 'summary'])]
+            filter_options["regions"] = [
+                r
+                for r in unique_regs
+                if not any(w in str(r).lower() for w in ["total", "average", "summary"])
+            ]
 
         if date_col:
             try:
-                dates = pd.to_datetime(df[date_col], errors='coerce').dropna()
+                dates = pd.to_datetime(df[date_col], errors="coerce").dropna()
                 if not dates.empty:
-                    filter_options["date_range"] = [str(dates.min().date()), str(dates.max().date())]
+                    filter_options["date_range"] = [
+                        str(dates.min().date()),
+                        str(dates.max().date()),
+                    ]
             except Exception:
                 pass
 
@@ -400,7 +463,18 @@ async def generate_dashboard_data(file_path: str) -> dict:
         if group_cols:
             try:
                 # Prepare grouping
-                needed_cols = [c for c in [date_col, category_col, region_col, revenue_col, profit_col, value_col] if c]
+                needed_cols = [
+                    c
+                    for c in [
+                        date_col,
+                        category_col,
+                        region_col,
+                        revenue_col,
+                        profit_col,
+                        value_col,
+                    ]
+                    if c
+                ]
                 df_cube = df[needed_cols].copy()
                 # Coerce categorical columns in df_cube to string if they are unhashable
                 if category_col and category_col in df_cube.columns:
@@ -411,47 +485,53 @@ async def generate_dashboard_data(file_path: str) -> dict:
                         df_cube[region_col] = df_cube[region_col].astype(str)
                 if date_col:
                     # Keep date as string or period for smaller size
-                    df_cube['__date_str'] = pd.to_datetime(df_cube[date_col], errors='coerce').dt.strftime('%Y-%m-%d')
-                    df_cube['__date_str'] = df_cube['__date_str'].fillna('Unknown')
-                    cube_group_cols = ['__date_str'] + [c for c in [category_col, region_col] if c]
+                    df_cube["__date_str"] = pd.to_datetime(
+                        df_cube[date_col], errors="coerce"
+                    ).dt.strftime("%Y-%m-%d")
+                    df_cube["__date_str"] = df_cube["__date_str"].fillna("Unknown")
+                    cube_group_cols = ["__date_str"] + [
+                        c for c in [category_col, region_col] if c
+                    ]
                 else:
                     cube_group_cols = group_cols
 
                 numeric_cols_mapping = {
                     "revenue": revenue_col,
                     "profit": profit_col,
-                    "value": value_col
+                    "value": value_col,
                 }
                 agg_dict = {}
                 for key, col in numeric_cols_mapping.items():
                     if col:
-                        agg_dict[col] = 'sum'
+                        agg_dict[col] = "sum"
 
                 # Add a helper column for record counting
-                df_cube['_record_count'] = 1
-                agg_dict['_record_count'] = 'sum'
+                df_cube["_record_count"] = 1
+                agg_dict["_record_count"] = "sum"
 
                 # Perform group by
-                cube_grouped = df_cube.groupby(cube_group_cols).agg(agg_dict).reset_index()
-                
+                cube_grouped = (
+                    df_cube.groupby(cube_group_cols).agg(agg_dict).reset_index()
+                )
+
                 # Rename the column mappings for consistency in frontend
                 rename_map = {}
                 if date_col:
-                    rename_map['__date_str'] = 'date'
+                    rename_map["__date_str"] = "date"
                 if category_col:
-                    rename_map[category_col] = 'category'
+                    rename_map[category_col] = "category"
                 if region_col:
-                    rename_map[region_col] = 'region'
+                    rename_map[region_col] = "region"
                 if revenue_col:
-                    rename_map[revenue_col] = 'revenue'
+                    rename_map[revenue_col] = "revenue"
                 if profit_col:
-                    rename_map[profit_col] = 'profit'
+                    rename_map[profit_col] = "profit"
                 if value_col:
-                    rename_map[value_col] = 'value'
-                rename_map['_record_count'] = 'records'
-                
+                    rename_map[value_col] = "value"
+                rename_map["_record_count"] = "records"
+
                 cube_grouped = cube_grouped.rename(columns=rename_map)
-                
+
                 # Limit size to prevent memory or network overhead (e.g. max 5000 rows)
                 clean_records = cube_grouped.head(5000).to_dict(orient="records")
             except Exception as e:
@@ -460,9 +540,22 @@ async def generate_dashboard_data(file_path: str) -> dict:
 
         # If data cube couldn't be generated or is empty, fallback to sample of dataset
         if not clean_records:
-            sample_cols = [c for c in [date_col, category_col, region_col, revenue_col, profit_col, value_col] if c]
+            sample_cols = [
+                c
+                for c in [
+                    date_col,
+                    category_col,
+                    region_col,
+                    revenue_col,
+                    profit_col,
+                    value_col,
+                ]
+                if c
+            ]
             if sample_cols:
-                clean_records = df[sample_cols].head(1000).dropna().to_dict(orient="records")
+                clean_records = (
+                    df[sample_cols].head(1000).dropna().to_dict(orient="records")
+                )
 
         # 7. AI Summary Generation
         summary_stats = {
@@ -471,9 +564,9 @@ async def generate_dashboard_data(file_path: str) -> dict:
             "Profit": kpis.get("profit"),
             "Avg Value": kpis.get("avg_value"),
             "Growth": kpis.get("growth"),
-            "Target Columns Mapped": {k: v for k, v in mappings.items() if v}
+            "Target Columns Mapped": {k: v for k, v in mappings.items() if v},
         }
-        
+
         ai_summary = await generate_ai_summary(summary_stats, schema_summary)
 
         # 8. Return everything in a structured format
@@ -484,15 +577,16 @@ async def generate_dashboard_data(file_path: str) -> dict:
             "filterOptions": filter_options,
             "cleanRecords": clean_records,
             "columns": columns,
-            "aiSummary": ai_summary
+            "aiSummary": ai_summary,
         }
-        
+
         return clean_value(payload)
 
     except Exception as e:
         error_msg = traceback.format_exc()
         print(f"[ERROR] generate_dashboard_data failed: {e}\n{error_msg}")
         return {"error": str(e), "traceback": error_msg}
+
 
 async def generate_ai_summary(kpis: dict, schema: str) -> dict:
     """Uses LLM to generate narrative insights, opportunities, and risks."""
@@ -504,7 +598,9 @@ DATASET SCHEMA:
 {schema}
 """
     try:
-        response_text = await _call_nim(SYS_INSIGHTS, prompt, max_tokens=1000, role="statistician")
+        response_text = await _call_nim(
+            SYS_INSIGHTS, prompt, max_tokens=1000, role="statistician"
+        )
         response_text = response_text.replace("```json", "").replace("```", "").strip()
         summary = json.loads(response_text)
         return summary
@@ -515,14 +611,14 @@ DATASET SCHEMA:
             "insights": [
                 f"Successfully parsed dataset containing {kpis.get('Total Records', 0)} rows and mapped major dimensions.",
                 "Exploratory metrics suggest typical distributions across category groupings.",
-                "Trend analysis shows steady changes in the target numeric fields."
+                "Trend analysis shows steady changes in the target numeric fields.",
             ],
             "opportunities": [
                 "Segment performance analysis could uncover margin improvement options.",
-                "Promotional activities or regional targeting could capture untapped demand."
+                "Promotional activities or regional targeting could capture untapped demand.",
             ],
             "risks": [
                 "Unbalanced category distribution might mask smaller division shifts.",
-                "Missing data points in temporal sequences could affect trend accuracy."
-            ]
+                "Missing data points in temporal sequences could affect trend accuracy.",
+            ],
         }

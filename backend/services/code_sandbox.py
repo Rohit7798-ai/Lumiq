@@ -7,20 +7,19 @@ NOW SUPPORTS: sklearn, scipy, statsmodels, matplotlib with graceful fallbacks.
 """
 
 import ast
+import base64
+import io
 import logging
 import multiprocessing
-import sys
-import io
-import time
-import os
-import pickle
-import base64
-import pandas as pd
-import numpy as np
 import queue
+import sys
 import threading
+import time
 import traceback
-from typing import Any, Dict, Optional, List
+from typing import Any
+
+import numpy as np
+import pandas as pd
 
 logger = logging.getLogger("julius.code_sandbox")
 
@@ -28,11 +27,20 @@ logger = logging.getLogger("julius.code_sandbox")
 # Check which ML libraries are available in the environment
 _LIBRARY_AVAILABILITY = {}
 
+
 def _check_libraries():
     """Detect available ML libraries at module load time."""
     libs = [
-        "sklearn", "scipy", "statsmodels", "matplotlib", "seaborn", 
-        "plotly", "xgboost", "lightgbm", "torch", "tensorflow"
+        "sklearn",
+        "scipy",
+        "statsmodels",
+        "matplotlib",
+        "seaborn",
+        "plotly",
+        "xgboost",
+        "lightgbm",
+        "torch",
+        "tensorflow",
     ]
     for lib in libs:
         try:
@@ -43,20 +51,22 @@ def _check_libraries():
             _LIBRARY_AVAILABILITY[lib] = False
             logger.debug(f"📦 Sandbox library missing: {lib}")
 
+
 _check_libraries()
+
 
 # ── Security Exceptions ──────────────────────────────────────────────
 class SecurityError(Exception):
     """Exception raised for code security violations in the AST validator."""
-    pass
+
 
 class TimeoutError(Exception):
     """Code execution exceeded time limit."""
-    pass
+
 
 class LibraryMissingError(Exception):
     """Required library not available in sandbox."""
-    pass
+
 
 # ── AST Validator ────────────────────────────────────────────────────
 class SandboxASTValidator(ast.NodeVisitor):
@@ -67,67 +77,219 @@ class SandboxASTValidator(ast.NodeVisitor):
 
     # Whitelisted AST node types
     WHITELIST = {
-        ast.Module, ast.Interactive, ast.Expression,
-        ast.Expr, ast.Assign, ast.AugAssign, ast.AnnAssign,
-        ast.For, ast.While, ast.If, ast.Pass, ast.Break, ast.Continue,
-        ast.Return, ast.FunctionDef, ast.arguments, ast.arg,
-        ast.Constant, ast.Name, ast.Load, ast.Store, ast.Del,
-        ast.BinOp, ast.UnaryOp, ast.Compare, ast.BoolOp,
-        ast.Subscript, ast.Slice, ast.Attribute,
-        ast.List, ast.Tuple, ast.Dict, ast.Set,
-        ast.Call, ast.keyword, ast.FormattedValue, ast.JoinedStr,
-        ast.Add, ast.Sub, ast.Mult, ast.Div, ast.Mod, ast.Pow,
-        ast.LShift, ast.RShift, ast.BitOr, ast.BitXor, ast.BitAnd, ast.FloorDiv,
-        ast.And, ast.Or, ast.Not, ast.Invert, ast.UAdd, ast.USub,
-        ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE,
-        ast.Is, ast.IsNot, ast.In, ast.NotIn,
-        ast.ListComp, ast.DictComp, ast.SetComp, ast.GeneratorExp,
-        ast.comprehension, ast.IfExp, ast.NamedExpr,
-        ast.Try, ast.ExceptHandler, ast.Raise, ast.Assert,  # Allow try/except for ML error handling
+        ast.Module,
+        ast.Interactive,
+        ast.Expression,
+        ast.Expr,
+        ast.Assign,
+        ast.AugAssign,
+        ast.AnnAssign,
+        ast.For,
+        ast.While,
+        ast.If,
+        ast.Pass,
+        ast.Break,
+        ast.Continue,
+        ast.Return,
+        ast.FunctionDef,
+        ast.arguments,
+        ast.arg,
+        ast.Constant,
+        ast.Name,
+        ast.Load,
+        ast.Store,
+        ast.Del,
+        ast.BinOp,
+        ast.UnaryOp,
+        ast.Compare,
+        ast.BoolOp,
+        ast.Subscript,
+        ast.Slice,
+        ast.Attribute,
+        ast.List,
+        ast.Tuple,
+        ast.Dict,
+        ast.Set,
+        ast.Call,
+        ast.keyword,
+        ast.FormattedValue,
+        ast.JoinedStr,
+        ast.Add,
+        ast.Sub,
+        ast.Mult,
+        ast.Div,
+        ast.Mod,
+        ast.Pow,
+        ast.LShift,
+        ast.RShift,
+        ast.BitOr,
+        ast.BitXor,
+        ast.BitAnd,
+        ast.FloorDiv,
+        ast.And,
+        ast.Or,
+        ast.Not,
+        ast.Invert,
+        ast.UAdd,
+        ast.USub,
+        ast.Eq,
+        ast.NotEq,
+        ast.Lt,
+        ast.LtE,
+        ast.Gt,
+        ast.GtE,
+        ast.Is,
+        ast.IsNot,
+        ast.In,
+        ast.NotIn,
+        ast.ListComp,
+        ast.DictComp,
+        ast.SetComp,
+        ast.GeneratorExp,
+        ast.comprehension,
+        ast.IfExp,
+        ast.NamedExpr,
+        ast.Try,
+        ast.ExceptHandler,
+        ast.Raise,
+        ast.Assert,  # Allow try/except for ML error handling
     }
 
     # Libraries that CAN be imported (if installed)
     ALLOWED_IMPORTS = {
-        "pandas", "pd",
-        "numpy", "np",
-        "sklearn", "sklearn.cluster", "sklearn.linear_model", "sklearn.metrics",
-        "sklearn.preprocessing", "sklearn.model_selection", "sklearn.ensemble",
-        "sklearn.decomposition", "sklearn.manifold", "sklearn.feature_selection",
-        "scipy", "scipy.stats", "scipy.optimize", "scipy.signal",
-        "statsmodels", "statsmodels.tsa", "statsmodels.tsa.holtwinters",
-        "statsmodels.tsa.arima", "statsmodels.tsa.arima.model",
-        "matplotlib", "matplotlib.pyplot", "plt",
-        "seaborn", "sns",
-        "plotly", "plotly.graph_objects", "plotly.express",
-        "math", "random", "datetime", "itertools", "collections",
-        "statistics", "json", "re", "string", "hashlib", "copy",
-        "typing", "warnings", "functools", "inspect", "types",
-        "io", "base64", "pickle", "os", "sys", "time", "uuid",
+        "pandas",
+        "pd",
+        "numpy",
+        "np",
+        "sklearn",
+        "sklearn.cluster",
+        "sklearn.linear_model",
+        "sklearn.metrics",
+        "sklearn.preprocessing",
+        "sklearn.model_selection",
+        "sklearn.ensemble",
+        "sklearn.decomposition",
+        "sklearn.manifold",
+        "sklearn.feature_selection",
+        "scipy",
+        "scipy.stats",
+        "scipy.optimize",
+        "scipy.signal",
+        "statsmodels",
+        "statsmodels.tsa",
+        "statsmodels.tsa.holtwinters",
+        "statsmodels.tsa.arima",
+        "statsmodels.tsa.arima.model",
+        "matplotlib",
+        "matplotlib.pyplot",
+        "plt",
+        "seaborn",
+        "sns",
+        "plotly",
+        "plotly.graph_objects",
+        "plotly.express",
+        "math",
+        "random",
+        "datetime",
+        "itertools",
+        "collections",
+        "statistics",
+        "json",
+        "re",
+        "string",
+        "hashlib",
+        "copy",
+        "typing",
+        "warnings",
+        "functools",
+        "inspect",
+        "types",
+        "io",
+        "base64",
+        "pickle",
+        "os",
+        "sys",
+        "time",
+        "uuid",
     }
 
     # Dangerous modules that can NEVER be imported
     BLACKLIST_IMPORTS = {
-        "subprocess", "os.system", "socket", "urllib", "requests",
-        "http", "ftplib", "smtplib", "telnetlib", "ssl",
-        "ctypes", "mmap", "signal", "pwd", "grp", "spwd",
-        "xmlrpc", "pickle", "marshal", "shelve", "dbm",
-        "idlelib", "tkinter", "turtle",
+        "subprocess",
+        "os.system",
+        "socket",
+        "urllib",
+        "requests",
+        "http",
+        "ftplib",
+        "smtplib",
+        "telnetlib",
+        "ssl",
+        "ctypes",
+        "mmap",
+        "signal",
+        "pwd",
+        "grp",
+        "spwd",
+        "xmlrpc",
+        "pickle",
+        "marshal",
+        "shelve",
+        "dbm",
+        "idlelib",
+        "tkinter",
+        "turtle",
     }
 
     # Dangerous function calls
     DANGEROUS_CALLS = {
-        "eval", "exec", "compile", "open", "input", "print",
-        "os.system", "os.popen", "os.spawn", "os.fork", "os.kill",
-        "subprocess.run", "subprocess.call", "subprocess.Popen",
-        "subprocess.check_output", "subprocess.check_call",
-        "globals", "locals", "vars", "dir", "getattr", "setattr", "delattr",
-        "__import__", "breakpoint", "help", "copyright", "credits", "license",
+        "eval",
+        "exec",
+        "compile",
+        "open",
+        "input",
+        "print",
+        "os.system",
+        "os.popen",
+        "os.spawn",
+        "os.fork",
+        "os.kill",
+        "subprocess.run",
+        "subprocess.call",
+        "subprocess.Popen",
+        "subprocess.check_output",
+        "subprocess.check_call",
+        "globals",
+        "locals",
+        "vars",
+        "dir",
+        "getattr",
+        "setattr",
+        "delattr",
+        "__import__",
+        "breakpoint",
+        "help",
+        "copyright",
+        "credits",
+        "license",
     }
 
     # Dangerous dunder attributes
     DANGEROUS_DUNDERS = {
-        "dict", "class", "bases", "globals", "builtins", "code", "func_code",
-        "subclasses", "mro", "weakref", "prepare", "init", "new", "del",
+        "dict",
+        "class",
+        "bases",
+        "globals",
+        "builtins",
+        "code",
+        "func_code",
+        "subclasses",
+        "mro",
+        "weakref",
+        "prepare",
+        "init",
+        "new",
+        "del",
     }
 
     def __init__(self):
@@ -157,41 +319,72 @@ class SandboxASTValidator(ast.NodeVisitor):
         """Validate import statements against whitelist."""
         if isinstance(node, ast.Import):
             for alias in node.names:
-                module_name = alias.name.split('.')[0]
+                module_name = alias.name.split(".")[0]
                 if module_name in self.BLACKLIST_IMPORTS:
-                    raise SecurityError(f"Import of dangerous module '{alias.name}' is blocked.")
+                    raise SecurityError(
+                        f"Import of dangerous module '{alias.name}' is blocked."
+                    )
                 if module_name not in self.ALLOWED_IMPORTS:
-                    raise SecurityError(f"Import of '{alias.name}' is not allowed. Allowed: {self.ALLOWED_IMPORTS}")
+                    raise SecurityError(
+                        f"Import of '{alias.name}' is not allowed. Allowed: {self.ALLOWED_IMPORTS}"
+                    )
                 self.imported_modules.add(alias.name)
 
         elif isinstance(node, ast.ImportFrom):
             module = node.module or ""
-            base_module = module.split('.')[0] if module else ""
+            base_module = module.split(".")[0] if module else ""
             if base_module in self.BLACKLIST_IMPORTS:
-                raise SecurityError(f"Import from dangerous module '{module}' is blocked.")
+                raise SecurityError(
+                    f"Import from dangerous module '{module}' is blocked."
+                )
             if base_module not in self.ALLOWED_IMPORTS:
                 raise SecurityError(f"Import from '{module}' is not allowed.")
             for alias in node.names:
-                self.imported_modules.add(f"{module}.{alias.name}" if module else alias.name)
+                self.imported_modules.add(
+                    f"{module}.{alias.name}" if module else alias.name
+                )
 
     def check_call(self, node):
         func_name = self.get_func_name(node.func)
         if func_name in self.DANGEROUS_CALLS:
-            raise SecurityError(f"Call to restricted function '{func_name}' is blocked.")
-        if any(bad in func_name for bad in ["os.system", "os.popen", "subprocess.", "builtins.eval", "builtins.exec"]):
+            raise SecurityError(
+                f"Call to restricted function '{func_name}' is blocked."
+            )
+        if any(
+            bad in func_name
+            for bad in [
+                "os.system",
+                "os.popen",
+                "subprocess.",
+                "builtins.eval",
+                "builtins.exec",
+            ]
+        ):
             raise SecurityError(f"Call to dangerous API '{func_name}' is blocked.")
 
     def check_attribute(self, node):
         if node.attr.startswith("__") and node.attr.endswith("__"):
             clean = node.attr.strip("_")
             if clean in self.DANGEROUS_DUNDERS:
-                raise SecurityError(f"Dunder attribute access '{node.attr}' is blocked.")
+                raise SecurityError(
+                    f"Dunder attribute access '{node.attr}' is blocked."
+                )
         if node.attr in self.DANGEROUS_DUNDERS:
             raise SecurityError(f"Attribute access '{node.attr}' is blocked.")
 
     def check_name(self, node):
-        if node.id in ["os", "sys", "subprocess", "shutil", "socket", "requests", "urllib"]:
-            raise SecurityError(f"Direct reference to dangerous module '{node.id}' is blocked.")
+        if node.id in [
+            "os",
+            "sys",
+            "subprocess",
+            "shutil",
+            "socket",
+            "requests",
+            "urllib",
+        ]:
+            raise SecurityError(
+                f"Direct reference to dangerous module '{node.id}' is blocked."
+            )
 
     def get_func_name(self, node) -> str:
         if isinstance(node, ast.Name):
@@ -200,7 +393,7 @@ class SandboxASTValidator(ast.NodeVisitor):
             return f"{self.get_func_name(node.value)}.{node.attr}"
         return ""
 
-    def validate(self, code: str) -> tuple[bool, List[str], List[str]]:
+    def validate(self, code: str) -> tuple[bool, list[str], list[str]]:
         """
         Full validation: parse AST + check imports + verify libraries available.
         Returns: (is_valid, errors, warnings)
@@ -219,9 +412,11 @@ class SandboxASTValidator(ast.NodeVisitor):
         # Check if imported libraries are actually available
         warnings = []
         for mod in self.imported_modules:
-            base = mod.split('.')[0]
+            base = mod.split(".")[0]
             if base in _LIBRARY_AVAILABILITY and not _LIBRARY_AVAILABILITY[base]:
-                warnings.append(f"Library '{base}' is imported but not installed. Code may fail at runtime.")
+                warnings.append(
+                    f"Library '{base}' is imported but not installed. Code may fail at runtime."
+                )
 
         return len(self.errors) == 0, self.errors, warnings
 
@@ -243,7 +438,9 @@ def clean_sandbox_value(val, max_items: int = 100, depth: int = 0, max_depth: in
         if len(val) > max_items:
             logger.warning(f"DataFrame truncated from {len(val)} to {max_items} rows")
             val = val.head(max_items)
-        return clean_sandbox_value(val.to_dict(orient="records"), max_items, depth + 1, max_depth)
+        return clean_sandbox_value(
+            val.to_dict(orient="records"), max_items, depth + 1, max_depth
+        )
 
     # Pandas Series
     if isinstance(val, pd.Series):
@@ -274,38 +471,50 @@ def clean_sandbox_value(val, max_items: int = 100, depth: int = 0, max_depth: in
         return int(val)
 
     # Matplotlib Figure → base64 PNG
-    if val_type.__name__ == 'Figure' or hasattr(val, 'savefig'):
+    if val_type.__name__ == "Figure" or hasattr(val, "savefig"):
         try:
             import matplotlib.pyplot as plt
+
             buf = io.BytesIO()
-            val.savefig(buf, format='png', dpi=100, bbox_inches='tight')
+            val.savefig(buf, format="png", dpi=100, bbox_inches="tight")
             buf.seek(0)
-            img_base64 = base64.b64encode(buf.read()).decode('utf-8')
+            img_base64 = base64.b64encode(buf.read()).decode("utf-8")
             plt.close(val)  # Clean up
-            return {"__type__": "matplotlib_figure", "format": "png", "data": img_base64}
+            return {
+                "__type__": "matplotlib_figure",
+                "format": "png",
+                "data": img_base64,
+            }
         except Exception as e:
             logger.warning(f"Failed to serialize matplotlib figure: {e}")
             return {"__type__": "matplotlib_figure", "error": str(e)}
 
     # Plotly figure → JSON
-    if val_type.__name__ == 'Figure' and hasattr(val, 'to_json'):
+    if val_type.__name__ == "Figure" and hasattr(val, "to_json"):
         try:
             return {"__type__": "plotly_figure", "data": val.to_json()}
         except Exception as e:
             return {"__type__": "plotly_figure", "error": str(e)}
 
     # Sklearn models → summary only
-    if hasattr(val, 'get_params') and hasattr(val, '__module__') and 'sklearn' in val.__module__:
+    if (
+        hasattr(val, "get_params")
+        and hasattr(val, "__module__")
+        and "sklearn" in val.__module__
+    ):
         return {
             "__type__": "sklearn_model",
             "model_type": val.__class__.__name__,
             "params": val.get_params(),
-            "module": val.__module__
+            "module": val.__module__,
         }
 
     # Dictionaries
     if val_type is dict:
-        return {str(k): clean_sandbox_value(v, max_items, depth + 1, max_depth) for k, v in val.items()}
+        return {
+            str(k): clean_sandbox_value(v, max_items, depth + 1, max_depth)
+            for k, v in val.items()
+        }
 
     # Lists, tuples, sets
     if val_type in (list, tuple, set):
@@ -315,7 +524,7 @@ def clean_sandbox_value(val, max_items: int = 100, depth: int = 0, max_depth: in
         return [clean_sandbox_value(v, max_items, depth + 1, max_depth) for v in val]
 
     # Generic objects with .item()
-    if hasattr(val, 'item'):
+    if hasattr(val, "item"):
         try:
             return clean_sandbox_value(val.item(), max_items, depth + 1, max_depth)
         except Exception:
@@ -326,41 +535,77 @@ def clean_sandbox_value(val, max_items: int = 100, depth: int = 0, max_depth: in
 
 
 # ── Internal Execution ───────────────────────────────────────────────
-def _execute_code_internal(code_str: str, df: pd.DataFrame, timeout: int = 30) -> Dict[str, Any]:
+def _execute_code_internal(
+    code_str: str, df: pd.DataFrame, timeout: int = 30
+) -> dict[str, Any]:
     """Internal execution logic inside the subprocess."""
-    import sys
-    import io
-    import json
-    import math
-    import random
-    import datetime
-    import itertools
-    import collections
-    import statistics
-    import re
-    import string
     import builtins
+    import io
     import warnings
-    import hashlib
-    import copy
-    import typing
-    import functools
-    import inspect
-    import types
 
     # Suppress warnings
-    warnings.filterwarnings('ignore')
+    warnings.filterwarnings("ignore")
 
     ALLOWED_BUILTINS = {
-        'abs', 'all', 'any', 'bin', 'bool', 'chr', 'divmod', 'enumerate',
-        'filter', 'float', 'format', 'hex', 'id', 'int', 'isinstance', 'issubclass',
-        'len', 'list', 'map', 'max', 'min', 'next', 'oct', 'ord', 'pow',
-        'range', 'repr', 'reversed', 'round', 'set', 'slice', 'sorted', 'str', 'sum',
-        'tuple', 'zip', 'dict', 'ValueError', 'TypeError', 'IndexError', 'KeyError',
-        'AttributeError', 'NameError', 'StopIteration', 'Exception', 'AssertionError',
-        'RuntimeError', 'OverflowError', 'ZeroDivisionError', 'MemoryError',
-        'NotImplementedError', 'BufferError', 'ArithmeticError', 'FloatingPointError',
-        'ImportError', 'ModuleNotFoundError', 'LookupError', 'OSError', 'IOError',
+        "abs",
+        "all",
+        "any",
+        "bin",
+        "bool",
+        "chr",
+        "divmod",
+        "enumerate",
+        "filter",
+        "float",
+        "format",
+        "hex",
+        "id",
+        "int",
+        "isinstance",
+        "issubclass",
+        "len",
+        "list",
+        "map",
+        "max",
+        "min",
+        "next",
+        "oct",
+        "ord",
+        "pow",
+        "range",
+        "repr",
+        "reversed",
+        "round",
+        "set",
+        "slice",
+        "sorted",
+        "str",
+        "sum",
+        "tuple",
+        "zip",
+        "dict",
+        "ValueError",
+        "TypeError",
+        "IndexError",
+        "KeyError",
+        "AttributeError",
+        "NameError",
+        "StopIteration",
+        "Exception",
+        "AssertionError",
+        "RuntimeError",
+        "OverflowError",
+        "ZeroDivisionError",
+        "MemoryError",
+        "NotImplementedError",
+        "BufferError",
+        "ArithmeticError",
+        "FloatingPointError",
+        "ImportError",
+        "ModuleNotFoundError",
+        "LookupError",
+        "OSError",
+        "IOError",
     }
 
     safe_builtins = {}
@@ -372,50 +617,67 @@ def _execute_code_internal(code_str: str, df: pd.DataFrame, timeout: int = 30) -
     ml_modules = {}
 
     # Pandas & NumPy (always available)
-    ml_modules['pd'] = pd
-    ml_modules['pandas'] = pd
-    ml_modules['np'] = np
-    ml_modules['numpy'] = np
+    ml_modules["pd"] = pd
+    ml_modules["pandas"] = pd
+    ml_modules["np"] = np
+    ml_modules["numpy"] = np
 
     # Scikit-learn
     try:
         import sklearn
-        ml_modules['sklearn'] = sklearn
-        from sklearn import cluster, linear_model, metrics, preprocessing, model_selection, ensemble, decomposition, manifold, feature_selection
-        ml_modules['sklearn.cluster'] = cluster
-        ml_modules['sklearn.linear_model'] = linear_model
-        ml_modules['sklearn.metrics'] = metrics
-        ml_modules['sklearn.preprocessing'] = preprocessing
-        ml_modules['sklearn.model_selection'] = model_selection
-        ml_modules['sklearn.ensemble'] = ensemble
-        ml_modules['sklearn.decomposition'] = decomposition
-        ml_modules['sklearn.manifold'] = manifold
-        ml_modules['sklearn.feature_selection'] = feature_selection
-        ml_modules['feature_selection'] = feature_selection
+
+        ml_modules["sklearn"] = sklearn
+        from sklearn import (
+            cluster,
+            decomposition,
+            ensemble,
+            feature_selection,
+            linear_model,
+            manifold,
+            metrics,
+            model_selection,
+            preprocessing,
+        )
+
+        ml_modules["sklearn.cluster"] = cluster
+        ml_modules["sklearn.linear_model"] = linear_model
+        ml_modules["sklearn.metrics"] = metrics
+        ml_modules["sklearn.preprocessing"] = preprocessing
+        ml_modules["sklearn.model_selection"] = model_selection
+        ml_modules["sklearn.ensemble"] = ensemble
+        ml_modules["sklearn.decomposition"] = decomposition
+        ml_modules["sklearn.manifold"] = manifold
+        ml_modules["sklearn.feature_selection"] = feature_selection
+        ml_modules["feature_selection"] = feature_selection
     except ImportError:
         pass
 
     # SciPy
     try:
         import scipy
-        ml_modules['scipy'] = scipy
-        from scipy import stats, optimize, signal
-        ml_modules['scipy.stats'] = stats
-        ml_modules['scipy.optimize'] = optimize
-        ml_modules['scipy.signal'] = signal
+
+        ml_modules["scipy"] = scipy
+        from scipy import optimize, signal, stats
+
+        ml_modules["scipy.stats"] = stats
+        ml_modules["scipy.optimize"] = optimize
+        ml_modules["scipy.signal"] = signal
     except ImportError:
         pass
 
     # Statsmodels
     try:
         import statsmodels
-        ml_modules['statsmodels'] = statsmodels
-        from statsmodels.tsa import holtwinters, arima
-        ml_modules['statsmodels.tsa'] = statsmodels.tsa
-        ml_modules['statsmodels.tsa.holtwinters'] = holtwinters
+
+        ml_modules["statsmodels"] = statsmodels
+        from statsmodels.tsa import arima, holtwinters
+
+        ml_modules["statsmodels.tsa"] = statsmodels.tsa
+        ml_modules["statsmodels.tsa.holtwinters"] = holtwinters
         try:
             from statsmodels.tsa.arima.model import ARIMA
-            ml_modules['ARIMA'] = ARIMA
+
+            ml_modules["ARIMA"] = ARIMA
         except ImportError:
             pass
     except ImportError:
@@ -424,30 +686,34 @@ def _execute_code_internal(code_str: str, df: pd.DataFrame, timeout: int = 30) -
     # Matplotlib
     try:
         import matplotlib
-        matplotlib.use('Agg')  # Non-interactive backend
+
+        matplotlib.use("Agg")  # Non-interactive backend
         import matplotlib.pyplot as plt
-        ml_modules['matplotlib'] = matplotlib
-        ml_modules['matplotlib.pyplot'] = plt
-        ml_modules['plt'] = plt
+
+        ml_modules["matplotlib"] = matplotlib
+        ml_modules["matplotlib.pyplot"] = plt
+        ml_modules["plt"] = plt
     except ImportError:
         pass
 
     # Seaborn
     try:
         import seaborn as sns
-        ml_modules['seaborn'] = sns
-        ml_modules['sns'] = sns
+
+        ml_modules["seaborn"] = sns
+        ml_modules["sns"] = sns
     except ImportError:
         pass
 
     # Plotly
     try:
         import plotly
-        import plotly.graph_objects as go
         import plotly.express as px
-        ml_modules['plotly'] = plotly
-        ml_modules['plotly.graph_objects'] = go
-        ml_modules['plotly.express'] = px
+        import plotly.graph_objects as go
+
+        ml_modules["plotly"] = plotly
+        ml_modules["plotly.graph_objects"] = go
+        ml_modules["plotly.express"] = px
     except ImportError:
         pass
 
@@ -470,12 +736,12 @@ def _execute_code_internal(code_str: str, df: pd.DataFrame, timeout: int = 30) -
     exec_globals.update(ml_modules)
 
     # Also expose common aliases
-    exec_globals['DataFrame'] = pd.DataFrame
-    exec_globals['Series'] = pd.Series
+    exec_globals["DataFrame"] = pd.DataFrame
+    exec_globals["Series"] = pd.Series
 
     try:
         # Compile and execute
-        compiled = compile(code_str, '<sandbox>', 'exec')
+        compiled = compile(code_str, "<sandbox>", "exec")
         exec(compiled, exec_globals)
 
         # Restore stdout/stderr
@@ -510,7 +776,7 @@ def _execute_code_internal(code_str: str, df: pd.DataFrame, timeout: int = 30) -
                 "traceback": traceback.format_exc(),
                 "output": stdout_buf.getvalue(),
                 "error_output": stderr_buf.getvalue(),
-                "suggestion": "Use only pandas and numpy operations, or install the required library."
+                "suggestion": "Use only pandas and numpy operations, or install the required library.",
             }
 
         return {
@@ -534,16 +800,19 @@ def _worker_loop(conn):
             code_str, df, timeout = payload
             # Use threading-based timeout inside subprocess for finer control
             import threading
+
             result_container = {}
 
             def run_with_timeout():
                 try:
-                    result_container['res'] = _execute_code_internal(code_str, df, timeout)
+                    result_container["res"] = _execute_code_internal(
+                        code_str, df, timeout
+                    )
                 except Exception as e:
-                    result_container['res'] = {
+                    result_container["res"] = {
                         "status": "error",
                         "error": f"Internal execution error: {e}",
-                        "traceback": traceback.format_exc()
+                        "traceback": traceback.format_exc(),
                     }
 
             thread = threading.Thread(target=run_with_timeout)
@@ -555,13 +824,12 @@ def _worker_loop(conn):
                 res = {
                     "status": "error",
                     "error": f"Code execution timed out after {timeout}s",
-                    "traceback": f"TimeoutError: Code exceeded {timeout}s limit. Try reducing data size or using simpler algorithms."
+                    "traceback": f"TimeoutError: Code exceeded {timeout}s limit. Try reducing data size or using simpler algorithms.",
                 }
             else:
-                res = result_container.get('res', {
-                    "status": "error",
-                    "error": "No result produced"
-                })
+                res = result_container.get(
+                    "res", {"status": "error", "error": "No result produced"}
+                )
 
             conn.send(res)
 
@@ -569,11 +837,13 @@ def _worker_loop(conn):
         pass
     except Exception as e:
         try:
-            conn.send({
-                "status": "error",
-                "error": f"Worker crashed: {e}",
-                "traceback": traceback.format_exc()
-            })
+            conn.send(
+                {
+                    "status": "error",
+                    "error": f"Worker crashed: {e}",
+                    "traceback": traceback.format_exc(),
+                }
+            )
         except Exception:
             pass
 
@@ -676,6 +946,7 @@ class SandboxProcessManager:
 _manager = None
 _manager_lock = threading.Lock()
 
+
 def get_manager(pool_size: int = 2) -> SandboxProcessManager:
     global _manager
     if _manager is None:
@@ -684,9 +955,11 @@ def get_manager(pool_size: int = 2) -> SandboxProcessManager:
                 _manager = SandboxProcessManager(pool_size=pool_size)
     return _manager
 
+
 def prewarm_sandbox(pool_size: int = 2):
     """Trigger eager initialization of sandbox workers."""
     get_manager(pool_size).ensure_started()
+
 
 def shutdown_sandbox():
     """Clean up all running workers."""
@@ -701,8 +974,8 @@ def execute_in_sandbox(
     code: str,
     df: pd.DataFrame,
     timeout: int = 90,  # raised from 60s — heavy ML needs headroom
-    memory_limit_mb: Optional[int] = None
-) -> Dict[str, Any]:
+    memory_limit_mb: int | None = None,
+) -> dict[str, Any]:
     """
     Executes Python code in a secure, resource-capped subprocess.
     NOW SUPPORTS: sklearn, scipy, statsmodels, matplotlib with automatic detection.
@@ -757,7 +1030,7 @@ def execute_in_sandbox(
                 "status": "error",
                 "error": f"Code execution timed out after {timeout}s",
                 "traceback": f"TimeoutError: Exceeded {timeout}s. For large datasets, consider sampling or simpler algorithms.",
-                "suggestion": "Try using pandas groupby instead of sklearn, or reduce data size."
+                "suggestion": "Try using pandas groupby instead of sklearn, or reduce data size.",
             }
 
     except Exception as e:
@@ -765,7 +1038,7 @@ def execute_in_sandbox(
         res = {
             "status": "error",
             "error": f"Worker communication failed: {e}",
-            "traceback": traceback.format_exc()
+            "traceback": traceback.format_exc(),
         }
 
     finally:
@@ -796,8 +1069,8 @@ def execute_ml_code(
     code: str,
     df: pd.DataFrame,
     timeout: int = 120,  # Longer for model training
-    expected_result_type: Optional[str] = None  # "model", "plot", "dataframe", "metrics"
-) -> Dict[str, Any]:
+    expected_result_type: str | None = None,  # "model", "plot", "dataframe", "metrics"
+) -> dict[str, Any]:
     """
     Execute ML code with extended timeout and ML-specific error handling.
     """
@@ -818,7 +1091,11 @@ df['value'].rolling(window=7).mean()
 df['value'].quantile([0.25, 0.5, 0.75])
         """.strip()
 
-    elif result.get("status") == "error" and "memory" in result.get("error", "").lower():
-        result["suggestion"] = "Dataset too large for in-memory ML. Sample with: df = df.sample(n=10000)"
+    elif (
+        result.get("status") == "error" and "memory" in result.get("error", "").lower()
+    ):
+        result["suggestion"] = (
+            "Dataset too large for in-memory ML. Sample with: df = df.sample(n=10000)"
+        )
 
     return result

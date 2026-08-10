@@ -15,7 +15,11 @@ interface SwarmChartWrapperProps {
  * Renders a Plotly chart from JSON config via an iframe sandbox.
  * Includes loading skeleton, error boundary, fullscreen expand, and PNG download.
  */
-export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWrapperProps) {
+export default function SwarmChartWrapper({
+  chart,
+  theme,
+  index,
+}: SwarmChartWrapperProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -25,23 +29,29 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
   const plotlyHtml = useCallback(() => {
     const plotlyJson = (chart.plotly_json || {}) as any;
     const isDarkMode = theme === "dark";
-    
+
     const layout = {
       ...(plotlyJson.layout || {}),
       template: isDarkMode ? "plotly_dark" : "plotly_white",
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
-      font: { 
-        color: isDarkMode ? "#fafafa" : "#18181b", 
+      font: {
+        color: isDarkMode ? "#fafafa" : "#18181b",
         size: 11,
-        family: "Geist Sans, Inter, -apple-system, sans-serif" 
+        family: "Geist Sans, Inter, -apple-system, sans-serif",
       },
-      margin: { l: 50, r: 30, t: 40, b: 40, ...(plotlyJson.layout?.margin || {}) },
+      margin: {
+        l: 50,
+        r: 30,
+        t: 40,
+        b: 40,
+        ...(plotlyJson.layout?.margin || {}),
+      },
       autosize: true,
-      title: { 
-        text: chart.title, 
-        font: { size: 12, weight: "bold" }, 
-        ...(plotlyJson.layout?.title || {}) 
+      title: {
+        text: chart.title,
+        font: { size: 12, weight: "bold" },
+        ...(plotlyJson.layout?.title || {}),
       },
     };
 
@@ -73,14 +83,18 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
   const handleDownload = useCallback(() => {
     if (!iframeRef.current?.contentWindow) return;
     try {
-      const plotlyDiv = iframeRef.current.contentDocument?.getElementById("chart");
+      const plotlyDiv =
+        iframeRef.current.contentDocument?.getElementById("chart");
       if (plotlyDiv && (iframeRef.current.contentWindow as any).Plotly) {
-        (iframeRef.current.contentWindow as any).Plotly.downloadImage(plotlyDiv, {
-          format: "png",
-          filename: chart.title.replace(/[^a-zA-Z0-9]/g, "_"),
-          width: 1200,
-          height: 600,
-        });
+        (iframeRef.current.contentWindow as any).Plotly.downloadImage(
+          plotlyDiv,
+          {
+            format: "png",
+            filename: chart.title.replace(/[^a-zA-Z0-9]/g, "_"),
+            width: 1200,
+            height: 600,
+          },
+        );
       }
     } catch {
       /* cross-origin restriction fallback */
@@ -88,7 +102,9 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
   }, [chart.title]);
 
   const chartContent = (
-    <div className={`relative w-full ${isFullscreen ? "h-[80vh]" : "h-[320px]"} rounded-lg overflow-hidden`}>
+    <div
+      className={`relative w-full ${isFullscreen ? "h-[80vh]" : "h-[320px]"} rounded-lg overflow-hidden`}
+    >
       {/* Loading skeleton */}
       {!isLoaded && !hasError && (
         <div className="absolute inset-0 flex items-center justify-center bg-zinc-50/50 theme-dark:bg-zinc-900/30">
@@ -133,7 +149,9 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 pt-3.5 pb-1">
-          <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-white truncate max-w-[200px]">{chart.title}</h3>
+          <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-white truncate max-w-[200px]">
+            {chart.title}
+          </h3>
           <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
             <button
               onClick={handleDownload}
@@ -158,7 +176,9 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
         {/* Insight annotation */}
         {chart.insight_annotation && (
           <div className="px-4 py-2.5 border-t border-zinc-100 theme-dark:border-zinc-850">
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-450 italic leading-relaxed">{chart.insight_annotation}</p>
+            <p className="text-[10px] text-zinc-500 dark:text-zinc-450 italic leading-relaxed">
+              {chart.insight_annotation}
+            </p>
           </div>
         )}
       </motion.div>
@@ -181,7 +201,9 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm font-semibold text-zinc-900 theme-dark:text-white">{chart.title}</h2>
+                <h2 className="text-sm font-semibold text-zinc-900 theme-dark:text-white">
+                  {chart.title}
+                </h2>
                 <button
                   onClick={() => setIsFullscreen(false)}
                   className="p-2 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 theme-dark:hover:bg-zinc-800 theme-dark:text-zinc-500 theme-dark:hover:text-white transition cursor-pointer"

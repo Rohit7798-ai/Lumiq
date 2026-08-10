@@ -1,24 +1,30 @@
-import logging
 import asyncio
 import hashlib
-from typing import Any, Dict, List, Optional
+import logging
 from collections import OrderedDict
-from pydantic import BaseModel, Field
-from langchain_core.messages import SystemMessage, HumanMessage
+from typing import Any
 
-from services.shared_llm import get_swarm_llm
-from services.swarm_models import InsightItem, KPIMetric, RouterPlan, AnalysisResult, CriticReview
+from langchain_core.messages import HumanMessage, SystemMessage
+from pydantic import BaseModel, Field
+
+from services.swarm_models import (
+    InsightItem,
+    KPIMetric,
+)
 
 logger = logging.getLogger("julius.validators")
 
+
 # Helper schemas for Analysis Agent Split
 class AnalysisInsights(BaseModel):
-    insights: List[InsightItem] = Field(default_factory=list)
+    insights: list[InsightItem] = Field(default_factory=list)
     narrative_summary: str = Field(default="")
 
+
 class AnalysisKPIsAndCharts(BaseModel):
-    kpi_metrics: List[KPIMetric] = Field(default_factory=list)
-    recommended_charts: List[Dict[str, Any]] = Field(default_factory=list)
+    kpi_metrics: list[KPIMetric] = Field(default_factory=list)
+    recommended_charts: list[dict[str, Any]] = Field(default_factory=list)
+
 
 def _is_mock(llm) -> bool:
     """Helper to detect if the LLM is a mock (from unittest.mock) to support unit tests."""
@@ -33,6 +39,7 @@ def _is_mock(llm) -> bool:
             return True
     return False
 
+
 # Heuristic fallback generator
 def get_safe_default(schema) -> dict:
     """Dynamically construct a safe default dictionary matching the Pydantic schema."""
@@ -41,10 +48,10 @@ def get_safe_default(schema) -> dict:
         return schema().model_dump()
     except Exception:
         pass
-        
+
     default_dict = {}
     for name, field in schema.model_fields.items():
-        is_undefined = (type(field.default).__name__ == "PydanticUndefinedType")
+        is_undefined = type(field.default).__name__ == "PydanticUndefinedType"
         if field.default is not None and field.default != ... and not is_undefined:
             default_dict[name] = field.default
         elif field.default_factory is not None:
@@ -67,42 +74,43 @@ def get_safe_default(schema) -> dict:
                 default_dict[name] = None
     return default_dict
 
+
 async def _validated_llm_call(
-    llm,
-    system_msg: str,
-    human_msg: str,
-    pydantic_schema,
-    max_retries: int = 2
+    llm, system_msg: str, human_msg: str, pydantic_schema, max_retries: int = 2
 ) -> dict:
     """Calls LLM, parses JSON, and validates against Pydantic schema with error feedback loop."""
     from services.swarm_agents import _safe_json_parse
-    
+
     current_human_msg = human_msg
     last_error = None
-    
+
     actual_retries = 0 if _is_mock(llm) else max_retries
-    
+
     for attempt in range(actual_retries + 1):
         try:
             messages = [
                 SystemMessage(content=system_msg),
-                HumanMessage(content=current_human_msg)
+                HumanMessage(content=current_human_msg),
             ]
             response = await llm.ainvoke(messages)
             content = response.content if hasattr(response, "content") else response
-            
+
             # Parse JSON
             parsed = _safe_json_parse(content)
             if parsed is None:
-                raise ValueError("JSON parsing failed (no valid JSON object or array found).")
-            
+                raise ValueError(
+                    "JSON parsing failed (no valid JSON object or array found)."
+                )
+
             # Validate against Pydantic schema
             validated_model = pydantic_schema.model_validate(parsed)
             return validated_model.model_dump()
-            
+
         except Exception as e:
             last_error = str(e)
-            logger.warning(f"⚠️ Validation failed on attempt {attempt+1}/{actual_retries+1}: {e}")
+            logger.warning(
+                f"⚠️ Validation failed on attempt {attempt + 1}/{actual_retries + 1}: {e}"
+            )
             if attempt < actual_retries:
                 # Inject error into prompt and retry with stricter instructions
                 current_human_msg = (
@@ -113,16 +121,19 @@ async def _validated_llm_call(
                 )
             else:
                 break
-                
+
     # On final failure, return a safe default
-    logger.error(f"❌ Failed to get validated output after {actual_retries+1} attempts. Error: {last_error}. Returning safe default.")
+    logger.error(
+        f"❌ Failed to get validated output after {actual_retries + 1} attempts. Error: {last_error}. Returning safe default."
+    )
     return get_safe_default(pydantic_schema)
+
 
 def _score_schema_match(data: Any, schema) -> float:
     """Score how well a given data object matches the schema (1.0 for valid, fractional for partial)."""
     if not isinstance(data, dict):
         return 0.0
-        
+
     try:
         schema.model_validate(data)
         return 1.0
@@ -131,7 +142,7 @@ def _score_schema_match(data: Any, schema) -> float:
         field_count = len(schema.model_fields)
         if field_count == 0:
             return 0.5
-            
+
         matching_fields = 0
         for name, field in schema.model_fields.items():
             if name in data:
@@ -155,8 +166,11 @@ def _score_schema_match(data: Any, schema) -> float:
                         matching_fields += 1
                 else:
                     matching_fields += 1
-                    
-        return float(matching_fields) / float(field_count) * 0.9  # cap at 0.9 if validation failed
+
+        return (
+            float(matching_fields) / float(field_count) * 0.9
+        )  # cap at 0.9 if validation failed
+
 
 async def _self_consistent_invoke(
     llm,
@@ -167,13 +181,12 @@ async def _self_consistent_invoke(
 ) -> dict:
     """Self-consistency voting: Runs prompt 3 times, scores outputs, returns best."""
     from services.swarm_agents import _safe_json_parse
-    
+
     if _is_mock(llm):
-        logger.info("🗳️ Mock LLM detected. Bypassing self-consistency voting and running single call.")
-        messages = [
-            SystemMessage(content=system_msg),
-            HumanMessage(content=human_msg)
-        ]
+        logger.info(
+            "🗳️ Mock LLM detected. Bypassing self-consistency voting and running single call."
+        )
+        messages = [SystemMessage(content=system_msg), HumanMessage(content=human_msg)]
         response = await llm.ainvoke(messages)
         content = response.content if hasattr(response, "content") else response
         parsed = _safe_json_parse(content)
@@ -188,7 +201,7 @@ async def _self_consistent_invoke(
         try:
             messages = [
                 SystemMessage(content=system_msg),
-                HumanMessage(content=human_msg)
+                HumanMessage(content=human_msg),
             ]
             response = await llm.ainvoke(messages)
             return response.content
@@ -198,29 +211,31 @@ async def _self_consistent_invoke(
 
     logger.info("🗳️ Running self-consistency voting (3 concurrent LLM calls)...")
     responses = await asyncio.gather(*(single_call(i) for i in range(3)))
-    
+
     candidates = []
     for resp in responses:
         if resp:
             parsed = _safe_json_parse(resp)
             if parsed is not None:
                 candidates.append(parsed)
-                
+
     if not candidates:
-        logger.error("❌ All 3 self-consistency calls failed to produce parseable JSON. Returning safe default.")
+        logger.error(
+            "❌ All 3 self-consistency calls failed to produce parseable JSON. Returning safe default."
+        )
         return get_safe_default(pydantic_schema)
-        
+
     scored_candidates = []
     for cand in candidates:
         score = _score_schema_match(cand, pydantic_schema)
         scored_candidates.append((score, cand))
-        
+
     # Sort descending by score
     scored_candidates.sort(key=lambda x: x[0], reverse=True)
     best_score, best_cand = scored_candidates[0]
-    
+
     logger.info(f"🗳️ Self-consistency voting completed. Best score: {best_score:.2f}")
-    
+
     if best_score == 1.0:
         return pydantic_schema.model_validate(best_cand).model_dump()
     elif best_score > 0.0:
@@ -235,18 +250,19 @@ async def _self_consistent_invoke(
     else:
         return get_safe_default(pydantic_schema)
 
+
 # SUCCESS CACHE implementation
 class SuccessCache:
     def __init__(self, max_size: int = 50):
         self.max_size = max_size
         self.cache = OrderedDict()
 
-    def _make_key(self, user_query: str, column_names: List[str]) -> str:
+    def _make_key(self, user_query: str, column_names: list[str]) -> str:
         sorted_cols = sorted(column_names)
         raw_key = f"{user_query.strip()}||{','.join(sorted_cols)}"
-        return hashlib.sha256(raw_key.encode('utf-8')).hexdigest()
+        return hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
 
-    def get(self, user_query: str, column_names: List[str]) -> Optional[dict]:
+    def get(self, user_query: str, column_names: list[str]) -> dict | None:
         key = self._make_key(user_query, column_names)
         if key in self.cache:
             logger.info(f"🎯 SuccessCache Hit! key: {key}")
@@ -254,7 +270,9 @@ class SuccessCache:
             return self.cache[key]
         return None
 
-    def set(self, user_query: str, column_names: List[str], val: dict, score: float = 1.0):
+    def set(
+        self, user_query: str, column_names: list[str], val: dict, score: float = 1.0
+    ):
         if score <= 0.8:
             logger.info(f"SuccessCache: Skipped caching due to low score ({score:.2f})")
             return
@@ -265,6 +283,7 @@ class SuccessCache:
             self.cache.popitem(last=False)
             logger.info("SuccessCache: Evicted oldest entry")
         logger.info(f"🎯 SuccessCache Set! key: {key} (score: {score:.2f})")
+
 
 router_success_cache = SuccessCache()
 analysis_success_cache = SuccessCache()

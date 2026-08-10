@@ -122,7 +122,7 @@ export interface SwarmWSMessage {
  * Submit a new swarm analysis job.
  */
 export const submitSwarmAnalysis = async (
-  request: SwarmAnalyzeRequest
+  request: SwarmAnalyzeRequest,
 ): Promise<SwarmAnalyzeResponse> => {
   const response = await fetch(`${API_BASE_URL}/api/swarm/analyze`, {
     method: "POST",
@@ -152,7 +152,7 @@ export const submitSwarmAnalysis = async (
  * Poll the status of a swarm job.
  */
 export const getSwarmStatus = async (
-  jobId: string
+  jobId: string,
 ): Promise<SwarmStatusResponse> => {
   const response = await fetch(`${API_BASE_URL}/api/swarm/status/${jobId}`);
 
@@ -167,16 +167,23 @@ export const getSwarmStatus = async (
  * Get the final result of a completed swarm job.
  */
 export const getSwarmResult = async (
-  jobId: string
+  jobId: string,
 ): Promise<SwarmResultResponse> => {
   const response = await fetch(`${API_BASE_URL}/api/swarm/result/${jobId}`);
 
   if (response.status === 202) {
-    return { status: "running", dashboard_config: {} as DashboardConfig, charts: [], insights: [] };
+    return {
+      status: "running",
+      dashboard_config: {} as DashboardConfig,
+      charts: [],
+      insights: [],
+    };
   }
 
   if (!response.ok) {
-    const body = await response.json().catch(() => ({ error: "Unknown error" }));
+    const body = await response
+      .json()
+      .catch(() => ({ error: "Unknown error" }));
     throw new Error(body.error || "Failed to get results");
   }
 
@@ -188,7 +195,7 @@ export const getSwarmResult = async (
  */
 export const submitSwarmFeedback = async (
   jobId: string,
-  feedback: string
+  feedback: string,
 ): Promise<SwarmAnalyzeResponse> => {
   const response = await fetch(`${API_BASE_URL}/api/swarm/feedback`, {
     method: "POST",
@@ -212,7 +219,7 @@ export const connectSwarmWebSocket = (
   jobId: string,
   onMessage: (msg: SwarmWSMessage) => void,
   onClose?: () => void,
-  onError?: (error: Event) => void
+  onError?: (error: Event) => void,
 ): (() => void) => {
   const ws = new WebSocket(`${WS_BASE_URL}/ws/swarm/${jobId}`);
 
@@ -238,7 +245,10 @@ export const connectSwarmWebSocket = (
 
   // Return cleanup function
   return () => {
-    if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
+    if (
+      ws.readyState === WebSocket.OPEN ||
+      ws.readyState === WebSocket.CONNECTING
+    ) {
       ws.close();
     }
   };

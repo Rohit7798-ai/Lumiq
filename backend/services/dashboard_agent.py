@@ -1,12 +1,14 @@
-import json
 import asyncio
-from typing import TypedDict, Optional, Any, Dict, List
-from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
+import json
+from typing import Any, TypedDict
+
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
-from langgraph.graph import StateGraph, START, END
+from langgraph.graph import END, START, StateGraph
+
 from services.code_executor import execute_code
-from services.shared_llm import get_generator_llm
 from services.data_handler import _profile_dataset_for_llm
+from services.shared_llm import get_generator_llm
 
 # ── System Prompt Template ───────────────────────────────────────────────
 _SYS_DASHBOARD_CODE = """\
@@ -117,11 +119,11 @@ STRICT RULES:
 _DEFAULT_QUESTIONS = [
     "Can you break this down by category?",
     "What is the trend over the last 30 days?",
-    "Which region has the highest growth rate?"
+    "Which region has the highest growth rate?",
 ]
 
 
-def _build_dashboard_system_prompt(dashboard_state: Dict[str, Any]) -> str:
+def _build_dashboard_system_prompt(dashboard_state: dict[str, Any]) -> str:
     filters = dashboard_state.get("filters", {}) or {}
     kpis = dashboard_state.get("kpis", {}) or {}
     mappings = dashboard_state.get("mappings", {}) or {}
@@ -153,7 +155,7 @@ def _build_dashboard_system_prompt(dashboard_state: Dict[str, Any]) -> str:
     return _SYS_DASHBOARD_CODE.format(
         filters_context=filters_context,
         mappings_context=mappings_context,
-        kpis_context=kpis_context
+        kpis_context=kpis_context,
     )
 
 
@@ -162,35 +164,38 @@ class DashboardAgentState(TypedDict):
     query: str
     file_path: str
     schema: str
-    dashboard_state: Dict[str, Any]
-    history: List[Dict[str, str]]
-    code: Optional[str]
-    result: Optional[Any]
-    error: Optional[str]
-    output_type: Optional[str]
-    attempts: Optional[int]
+    dashboard_state: dict[str, Any]
+    history: list[dict[str, str]]
+    code: str | None
+    result: Any | None
+    error: str | None
+    output_type: str | None
+    attempts: int | None
 
 
 # ── Graph Nodes ──────────────────────────────────────────────────────────
 
-async def generate_code_node(state: DashboardAgentState, config: Optional[RunnableConfig] = None) -> Dict[str, Any]:
+
+async def generate_code_node(
+    state: DashboardAgentState, config: RunnableConfig | None = None
+) -> dict[str, Any]:
     """Generates Python code based on query, schema, dashboard state, and history using a single LLM."""
     llm = get_generator_llm()
-    
+
     file_path = state.get("file_path")
     if file_path:
         enriched_schema = _profile_dataset_for_llm(file_path)
     else:
         enriched_schema = "No dataset file available."
-        
+
     base_sys_prompt = _build_dashboard_system_prompt(state["dashboard_state"])
     dynamic_sys_prompt = (
-        base_sys_prompt +
-        "\n\nDATASET PROFILING DETAILS (use exact column names and spelling of values):\n" +
-        enriched_schema
+        base_sys_prompt
+        + "\n\nDATASET PROFILING DETAILS (use exact column names and spelling of values):\n"
+        + enriched_schema
     )
     messages = [SystemMessage(content=dynamic_sys_prompt)]
-    
+
     for msg in state.get("history", []):
         role = msg.get("role")
         content = msg.get("content")
@@ -215,11 +220,11 @@ async def generate_code_node(state: DashboardAgentState, config: Optional[Runnab
         "type, narrative (MANDATORY, non-empty), data, action, and suggested_questions (MANDATORY, 3 items)."
     )
     messages.append(HumanMessage(content=user_content))
-    
+
     on_token = None
     if config and "configurable" in config:
         on_token = config["configurable"].get("on_token")
-        
+
     if on_token:
         code_chunks = []
         async for chunk in llm.astream(messages):
@@ -230,31 +235,25 @@ async def generate_code_node(state: DashboardAgentState, config: Optional[Runnab
     else:
         response = await llm.ainvoke(messages)
         code = response.content
-        
+
     code = code.replace("```python", "").replace("```", "").strip()
-    return {
-        "code": code,
-        "attempts": 1
-    }
+    return {"code": code, "attempts": 1}
 
 
-async def execute_code_node(state: DashboardAgentState) -> Dict[str, Any]:
+async def execute_code_node(state: DashboardAgentState) -> dict[str, Any]:
     """Executes the generated code in the bounded thread pool."""
     loop = asyncio.get_running_loop()
     from functools import partial
+
     from services.code_executor import _executor
 
     exec_result = await loop.run_in_executor(
-        _executor,
-        partial(execute_code, state["code"], state["file_path"])
+        _executor, partial(execute_code, state["code"], state["file_path"])
     )
 
     if isinstance(exec_result, dict) and "error" in exec_result:
         error_msg = exec_result.get("traceback", exec_result["error"])
-        return {
-            "error": error_msg,
-            "result": exec_result
-        }
+        return {"error": error_msg, "result": exec_result}
 
     out_type = "text"
     if isinstance(exec_result, dict) and "type" in exec_result:
@@ -265,24 +264,22 @@ async def execute_code_node(state: DashboardAgentState) -> Dict[str, Any]:
     # Defensive clean: if code doesn't contain matplotlib/sns plotting calls, strip any leaked image
     if isinstance(exec_result, dict) and "image" in exec_result:
         code_lower = state["code"].lower()
-        if not any(w in code_lower for w in ["plt.", "sns.", "fig.", "plot", "matplotlib"]):
+        if not any(
+            w in code_lower for w in ["plt.", "sns.", "fig.", "plot", "matplotlib"]
+        ):
             exec_result.pop("image", None)
             if exec_result.get("type") == "image_chart":
                 exec_result["type"] = "text"
                 out_type = "text"
 
-    return {
-        "result": exec_result,
-        "output_type": out_type,
-        "error": None
-    }
+    return {"result": exec_result, "output_type": out_type, "error": None}
 
 
-async def fix_code_node(state: DashboardAgentState) -> Dict[str, Any]:
+async def fix_code_node(state: DashboardAgentState) -> dict[str, Any]:
     """Fixes broken Python code for the dashboard assistant using the debugger LLM prompt _SYS_FIX."""
     llm = get_generator_llm()
     attempts = state.get("attempts", 1) + 1
-    
+
     user_content = (
         f"DATASET SCHEMA:\n{state['schema']}\n\n"
         f"USER QUESTION: {state['query']}\n\n"
@@ -293,15 +290,11 @@ async def fix_code_node(state: DashboardAgentState) -> Dict[str, Any]:
     messages = [SystemMessage(content=_SYS_FIX), HumanMessage(content=user_content)]
     response = await llm.ainvoke(messages)
     code = response.content.replace("```python", "").replace("```", "").strip()
-    
-    return {
-        "code": code,
-        "attempts": attempts,
-        "error": None
-    }
+
+    return {"code": code, "attempts": attempts, "error": None}
 
 
-async def finalize_dashboard_node(state: DashboardAgentState) -> Dict[str, Any]:
+async def finalize_dashboard_node(state: DashboardAgentState) -> dict[str, Any]:
     """
     Ensures dashboard-specific fields are present: action, suggested_questions, narrative.
     Uses deterministic fallbacks — no extra LLM calls — to keep latency minimal.
@@ -344,6 +337,7 @@ async def finalize_dashboard_node(state: DashboardAgentState) -> Dict[str, Any]:
 
 # ── Routing ───────────────────────────────────────────────────────────────
 
+
 def should_retry(state: DashboardAgentState) -> str:
     """Routes to fix_code node if there is an error and max attempts have not been reached."""
     if state.get("error") and state.get("attempts", 0) < 3:
@@ -362,14 +356,11 @@ def build_dashboard_agent_graph():
 
     builder.add_edge(START, "generate_code")
     builder.add_edge("generate_code", "execute_code")
-    
+
     builder.add_conditional_edges(
         "execute_code",
         should_retry,
-        {
-            "fix_code": "fix_code",
-            "finalize_dashboard": "finalize_dashboard"
-        }
+        {"fix_code": "fix_code", "finalize_dashboard": "finalize_dashboard"},
     )
     builder.add_edge("fix_code", "execute_code")
     builder.add_edge("finalize_dashboard", END)

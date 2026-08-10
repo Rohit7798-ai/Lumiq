@@ -13,12 +13,48 @@ interface AgentStep {
 }
 
 const AGENT_STEPS: AgentStep[] = [
-  { id: "router", name: "Router Agent", emoji: "🧭", status: "pending", message: "Waiting..." },
-  { id: "data_agent", name: "Data Agent", emoji: "🔧", status: "pending", message: "Waiting..." },
-  { id: "analysis_agent", name: "Analysis Agent", emoji: "🔬", status: "pending", message: "Waiting..." },
-  { id: "viz_agent", name: "Viz Agent", emoji: "📊", status: "pending", message: "Waiting..." },
-  { id: "critic_agent", name: "Critic Agent", emoji: "🔍", status: "pending", message: "Waiting..." },
-  { id: "dashboard_assembler", name: "Dashboard Builder", emoji: "📋", status: "pending", message: "Waiting..." },
+  {
+    id: "router",
+    name: "Router Agent",
+    emoji: "🧭",
+    status: "pending",
+    message: "Waiting...",
+  },
+  {
+    id: "data_agent",
+    name: "Data Agent",
+    emoji: "🔧",
+    status: "pending",
+    message: "Waiting...",
+  },
+  {
+    id: "analysis_agent",
+    name: "Analysis Agent",
+    emoji: "🔬",
+    status: "pending",
+    message: "Waiting...",
+  },
+  {
+    id: "viz_agent",
+    name: "Viz Agent",
+    emoji: "📊",
+    status: "pending",
+    message: "Waiting...",
+  },
+  {
+    id: "critic_agent",
+    name: "Critic Agent",
+    emoji: "🔍",
+    status: "pending",
+    message: "Waiting...",
+  },
+  {
+    id: "dashboard_assembler",
+    name: "Dashboard Builder",
+    emoji: "📋",
+    status: "pending",
+    message: "Waiting...",
+  },
 ];
 
 interface SwarmAgentProgressProps {
@@ -27,8 +63,14 @@ interface SwarmAgentProgressProps {
   status: "queued" | "running" | "completed" | "failed";
 }
 
-export default function SwarmAgentProgress({ messages, progress, status }: SwarmAgentProgressProps) {
-  const [steps, setSteps] = useState<AgentStep[]>(AGENT_STEPS.map((s) => ({ ...s })));
+export default function SwarmAgentProgress({
+  messages,
+  progress,
+  status,
+}: SwarmAgentProgressProps) {
+  const [steps, setSteps] = useState<AgentStep[]>(
+    AGENT_STEPS.map((s) => ({ ...s })),
+  );
 
   useEffect(() => {
     if (messages.length === 0) return;
@@ -42,7 +84,10 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
       let foundActive = false;
       for (let i = 0; i < updated.length; i++) {
         if (updated[i].id === agentId || agentId.includes(updated[i].id)) {
-          updated[i].status = latestMsg.status === "completed" || latestMsg.status === "failed" ? "done" : "running";
+          updated[i].status =
+            latestMsg.status === "completed" || latestMsg.status === "failed"
+              ? "done"
+              : "running";
           updated[i].message = latestMsg.message;
           foundActive = true;
 
@@ -84,11 +129,12 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
         <motion.div
           className="absolute inset-y-0 left-0 rounded-full"
           style={{
-            backgroundColor: status === "failed"
-              ? "#ef4444"
-              : status === "running"
-              ? "#2563eb" // Signature accent for running
-              : "#18181b", // Monochrome generic completed fill
+            backgroundColor:
+              status === "failed"
+                ? "#ef4444"
+                : status === "running"
+                  ? "#2563eb" // Signature accent for running
+                  : "#18181b", // Monochrome generic completed fill
           }}
           initial={{ width: "0%" }}
           animate={{ width: `${progress}%` }}
@@ -115,10 +161,10 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
               step.status === "running"
                 ? "bg-blue-50/50 border-blue-500/30 theme-dark:bg-blue-950/10 theme-dark:border-blue-900/30"
                 : step.status === "done"
-                ? "bg-zinc-50/50 border-zinc-200 theme-dark:bg-zinc-900/50 theme-dark:border-zinc-800"
-                : step.status === "error"
-                ? "bg-red-50/50 border-red-500/20 theme-dark:bg-red-950/10 theme-dark:border-red-900/30"
-                : "bg-white border-zinc-200 theme-dark:bg-[#141416] theme-dark:border-zinc-850"
+                  ? "bg-zinc-50/50 border-zinc-200 theme-dark:bg-zinc-900/50 theme-dark:border-zinc-800"
+                  : step.status === "error"
+                    ? "bg-red-50/50 border-red-500/20 theme-dark:bg-red-950/10 theme-dark:border-red-900/30"
+                    : "bg-white border-zinc-200 theme-dark:bg-[#141416] theme-dark:border-zinc-850"
             }`}
           >
             {/* Agent avatar & name */}
@@ -147,7 +193,9 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
                 <div className="w-1.5 h-1.5 rounded-full bg-zinc-300 theme-dark:bg-zinc-700" />
               )}
               <span className="text-[10px] text-zinc-500 theme-dark:text-zinc-500 truncate">
-                {step.status === "pending" ? "Pending" : step.message.slice(0, 40)}
+                {step.status === "pending"
+                  ? "Pending"
+                  : step.message.slice(0, 40)}
               </span>
             </div>
 
@@ -165,7 +213,11 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
                       key={i}
                       className="w-1 h-1 rounded-full bg-blue-600 theme-dark:bg-blue-400"
                       animate={{ y: [0, -4, 0] }}
-                      transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.15 }}
+                      transition={{
+                        duration: 0.6,
+                        repeat: Infinity,
+                        delay: i * 0.15,
+                      }}
                     />
                   ))}
                 </motion.div>

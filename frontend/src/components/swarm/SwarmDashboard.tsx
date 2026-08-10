@@ -16,13 +16,24 @@ interface SwarmDashboardProps {
   onFollowUp: (question: string) => void;
 }
 
-export default function SwarmDashboard({ config, filename, onFollowUp }: SwarmDashboardProps) {
+export default function SwarmDashboard({
+  config,
+  filename,
+  onFollowUp,
+}: SwarmDashboardProps) {
   const [theme, setTheme] = useState<"dark" | "light">(config.theme || "dark");
   const dashboardRef = useRef<HTMLDivElement>(null);
 
-  const handleFilterApply = useCallback((filters: { dateRange: string; categories: string[]; searchTerm: string }) => {
-    console.log("📊 Filters applied:", filters);
-  }, []);
+  const handleFilterApply = useCallback(
+    (filters: {
+      dateRange: string;
+      categories: string[];
+      searchTerm: string;
+    }) => {
+      console.log("📊 Filters applied:", filters);
+    },
+    [],
+  );
 
   const handleExportCSV = useCallback(() => {
     const link = document.createElement("a");
@@ -62,7 +73,10 @@ export default function SwarmDashboard({ config, filename, onFollowUp }: SwarmDa
                 : "Just now"}
             </span>
             <span className="text-[10px] text-zinc-400 theme-dark:text-zinc-500">
-              Source: <span className="text-zinc-700 theme-dark:text-zinc-350 font-mono">{config.header.data_source}</span>
+              Source:{" "}
+              <span className="text-zinc-700 theme-dark:text-zinc-350 font-mono">
+                {config.header.data_source}
+              </span>
             </span>
           </div>
         </div>
@@ -75,9 +89,15 @@ export default function SwarmDashboard({ config, filename, onFollowUp }: SwarmDa
             title={`Switch to ${isDark ? "light" : "dark"} mode`}
           >
             {isDark ? (
-              <Sun size={14} className="text-amber-500 group-hover:rotate-180 transition-transform duration-500" />
+              <Sun
+                size={14}
+                className="text-amber-500 group-hover:rotate-180 transition-transform duration-500"
+              />
             ) : (
-              <Moon size={14} className="text-blue-500 group-hover:rotate-180 transition-transform duration-500" />
+              <Moon
+                size={14}
+                className="text-blue-500 group-hover:rotate-180 transition-transform duration-500"
+              />
             )}
           </button>
 
