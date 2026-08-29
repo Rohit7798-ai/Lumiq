@@ -28,14 +28,12 @@
 
 /* ── Dashboard container ───────────────────────────────────────────────── */
 .analysis-dashboard {
-  --dash-blue: #3b82f6;      /* desaturated categorical blue */
-  --dash-purple: #8b5cf6;    /* desaturated categorical violet */
-  --dash-emerald: #10b981;   /* desaturated categorical emerald */
-  --dash-pink: #d946ef;
-  --dash-amber: #f59e0b;     /* desaturated categorical amber */
-  --dash-red: #ef4444;       /* desaturated categorical red */
-  --dash-indigo: #2563eb;    /* signature blue */
-  --dash-teal: #60a5fa;      /* signature blue light */
+  --dash-primary: #badba9;
+  --dash-sage: #9fbf8f;
+  --dash-amber: #e3c283;
+  --dash-rose: #e1a5bf;
+  --dash-olive: #49663e;
+  --dash-red: #ffb4ab;
 }
 
 /* ── Animated card entrances ───────────────────────────────────────────── */
@@ -79,66 +77,66 @@
 
 /* ── Trend indicators ──────────────────────────────────────────────────── */
 .dash-trend-up {
-  color: #10b981;
+  color: #9fbf8f;
 }
 
 .dash-trend-down {
-  color: #ef4444;
+  color: #ffb4ab;
 }
 
 .dash-trend-stable {
-  color: #71717a;
+  color: #8d9287;
 }
 
 /* ── Severity badges ───────────────────────────────────────────────────── */
 .dash-severity-high {
-  background: rgba(239, 68, 68, 0.08);
-  color: #ef4444;
-  border: 1px solid rgba(239, 68, 68, 0.15);
+  background: rgba(147, 0, 10, 0.2);
+  color: #ffb4ab;
+  border: 1px solid rgba(255, 180, 171, 0.3);
 }
 
 .dash-severity-medium {
-  background: rgba(245, 158, 11, 0.08);
-  color: #d97706;
-  border: 1px solid rgba(245, 158, 11, 0.15);
+  background: rgba(92, 70, 18, 0.3);
+  color: #e3c283;
+  border: 1px solid rgba(227, 194, 131, 0.3);
 }
 
 .dash-severity-low {
-  background: rgba(16, 185, 129, 0.08);
-  color: #059669;
-  border: 1px solid rgba(16, 185, 129, 0.15);
+  background: rgba(51, 78, 40, 0.3);
+  color: #9fbf8f;
+  border: 1px solid rgba(159, 191, 143, 0.3);
 }
 
 .theme-dark .dash-severity-high {
-  background: rgba(248, 113, 113, 0.1);
-  color: #f87171;
-  border-color: rgba(248, 113, 113, 0.2);
+  background: rgba(147, 0, 10, 0.3);
+  color: #ffb4ab;
+  border-color: rgba(255, 180, 171, 0.3);
 }
 
 .theme-dark .dash-severity-medium {
-  background: rgba(251, 191, 36, 0.1);
-  color: #fbbf24;
-  border-color: rgba(251, 191, 36, 0.2);
+  background: rgba(92, 70, 18, 0.4);
+  color: #e3c283;
+  border-color: rgba(227, 194, 131, 0.4);
 }
 
 .theme-dark .dash-severity-low {
-  background: rgba(52, 211, 153, 0.1);
-  color: #34d399;
-  border-color: rgba(52, 211, 153, 0.2);
+  background: rgba(51, 78, 40, 0.4);
+  color: #9fbf8f;
+  border-color: rgba(159, 191, 143, 0.4);
 }
 
 /* ── Category badges ───────────────────────────────────────────────────── */
-.dash-cat-trend { background: rgba(37, 99, 235, 0.08); color: #2563eb; border: 1px solid rgba(37, 99, 235, 0.15); }
-.dash-cat-anomaly { background: rgba(245, 158, 11, 0.08); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.15); }
-.dash-cat-opportunity { background: rgba(16, 185, 129, 0.08); color: #059669; border: 1px solid rgba(16, 185, 129, 0.15); }
-.dash-cat-risk { background: rgba(239, 68, 68, 0.08); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.15); }
-.dash-cat-correlation { background: rgba(139, 92, 246, 0.08); color: #7c3aed; border: 1px solid rgba(139, 92, 246, 0.15); }
+.dash-cat-trend { background: rgba(51, 78, 40, 0.3); color: #9fbf8f; border: 1px solid rgba(159, 191, 143, 0.3); }
+.dash-cat-anomaly { background: rgba(92, 70, 18, 0.3); color: #e3c283; border: 1px solid rgba(227, 194, 131, 0.3); }
+.dash-cat-opportunity { background: rgba(51, 78, 40, 0.3); color: #badba9; border: 1px solid rgba(186, 219, 169, 0.3); }
+.dash-cat-risk { background: rgba(147, 0, 10, 0.3); color: #ffb4ab; border: 1px solid rgba(255, 180, 171, 0.3); }
+.dash-cat-correlation { background: rgba(102, 57, 79, 0.3); color: #ffc0db; border: 1px solid rgba(255, 192, 219, 0.3); }
 
-.theme-dark .dash-cat-trend { background: rgba(96, 165, 250, 0.1); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.2); }
-.theme-dark .dash-cat-anomaly { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.2); }
-.theme-dark .dash-cat-opportunity { background: rgba(52, 211, 153, 0.1); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.2); }
-.theme-dark .dash-cat-risk { background: rgba(248, 113, 113, 0.1); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.2); }
-.theme-dark .dash-cat-correlation { background: rgba(167, 139, 250, 0.1); color: #a78bfa; border: 1px solid rgba(167, 139, 250, 0.2); }
+.theme-dark .dash-cat-trend { background: rgba(51, 78, 40, 0.4); color: #9fbf8f; border: 1px solid rgba(159, 191, 143, 0.4); }
+.theme-dark .dash-cat-anomaly { background: rgba(92, 70, 18, 0.4); color: #e3c283; border: 1px solid rgba(227, 194, 131, 0.4); }
+.theme-dark .dash-cat-opportunity { background: rgba(51, 78, 40, 0.4); color: #badba9; border: 1px solid rgba(186, 219, 169, 0.4); }
+.theme-dark .dash-cat-risk { background: rgba(147, 0, 10, 0.4); color: #ffb4ab; border: 1px solid rgba(255, 180, 171, 0.4); }
+.theme-dark .dash-cat-correlation { background: rgba(102, 57, 79, 0.4); color: #ffc0db; border: 1px solid rgba(255, 192, 219, 0.4); }
 
 /* ── Custom scrollbar for dashboard ────────────────────────────────────── */
 .dash-scroll::-webkit-scrollbar {

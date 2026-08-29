@@ -57,16 +57,16 @@ export default function SwarmKPICard({ metric, index }: SwarmKPICardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.08, duration: 0.4 }}
-      className="group relative p-5 rounded-xl border border-zinc-200 bg-white theme-dark:bg-[#141416] theme-dark:border-zinc-800 shadow-sm hover:border-zinc-300 theme-dark:hover:border-zinc-700 transition-all duration-200 overflow-hidden"
+      className="group relative p-5 rounded-2xl border border-[#43483f] bg-[#1e201d] shadow-sm hover:border-[#9fbf8f]/50 transition-all duration-200 overflow-hidden"
     >
       {/* Label */}
-      <div className="text-xs font-medium uppercase tracking-wide text-zinc-550 theme-dark:text-zinc-400 mb-2 truncate">
+      <div className="text-xs font-medium uppercase tracking-wide text-[#c3c8bc] mb-2 truncate">
         {metric.label}
       </div>
 
       {/* Value + Sparkline */}
       <div className="flex items-end justify-between gap-3">
-        <div className="text-2xl font-mono font-semibold text-zinc-900 theme-dark:text-white tracking-tight">
+        <div className="text-2xl font-mono font-semibold text-[#e3e3dd] tracking-tight">
           {formatValue(metric.value, metric.format)}
         </div>
         <Sparkline data={metric.sparkline_data} color={sparklineColor} />
@@ -86,7 +86,7 @@ export default function SwarmKPICard({ metric, index }: SwarmKPICardProps) {
           </span>
         )}
         {metric.comparison && (
-          <span className="text-[10px] text-zinc-500 theme-dark:text-zinc-500 font-medium">{metric.comparison}</span>
+          <span className="text-[10px] text-[#8d9287] font-medium">{metric.comparison}</span>
         )}
       </div>
     </motion.div>

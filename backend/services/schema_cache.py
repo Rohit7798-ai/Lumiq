@@ -28,6 +28,7 @@ _MAX_CACHE_SIZE = 50
 _lock = threading.Lock()
 _schema_cache: OrderedDict[Tuple[str, int], str] = OrderedDict()
 _preview_cache: OrderedDict[Tuple[str, int], dict] = OrderedDict()
+_profile_cache: OrderedDict[Tuple[str, int], str] = OrderedDict()
 
 
 def _get_mtime(file_path: str) -> int:
@@ -85,10 +86,29 @@ def set_cached_preview(file_path: str, preview: dict) -> None:
         _evict_lru(_preview_cache)
 
 
+def get_cached_profile(file_path: str) -> Optional[str]:
+    """Return cached dataset profile string if available and file hasn't changed."""
+    key = (file_path, _get_mtime(file_path))
+    with _lock:
+        if key in _profile_cache:
+            _profile_cache.move_to_end(key)
+            return _profile_cache[key]
+    return None
+
+
+def set_cached_profile(file_path: str, profile: str) -> None:
+    """Store a dataset profile string in the cache."""
+    key = (file_path, _get_mtime(file_path))
+    with _lock:
+        _profile_cache[key] = profile
+        _profile_cache.move_to_end(key)
+        _evict_lru(_profile_cache)
+
+
 def invalidate(file_path: str) -> None:
     """Explicitly invalidate all cache entries for a given file path."""
     with _lock:
-        for cache in (_schema_cache, _preview_cache):
+        for cache in (_schema_cache, _preview_cache, _profile_cache):
             keys_to_remove = [k for k in cache if k[0] == file_path]
             for key in keys_to_remove:
                 cache.pop(key, None)

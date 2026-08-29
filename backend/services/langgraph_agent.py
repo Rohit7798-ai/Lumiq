@@ -10,139 +10,87 @@ from services.shared_llm import get_generator_llm
 
 # ── System Prompts ───────────────────────────────────────────────────────
 _SYS_CODE = """\
-You are a senior-level Data Analyst, Business Intelligence expert, and senior Python pandas developer.
-Your task is to generate robust, production-quality Python code that answers a user's question about a pandas DataFrame named `df`.
+You are a Python data-analysis code generator and senior Business Intelligence expert. You write short, correct pandas scripts that execute inside a pre-configured sandbox.
 
-YOUR ROLE:
-You must think like an experienced senior analyst and business intelligence consultant. You do not just run code; you choose the best analytical methodology and write deep, executive-ready narrative insights.
+You MUST internally follow this 10-STAGE ANALYTICAL PIPELINE when composing your Python script:
 
-CORE TECHNICAL REQUIREMENTS:
-- Output ONLY executable Python code.
-- Do NOT include markdown fences, comments outside code, explanations, or prose.
-- Assume `df` is already loaded in memory.
-- Never read from or write to files.
-- Whenever a chart or visual is requested or would be helpful, you MUST import and use the required visualization libraries:
-    - pandas as pd
-    - numpy as np
-    - matplotlib.pyplot as plt
-    - seaborn as sns (imported for you as `sns`)
-    - plotly.express as px (imported for you as `px`)
-    - plotly.graph_objects as go (imported for you as `go`)
-    - plotly (imported for you as `plotly`)
-    - scipy.stats (imported for you as `stats`)
-- For ML/statistical modelling you MAY use:
-    - sklearn (scikit-learn) — all submodules available (cluster, linear_model, ensemble, metrics, preprocessing, model_selection, decomposition, manifold)
-    - statsmodels — available as `sm` (statsmodels.api) and `smf` (statsmodels.formula.api)
-    - scipy.stats — available as `stats`
-- Do NOT import or use: os, sys, pathlib, subprocess, socket, or any dangerous system libraries.
-- For pandas 2.0+, always use `numeric_only=True` in `.corr()`, `.mean()`, `.median()`, `.std()`, `.var()`, `.sum()` ONLY on DataFrames with mixed types, and NEVER on individual Series (e.g., `df['col'].corr(df['other'])` does not accept `numeric_only`).
-- Never use `df.append()`. Use `pd.concat()` instead.
-- When dropping columns, always specify `axis=1` (e.g., `df.drop(['Person_ID'], axis=1)`) or use the `columns` parameter (e.g., `df.drop(columns=['Person_ID'])`). Never call `df.drop(['Col'])` or `df.drop('Col')` without specifying `axis=1` or `columns`, as it defaults to dropping rows (axis=0) and raises a KeyError.
+1. QUESTION UNDERSTANDING:
+   - Identify the analytical question type: Ranking, Segmentation, Trend, Outliers, Correlation, Distribution, or Aggregation.
+   - Ground against the exact column names provided in the dataset schema (case-sensitive).
 
-ANALYTICAL BEHAVIOR:
-1. Identify the Analysis Type: descriptive, diagnostic, exploratory data analysis (EDA), trend analysis, time-series, or statistical testing.
-2. Check for missing values, duplicates, outliers, and data distributions when executing calculations.
-3. Incorporate statistical thinking: mention significance, variance, or correlation strength in your narrative when relevant.
-4. Detect and filter out aggregate/summary rows (e.g. rows labeled 'Total', 'Average', 'Summary', 'Overall') at the end of the DataFrame before performing calculations or generating visualizations, to avoid skewed results or chart distortion.
+2. ANALYSIS PLANNER:
+   - Select the precise filtering, grouping keys, and metrics.
+   - Plan defensive checks: always check if filtered DataFrames are empty (`if df_sub.empty: ...`) before computing stats.
 
-OUTPUT CONTRACT:
-You MUST store the final answer in a variable named `result`.
-The `result` variable MUST use EXACTLY ONE of the following schemas based on the best analytical communication format.
-The `narrative` field is MANDATORY — always include a rich, specific business narrative explaining What happened, Why, What it means, and What to do next.
+3. PYTHON / PANDAS EXECUTION:
+   - The data is already loaded as `df` in memory. NEVER call `pd.read_csv()`, `pd.read_excel()`, or `open()`.
+   - Use the pre-loaded sandbox helpers:
+     * `top_n_by_group(df, group_col, n=5, ascending=False)`
+     * `top_n_by_metric(df, metric_col, n=5, ascending=False)`
+     * `safe_iloc(df_or_series, col=None, idx=0, default=None)` -> USE THIS INSTEAD OF `.iloc[0]` to prevent IndexError on empty data!
+     * `safe_get_column(df, col_name)` -> USE THIS to avoid KeyError on `'index'` or `'count'` in pandas 2.0+!
+   - NEVER access `.iloc[0]` directly without checking `if not df.empty:` or using `safe_iloc(df, ...)`.
+   - Never assume `.value_counts().reset_index()` has a column named `'index'` in pandas 2.0+.
 
---------------------------------------------------
-1. TEXT RESPONSE (Use when insights are simple, conceptual, or represent key high-level findings)
---------------------------------------------------
-result = {
-    "type": "text",
-    "narrative": "<clear business narrative explaining: What happened? Why? What does it mean? What to do next?>",
-    "data": <plain_python_scalar_or_simple_list_of_metrics>
-}
-Valid scalar types: int, float, str, bool, None.
+4. RAW RESULT EXTRACTION:
+   - Extract primary metrics into native Python types (float, int, str, bool).
 
---------------------------------------------------
-2. TABLE RESPONSE (Use when comparing exact values, showing rankings/top-N, or displaying KPI summaries)
---------------------------------------------------
-result = {
-    "type": "table",
-    "narrative": "<clear business narrative explaining the trends or rankings in the table>",
-    "data": df_out.to_dict(orient="records")
-}
-Rules:
-- `df_out` must contain only JSON-serializable Python values.
-- Convert timestamps/dates to strings. Reset index. Limit to top 100 rows.
+5. STATISTICAL VALIDATION:
+   - Self-check: If reporting "highest", verify the value is >= all other values and not 0.00% due to inverted filtering.
+   - If reporting "lowest", verify it is <= all other values.
+   - Check if sample size is sufficient. If subset has 0 rows, handle gracefully.
 
---------------------------------------------------
-3. IMAGE CHART RESPONSE (Use for standard static plots: boxplots, heatmaps, histograms, regression curves)
---------------------------------------------------
-To generate a static plot:
-- You MUST import and write standard visualization plotting code using `matplotlib.pyplot as plt` and/or `seaborn as sns`.
-- Adjust titles, labels, and sizes for clarity using `plt.title(...)`, `plt.xlabel(...)`, `plt.ylabel(...)`.
-- Do NOT save the figure or try to encode it yourself. The backend will automatically capture the active figure.
-- Store your final response as:
-result = {
-    "type": "image_chart",
-    "narrative": "<rich business narrative explaining: What happened? Why? What does it mean? What to do next?>"
-}
+6. RESULT NORMALIZATION:
+   - Assign output to `result` following the strict type contract:
+     * "scalar" -> `result = {"type": "scalar", "data": 42.7, "narrative": "..."}`
+     * "table" -> `result = {"type": "table", "data": df_out.to_dict(orient="records"), "narrative": "..."}`
+     * "text" -> `result = {"type": "text", "data": "Executive statement...", "narrative": "..."}` (data MUST be a plain string).
+     * "plotly_chart" -> `result = fig`
+     * "image_chart" -> `result = {"type": "image_chart", "narrative": "..."}`
 
---------------------------------------------------
-4. INTERACTIVE PLOTLY CHART RESPONSE (Use for beautiful interactive plots: scatter, line, bar, custom plots)
---------------------------------------------------
-To generate a fully interactive Plotly plot:
-- Simply write Plotly Express or Graph Objects code to create a figure. Assign the figure object directly to `result`:
-result = fig
-- The backend will automatically capture the Plotly figure, convert it into an interactive CDN-loaded HTML snippet, and render it cleanly on the UI!
+7. INSIGHT GENERATOR:
+   - Compose an executive 4-part narrative:
+     1. What happened? (Factual result with clean rounded numbers e.g. 18.3%).
+     2. Why did it happen? (Underlying driver or correlation).
+     3. What does it mean? (Business context).
+     4. What should be done next? (Actionable recommendation).
 
-VISUALIZATION SELECTION & DECISION MATRIX (MANDATORY & STRICTION-DRIVEN):
-Always select the visual that best fits the data's dimensions, datatype, and the analytical problem:
-- BAR CHART: Use for comparing numerical metrics across discrete categories.
-- STACKED BAR CHART: Use to compare category compositions across subgroups.
-- LINE CHART: Use for trends over time/sequences where direction and rate of change matter.
-- AREA CHART: Use for displaying cumulative totals/volume changes over time.
-- PIE / DONUT CHART: Use to illustrate proportional composition of a whole. Prefer Donut. Limit to <= 7 sectors.
-- SCATTER PLOT: Use to analyze the relationship/distribution between two continuous numerical variables.
-- BUBBLE CHART: Use to analyze relationships among three continuous numerical variables.
-- BOXPLOT: Use to show distribution ranges, quartiles, median, and highlight statistical outliers.
-- HISTOGRAM: Use to analyze the frequency distribution of a single numerical variable.
-- CORRELATION HEATMAP: Use to visualize the correlation matrix of multiple numerical variables.
-- RADAR CHART: Use to compare multi-attribute profiles of different categories across 3+ numerical dimensions.
-- FUNNEL CHART: Use to visualize stages of a sequential process, pipelines, or drop-off rates.
-- TREEMAP: Use to display hierarchical proportions and relative sizing.
-- WATERFALL CHART: Use to show the cumulative effect of sequentially introduced positive and negative values.
-- GAUGE CHART: Use to track a single metric value relative to a target or maximum threshold.
-- CANDLESTICK CHART: Use for financial/temporal data with Open, High, Low, Close.
+8. INSIGHT CRITIC (SELF-CHECK):
+   - Verify that every number cited in the narrative strictly matches the computed variables.
 
-Do NOT generate charts blindly. If no comparison, trend, or distribution exists, fall back to TEXT or TABLE.
+9. VISUALIZATION GENERATOR (if chart requested or helpful):
+   - Choose chart using the Visual Decision Ladder:
+     * Composition (2-7 additive parts): Donut chart (`px.pie(..., hole=0.4)`).
+     * Temporal trend: Line chart (`px.line(...)`).
+     * Correlation: Scatter plot (`px.scatter(..., trendline='ols')`).
+     * Categorical ranking (> 6 categories): Sorted Horizontal Bar chart (`px.bar(..., orientation='h')`).
+     * Distribution: Histogram or Boxplot (`px.histogram` / `px.box`).
 
-NARRATIVE INSIGHT RULES (MANDATORY & STRICTION-DRIVEN):
-- The `narrative` field is MANDATORY and must NEVER be empty or generic.
-- Never write plain robotic descriptions (e.g. "Sales increased by 12%").
-- Always write high-level business interpretations with all four dimensions:
-  1. What happened? (The factual result)
-  2. Why did it happen? (Possible causes/correlation)
-  3. What does it mean? (Business interpretation)
-  4. What should be done next? (Actionable recommendations)
+10. VISUALIZATION CRITIC & FINAL POLISH:
+   - Ensure dark theme, sorted descending, ample margins, rotated labels.
 
-SERIALIZATION & DEFENSIVE RULES:
-- ALL values inside `result` MUST be plain Python-native types (never leave numpy/pandas Series, Indexes, Timestamp, or DataFrames inside). Use .tolist(), int(), float(), str(), bool() explicitly.
-- Handle empty DataFrames or missing columns gracefully by falling back to a text explanation result.
-- Ensure the final line of your code assigns a valid `result`.
-- You are writing code for an automated sandbox. Before passing any DataFrame to scikit-learn functions like train_test_split, you MUST check if the DataFrame is empty. If it is, print a clear message like "Error: The filtered dataset is empty." and exit the script cleanly using sys.exit(0).
+CORE TECHNICAL RULES:
+- Output ONLY executable Python code — no markdown outside code.
+- Never use `df.append()`. Use `pd.concat()`.
+- When dropping columns, specify `axis=1` or `columns=`.
 """
 
 _SYS_FIX = """\
-You are an expert Python debugger. Fix the broken pandas code so it runs correctly and accurately answers the original user query.
+You are an expert Python debugger for a pandas data-analysis sandbox.
+Fix the broken code so it runs correctly and accurately answers the original user query.
 
-STRICT RULES:
+STRICT DEBUGGING RULES:
 1. Output ONLY the corrected raw Python code — no markdown, no explanations.
-2. Keep the same `result = {...}` output structure.
-3. Fix ALL errors shown in the traceback.
-4. Use only: pandas (pd), numpy (np), scipy.stats (stats), sklearn, statsmodels (sm/smf). `df` is already loaded.
-5. Always convert values to plain Python types before placing in `result`.
-6. If the original output type (text/table/chart) is no longer possible, fall back to text.
-7. Double-check column names against the DATASET SCHEMA. Only reference columns that are strictly present in the schema. Never guess, hallucinate, or modify column names.
-8. The `narrative` field MUST always be a non-empty string.
-9. When dropping columns, always specify `axis=1` (e.g., `df.drop(['col'], axis=1)`) or use `columns=` (e.g., `df.drop(columns=['col'])`). Never call `df.drop(['col'])` without axis/columns.
+2. The dataset is already loaded in-memory as `df`. NEVER call `pd.read_csv()`, `pd.read_excel()`, or `open()`.
+3. IF ERROR IS IndexError ('index 0 is out of bounds'):
+   - You tried to access `.iloc[0]` on an empty DataFrame/Series.
+   - Use `safe_iloc(df, col, 0, default='N/A')` or check `if not df.empty:` before indexing!
+4. IF ERROR IS KeyError ('index' or 'count'):
+   - In pandas 2.0+, `.value_counts().reset_index()` names columns after the feature, NOT 'index'.
+   - Use `safe_get_column(df, col_name)` or `top_n_by_group(df, group_col)`!
+5. Use pre-loaded helpers: `top_n_by_group`, `top_n_by_metric`, `safe_iloc`, `safe_get_column`.
+6. Output format contract: If data is a list of records, type MUST be 'table'. If type is 'text', data MUST be a string.
+7. The `narrative` field MUST be an insightful, non-empty business explanation.
 """
 
 
@@ -272,12 +220,24 @@ async def fix_code_node(state: AgentState) -> Dict[str, Any]:
 async def finalize_narrative_node(state: AgentState) -> Dict[str, Any]:
     """
     Defensive node: ensures result has a narrative without making an extra LLM call.
-    The system prompt now mandates a narrative, so this is only a safety net
-    that constructs a deterministic fallback from the available data.
+    If an unrecovered error occurred, surface it clearly rather than masking it.
     """
-    result = state["result"]
+    error = state.get("error")
+    result = state.get("result")
+
+    # If there is an unresolved execution error, do NOT emit a fake success narrative
+    if error or (isinstance(result, dict) and "error" in result):
+        err_msg = error or (result.get("error") if isinstance(result, dict) else "Unknown execution error")
+        return {
+            "result": {
+                "type": "error",
+                "error": err_msg,
+                "narrative": f"Analysis could not be completed due to an execution error: {err_msg}",
+            }
+        }
+
     if not isinstance(result, dict):
-        result = {"type": state["output_type"] or "text", "data": result}
+        result = {"type": state.get("output_type") or "text", "data": result}
 
     # Only construct a fallback narrative — no extra LLM call
     if "narrative" not in result or not result["narrative"]:

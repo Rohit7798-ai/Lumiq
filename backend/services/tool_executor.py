@@ -418,12 +418,13 @@ def _map_tool_result_to_artifacts(
                 format="number"
             ))
             
+            chart_type = "donut" if (agg_func in ["sum", "count"] and 2 <= len(groups) <= 7) else "bar"
             recommended_charts.append({
-                "type": "bar",
+                "type": chart_type,
                 "title": f"{agg_col} ({agg_func}) by {group_col}",
                 "x_col": group_col,
                 "y_col": agg_col,
-                "reason": "Compare values across categorical groups."
+                "reason": "Part-to-whole composition breakdown." if chart_type == "donut" else "Compare values across categorical groups."
             })
             
     elif tool_name == "trend_analysis":

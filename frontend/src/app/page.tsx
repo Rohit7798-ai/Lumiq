@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import FileUpload from "../components/FileUpload";
 import DatasetPreview from "../components/DatasetPreview";
 import ChatUI from "../components/ChatUI";
-import { AnalysisArtifact, generateAnalysisDashboard } from "../services/api";
-import { motion, AnimatePresence } from "framer-motion";
+import ExportModal from "../components/ExportModal";
+import { AnalysisArtifact, generateAnalysisDashboard, loadSampleCSV } from "../services/api";
+
 import DashboardShell, { NavItemType } from "../components/DashboardShell";
 
 import {
@@ -14,16 +15,11 @@ import {
   LayoutDashboard,
   MessageSquare,
   BarChart3,
-  Loader2,
-  CheckCircle2,
   ArrowLeft,
-  Play,
   ArrowRight,
-  UploadCloud,
   X,
   Brain,
   FolderOpen,
-  Settings as SettingsIcon,
   ShieldAlert,
   Download,
   Database,
@@ -41,13 +37,17 @@ const AnalysisDashboard = dynamic(
   () => import("../components/AnalysisDashboard"),
   { ssr: false, loading: () => <ComponentLoader label="Analysis Dashboard" /> }
 );
+const DataCleaningWorkspace = dynamic(
+  () => import("../components/DataCleaningWorkspace"),
+  { ssr: false, loading: () => <ComponentLoader label="Data Cleaning Workspace" /> }
+);
 
 function ComponentLoader({ label }: { label: string }) {
   return (
     <div className="flex items-center justify-center h-64">
-      <div className="flex flex-col items-center gap-3 text-zinc-400">
-        <div className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin theme-dark:border-blue-400" />
-        <span className="text-sm font-semibold">Loading {label}...</span>
+      <div className="flex flex-col items-center gap-3 text-[#c3c8bc]">
+        <div className="w-8 h-8 border-2 border-[#9fbf8f] border-t-transparent rounded-full animate-spin" />
+        <span className="text-sm font-medium">Loading {label}...</span>
       </div>
     </div>
   );
@@ -55,6 +55,10 @@ function ComponentLoader({ label }: { label: string }) {
 
 export default function Home() {
   const [uploadedFilename, setUploadedFilename] = useState<string | null>(null);
+  const [cleanedFilename, setCleanedFilename] = useState<string | null>(null);
+  const [cleaningPythonCode, setCleaningPythonCode] = useState<string>("");
+  const [cleaningHistory, setCleaningHistory] = useState<any[]>([]);
+  const [dataQualityReport, setDataQualityReport] = useState<any>(null);
   const [previewData, setPreviewData] = useState<any>(null);
   const [activeTab, setActiveTab] = useState<NavItemType>("dashboard");
 
@@ -63,7 +67,7 @@ export default function Home() {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       const tab = params.get("tab") as NavItemType;
-      if (tab && ["dashboard", "projects", "analytics", "reports", "files", "settings"].includes(tab)) {
+      if (tab && ["dashboard", "cleaning", "projects", "analytics", "reports", "files", "settings"].includes(tab)) {
         setActiveTab(tab);
       }
     }
@@ -74,15 +78,119 @@ export default function Home() {
   const [isGeneratingDashboard, setIsGeneratingDashboard] = useState(false);
   const [generatedDashboardData, setGeneratedDashboardData] = useState<any>(null);
   const [dashboardError, setDashboardError] = useState<string>("");
+  const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
+  const [isDashboardDrawerOpen, setIsDashboardDrawerOpen] = useState<boolean>(false);
+
+  // ── Resizable AI Analyst Chat Workspace State ─────────────────────────────
+  const [chatWidthPct, setChatWidthPct] = useState<number>(60);
+  const [isFullChatMode, setIsFullChatMode] = useState<boolean>(false);
+  const [isDraggingWorkspace, setIsDraggingWorkspace] = useState<boolean>(false);
+  const [mobileAnalyticsTab, setMobileAnalyticsTab] = useState<"chat" | "dashboard">("chat");
+
+  const workspaceContainerRef = useRef<HTMLDivElement>(null);
+
+  // Restore saved width from localStorage on initial render
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const savedWidth = localStorage.getItem("lumiq_chat_width_pct");
+      if (savedWidth) {
+        const parsed = parseFloat(savedWidth);
+        if (!isNaN(parsed) && parsed >= 45 && parsed <= 75) {
+          setChatWidthPct(parsed);
+        }
+      }
+    }
+  }, []);
+
+  const handleSetChatWidthPct = useCallback((width: number) => {
+    const clamped = Math.max(45, Math.min(75, width));
+    setChatWidthPct(clamped);
+    setIsFullChatMode(false);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("lumiq_chat_width_pct", clamped.toString());
+    }
+  }, []);
+
+  const handleToggleFullChatMode = useCallback(() => {
+    setIsFullChatMode((prev) => !prev);
+  }, []);
+
+  // Drag listeners for panel resizing
+  const handleMouseDownResize = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsDraggingWorkspace(true);
+  }, []);
+
+  const handleTouchStartResize = useCallback(() => {
+    setIsDraggingWorkspace(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isDraggingWorkspace) return;
+
+    const handleMouseMove = (e: MouseEvent | TouchEvent) => {
+      if (!workspaceContainerRef.current) return;
+      const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
+      const rect = workspaceContainerRef.current.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      const rawPct = ((clientX - rect.left) / rect.width) * 100;
+      // Clamp Chat between 45% and 75%
+      const clampedPct = Math.max(45, Math.min(75, rawPct));
+      setChatWidthPct(clampedPct);
+      setIsFullChatMode(false);
+    };
+
+    const handleMouseUp = () => {
+      setIsDraggingWorkspace(false);
+      if (typeof window !== "undefined") {
+        localStorage.setItem("lumiq_chat_width_pct", chatWidthPct.toString());
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("touchmove", handleMouseMove);
+    window.addEventListener("touchend", handleMouseUp);
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("touchmove", handleMouseMove);
+      window.removeEventListener("touchend", handleMouseUp);
+    };
+  }, [isDraggingWorkspace, chatWidthPct]);
 
   const handleUploadSuccess = (filename: string, preview: any) => {
     setUploadedFilename(filename);
+    setCleanedFilename(null);
     setPreviewData(preview);
-    setActiveTab("dashboard");
-    // Reset analysis state on new upload
+    setActiveTab("cleaning"); // Automatic route to Data Cleaning Workspace before Analysis!
     setAnalysisArtifacts([]);
     setGeneratedDashboardData(null);
     setDashboardError("");
+  };
+
+  const handleStartAnalysisFromCleaning = (
+    cleanFn: string,
+    preview: any,
+    pythonCode: string,
+    qualityReport: any
+  ) => {
+    setCleanedFilename(cleanFn);
+    if (preview) setPreviewData(preview);
+    setCleaningPythonCode(pythonCode);
+    setDataQualityReport(qualityReport);
+    setActiveTab("analytics"); // Directly enters AI Analysis Workspace with verified cleaned dataset!
+  };
+
+  const handleQuickStart = async () => {
+    try {
+      const data = await loadSampleCSV("Sales_Q4.csv");
+      handleUploadSuccess(data.filename, data.preview);
+    } catch {
+      document.getElementById("file-upload-input")?.click();
+    }
   };
 
   // Callback for when an analysis artifact is generated
@@ -100,13 +208,14 @@ export default function Home() {
 
   // Generate the analysis dashboard
   const handleGenerateDashboard = async () => {
-    if (!uploadedFilename || analysisArtifacts.length === 0) return;
+    const activeFile = cleanedFilename || uploadedFilename;
+    if (!activeFile || analysisArtifacts.length === 0) return;
 
     setIsGeneratingDashboard(true);
     setDashboardError("");
 
     try {
-      const data = await generateAnalysisDashboard(uploadedFilename, analysisArtifacts);
+      const data = await generateAnalysisDashboard(activeFile, analysisArtifacts);
       setGeneratedDashboardData(data);
       setActiveTab("dashboard");
     } catch (err: any) {
@@ -118,7 +227,11 @@ export default function Home() {
 
   const handleCloseDataset = () => {
     setUploadedFilename(null);
+    setCleanedFilename(null);
     setPreviewData(null);
+    setCleaningPythonCode("");
+    setCleaningHistory([]);
+    setDataQualityReport(null);
     setAnalysisArtifacts([]);
     setGeneratedDashboardData(null);
     setDashboardError("");
@@ -127,17 +240,17 @@ export default function Home() {
 
   // Render a visual prompt when user clicks locked pages without uploading a CSV
   const renderLockStatePrompt = (title: string, desc: string) => (
-    <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-white theme-dark:bg-[#141416] rounded-xl border border-zinc-200 theme-dark:border-zinc-800 shadow-sm max-w-2xl mx-auto my-12 animate-in fade-in slide-in-from-bottom-4 duration-300">
-      <div className="w-12 h-12 rounded-lg bg-zinc-100 text-zinc-850 dark:bg-zinc-800 dark:text-white flex items-center justify-center mb-6 border border-zinc-200 dark:border-zinc-700">
+    <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-[#1e201d] rounded-2xl border border-[#43483f] shadow-sm max-w-2xl mx-auto my-12 animate-in fade-in slide-in-from-bottom-4 duration-300">
+      <div className="w-12 h-12 rounded-full bg-[#292a27] text-[#9fbf8f] flex items-center justify-center mb-6 border border-[#43483f]">
         <ShieldAlert size={22} />
       </div>
-      <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-white mb-2">{title}</h3>
-      <p className="text-xs text-zinc-500 theme-dark:text-zinc-400 max-w-sm mb-6 leading-relaxed">
+      <h3 className="text-sm font-semibold text-[#e3e3dd] mb-2">{title}</h3>
+      <p className="text-xs text-[#c3c8bc] max-w-sm mb-6 leading-relaxed">
         {desc}
       </p>
       <button
         onClick={() => setActiveTab("dashboard")}
-        className="px-5 py-2.5 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 shadow-sm font-semibold text-xs transition duration-300 active:scale-95 cursor-pointer flex items-center gap-2"
+        className="px-6 py-2.5 rounded-full bg-[#9fbf8f] text-[#1c3713] hover:bg-[#badba9] font-medium text-xs transition duration-300 active:scale-95 cursor-pointer flex items-center gap-2"
       >
         Go to Upload <ArrowRight size={14} />
       </button>
@@ -168,40 +281,41 @@ export default function Home() {
                 <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6">
                   <div className="lg:col-span-7 flex flex-col gap-5">
                     {/* Status Badge */}
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-200 bg-zinc-100/50 w-fit text-[10px] font-bold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 uppercase tracking-wider relative overflow-hidden">
-                      <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-ping" />
-                      <span>SaaS Analytics Platform</span>
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#43483f] bg-[#1e201d] w-fit text-[10px] font-bold text-[#9fbf8f] uppercase tracking-wider relative overflow-hidden">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#9fbf8f] animate-ping" />
+                      <span>Intelligence Platform</span>
                     </div>
 
-                    <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.15] tracking-tight text-zinc-900 theme-dark:text-white">
+                    <h1 className="font-sans text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.15] tracking-tight text-[#e3e3dd]">
                       Turn Complex Data <br />
                       <span>into </span>
-                      <span className="text-blue-600 theme-dark:text-blue-400 font-semibold">Concrete Clarity.</span>
+                      <span className="text-[#9fbf8f] font-semibold">Concrete Clarity.</span>
                     </h1>
 
-                    <p className="font-body text-sm text-zinc-550 theme-dark:text-zinc-400 max-w-xl leading-relaxed">
+                    <p className="font-sans text-sm text-[#c3c8bc] max-w-xl leading-relaxed">
                       Ingest your most complex spreadsheets and datasets. Instantly build high-fidelity interactive reports, compute metrics, and query insights in plain English.
                     </p>
 
                     <div className="flex items-center gap-4 pt-2">
                       <button
-                        onClick={() => document.getElementById("file-upload-input")?.click()}
-                        className="bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 px-6 py-3 rounded-lg font-body font-semibold text-xs transition duration-300 shadow-sm active:scale-95 cursor-pointer flex items-center gap-2"
+                        onClick={handleQuickStart}
+                        className="bg-[#9fbf8f] text-[#1c3713] hover:bg-[#badba9] px-6 py-3 rounded-full font-sans font-medium text-xs transition duration-300 shadow-sm active:scale-95 cursor-pointer flex items-center gap-2"
                       >
                         Start Analyzing <Plus size={14} />
                       </button>
+
                       <button 
                         onClick={() => setActiveTab("projects")}
-                        className="bg-white hover:bg-zinc-50 text-zinc-800 px-6 py-3 rounded-lg font-body font-semibold text-xs border border-zinc-200 shadow-sm transition duration-300 active:scale-95 flex items-center gap-2 cursor-pointer theme-dark:bg-[#141416] theme-dark:text-white theme-dark:border-zinc-800"
+                        className="bg-[#1e201d] hover:bg-[#292a27] text-[#e3e3dd] px-6 py-3 rounded-full font-sans font-medium text-xs border border-[#43483f] shadow-sm transition duration-300 active:scale-95 flex items-center gap-2 cursor-pointer"
                       >
-                        <FolderOpen size={14} />
+                        <FolderOpen size={14} className="text-[#9fbf8f]" />
                         <span>Browse Projects</span>
                       </button>
                     </div>
                   </div>
 
                   <div className="lg:col-span-5 relative w-full">
-                    <div className="p-6 bg-white border border-zinc-200 shadow-sm rounded-xl theme-dark:bg-[#141416] theme-dark:border-zinc-800">
+                    <div className="p-6 bg-[#1e201d] border border-[#43483f] shadow-sm rounded-2xl">
                       <FileUpload onUploadSuccess={handleUploadSuccess} />
                     </div>
                   </div>
@@ -217,15 +331,15 @@ export default function Home() {
                   ].map((stat, idx) => (
                     <div
                       key={idx}
-                      className="p-5 rounded-xl bg-white border border-zinc-200 shadow-sm hover:border-zinc-300 transition-all duration-300 theme-dark:bg-[#141416] theme-dark:border-zinc-855"
+                      className="p-5 rounded-2xl bg-[#1e201d] border border-[#43483f] shadow-sm hover:border-[#8d9287] transition-all duration-300"
                     >
-                      <span className="font-mono text-2xl md:text-3xl font-semibold text-zinc-900 theme-dark:text-white block mb-0.5">
+                      <span className="font-mono text-2xl md:text-3xl font-semibold text-[#badba9] block mb-0.5">
                         {stat.value}
                       </span>
-                      <span className="font-body text-xs font-semibold text-zinc-700 theme-dark:text-zinc-200 block">
+                      <span className="font-sans text-xs font-semibold text-[#e3e3dd] block">
                         {stat.label}
                       </span>
-                      <span className="font-body text-[10px] text-zinc-400 block mt-0.5">
+                      <span className="font-sans text-[10px] text-[#c3c8bc] block mt-0.5">
                         {stat.desc}
                       </span>
                     </div>
@@ -235,10 +349,10 @@ export default function Home() {
                 {/* Features Grid */}
                 <section className="space-y-6 pt-6">
                   <div className="text-center space-y-2">
-                    <span className="text-[10px] font-semibold text-zinc-650 theme-dark:text-zinc-300 uppercase tracking-wide bg-zinc-150 theme-dark:bg-zinc-800 px-3 py-1 rounded-full">
+                    <span className="text-[10px] font-bold text-[#e3c283] uppercase tracking-wider bg-[#5c4612]/40 border border-[#e3c283]/30 px-3 py-1 rounded-full">
                       Product Capabilities
                     </span>
-                    <h2 className="text-xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">
+                    <h2 className="text-xl font-semibold tracking-tight text-[#e3e3dd]">
                       Built for Modern Analytics Workflow
                     </h2>
                   </div>
@@ -265,15 +379,15 @@ export default function Home() {
                       return (
                         <div
                           key={i}
-                          className="p-6 rounded-xl bg-white border border-zinc-200 shadow-sm flex flex-col gap-4 theme-dark:bg-[#141416] theme-dark:border-zinc-800"
+                          className="p-6 rounded-2xl bg-[#1e201d] border border-[#43483f] shadow-sm flex flex-col gap-4"
                         >
-                          <div className="w-9 h-9 rounded-lg bg-zinc-100 theme-dark:bg-zinc-800 flex items-center justify-center text-zinc-800 theme-dark:text-zinc-200">
+                          <div className="w-9 h-9 rounded-full bg-[#292a27] border border-[#43483f] flex items-center justify-center text-[#9fbf8f]">
                             <Icon size={16} />
                           </div>
-                          <h3 className="font-display font-semibold text-sm text-zinc-800 theme-dark:text-white">
+                          <h3 className="font-sans font-semibold text-sm text-[#e3e3dd]">
                             {feat.title}
                           </h3>
-                          <p className="text-xs text-zinc-550 leading-relaxed dark:text-zinc-400">
+                          <p className="text-xs text-[#c3c8bc] leading-relaxed">
                             {feat.desc}
                           </p>
                         </div>
@@ -285,31 +399,38 @@ export default function Home() {
             ) : (
               // Active Dashboard Platform View
               <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white theme-dark:bg-[#141416] p-5 rounded-xl border border-zinc-200 theme-dark:border-zinc-800 shadow-sm">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#1e201d] p-5 rounded-2xl border border-[#43483f] shadow-sm">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-zinc-100 text-zinc-850 dark:bg-zinc-800 dark:text-zinc-100 flex items-center justify-center border border-zinc-200 dark:border-zinc-700">
+                    <div className="w-8 h-8 rounded-full bg-[#292a27] text-[#9fbf8f] flex items-center justify-center border border-[#43483f]">
                       <Database size={15} />
                     </div>
                     <div>
-                      <h2 className="text-sm font-semibold text-zinc-900 theme-dark:text-white">
+                      <h2 className="text-sm font-semibold text-[#e3e3dd]">
                         {uploadedFilename}
                       </h2>
-                      <p className="text-[10px] text-zinc-550 mt-0.5">
+                      <p className="text-[10px] text-[#c3c8bc] mt-0.5">
                         Dataset is fully parsed and loaded in the secure sandbox.
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <button
+                      onClick={() => setActiveTab("cleaning")}
+                      className="px-5 py-2 bg-[#1a1c19] hover:bg-[#292a27] text-[#badba9] border border-[#43483f] rounded-full text-xs font-medium transition cursor-pointer flex items-center gap-1.5"
+                    >
+                      <Sparkles size={13} />
+                      Clean Data
+                    </button>
+                    <button
                       onClick={() => setActiveTab("analytics")}
-                      className="px-4 py-2 bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-955 dark:hover:bg-zinc-200 rounded-lg text-xs font-semibold transition hover:shadow-sm cursor-pointer flex items-center gap-1.5"
+                      className="px-5 py-2 bg-[#9fbf8f] text-[#1c3713] hover:bg-[#badba9] rounded-full text-xs font-medium transition cursor-pointer flex items-center gap-1.5"
                     >
                       <MessageSquare size={13} />
                       Chat with Data
                     </button>
                     <button
                       onClick={handleCloseDataset}
-                      className="px-4 py-2 border border-red-200 hover:bg-red-50 text-red-500 rounded-lg text-xs font-semibold transition cursor-pointer theme-dark:border-red-900/35 theme-dark:hover:bg-red-950/20"
+                      className="px-5 py-2 border border-[#ffb4ab]/40 hover:bg-[#93000a]/20 text-[#ffb4ab] rounded-full text-xs font-medium transition cursor-pointer"
                     >
                       Close Project
                     </button>
@@ -321,7 +442,7 @@ export default function Home() {
                     <div className="flex justify-between items-center">
                       <button
                         onClick={() => setGeneratedDashboardData(null)}
-                        className="flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-zinc-800 transition py-1.5 px-3 rounded-lg hover:bg-zinc-100 theme-dark:text-zinc-400 theme-dark:hover:bg-zinc-800/40"
+                        className="flex items-center gap-1.5 text-xs font-bold text-[#c3c8bc] hover:text-[#e3e3dd] transition py-1.5 px-4 rounded-full hover:bg-[#292a27]"
                       >
                         <ArrowLeft size={13} />
                         Rebuild Custom Layout
@@ -329,14 +450,39 @@ export default function Home() {
                     </div>
                     <AnalysisDashboard
                       data={generatedDashboardData}
-                      filename={uploadedFilename}
+                      filename={cleanedFilename || uploadedFilename}
                       onClose={handleCloseDataset}
                     />
                   </div>
                 ) : (
-                  <DashboardBuilder filename={uploadedFilename} previewData={previewData} />
+                  <DashboardBuilder filename={cleanedFilename || uploadedFilename} previewData={previewData} />
                 )}
               </div>
+            )}
+          </div>
+        )}
+
+        {/* Active Tab: DATA CLEANING */}
+        {activeTab === "cleaning" && (
+          <div className="w-full">
+            {uploadedFilename ? (
+              <DataCleaningWorkspace
+                originalFilename={uploadedFilename}
+                cleanedFilename={cleanedFilename}
+                onCleanSuccess={(cleanFn, preview, code, history) => {
+                  setCleanedFilename(cleanFn);
+                  if (preview) setPreviewData(preview);
+                  setCleaningPythonCode(code);
+                  setCleaningHistory(history);
+                }}
+                onStartAnalysis={handleStartAnalysisFromCleaning}
+                onCloseDataset={handleCloseDataset}
+              />
+            ) : (
+              renderLockStatePrompt(
+                "Data Cleaning is Locked",
+                "Please upload a dataset on the Dashboard first to automatically scan, profile, and clean it."
+              )
             )}
           </div>
         )}
@@ -344,55 +490,55 @@ export default function Home() {
         {/* Active Tab: PROJECTS */}
         {activeTab === "projects" && (
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="flex justify-between items-center pb-4 border-b border-zinc-200 theme-dark:border-zinc-800">
+            <div className="flex justify-between items-center pb-4 border-b border-[#43483f]">
               <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">Workspace Projects</h1>
-                <p className="text-xs text-zinc-500 mt-0.5">List of active data analysis files and uploaded sandboxes.</p>
+                <h1 className="text-2xl font-semibold tracking-tight text-[#e3e3dd]">Workspace Projects</h1>
+                <p className="text-xs text-[#c3c8bc] mt-0.5">List of active data analysis files and uploaded sandboxes.</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {uploadedFilename ? (
-                <div className="p-5 bg-white border border-zinc-200 shadow-sm rounded-xl theme-dark:bg-[#141416] theme-dark:border-zinc-800 flex flex-col gap-4 relative overflow-hidden">
+                <div className="p-5 bg-[#1e201d] border border-[#43483f] shadow-sm rounded-2xl flex flex-col gap-4 relative overflow-hidden">
                   <div className="flex justify-between items-start">
-                    <div className="w-9 h-9 rounded-lg bg-zinc-100 text-zinc-900 theme-dark:bg-zinc-800 theme-dark:text-zinc-100 flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-full bg-[#292a27] text-[#9fbf8f] border border-[#43483f] flex items-center justify-center">
                       <FileSpreadsheet size={16} />
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-600 text-[9px] font-bold uppercase tracking-wider dark:text-blue-400">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#9fbf8f]/20 text-[#badba9] border border-[#9fbf8f]/30 text-[9px] font-bold uppercase tracking-wider">
                       Active
                     </span>
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-white truncate">{uploadedFilename}</h3>
-                    <p className="text-[10px] text-zinc-500 mt-0.5">Uploaded recently • {previewData?.data?.length || 0} rows parsed</p>
+                    <h3 className="text-sm font-semibold text-[#e3e3dd] truncate">{uploadedFilename}</h3>
+                    <p className="text-[10px] text-[#c3c8bc] mt-0.5">Uploaded recently • {previewData?.data?.length || 0} rows parsed</p>
                   </div>
                   <div className="flex gap-2 mt-2">
                     <button
                       onClick={() => setActiveTab("analytics")}
-                      className="flex-1 py-2 bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 rounded-lg text-xs font-semibold hover:shadow-sm transition text-center"
+                      className="flex-1 py-2 bg-[#9fbf8f] text-[#1c3713] hover:bg-[#badba9] rounded-full text-xs font-medium transition text-center cursor-pointer"
                     >
                       Open Analytics
                     </button>
                     <button
                       onClick={handleCloseDataset}
-                      className="py-2 px-3 border border-red-200 text-red-500 rounded-lg text-xs font-semibold hover:bg-red-50 transition theme-dark:border-red-900/30 theme-dark:hover:bg-red-950/20"
+                      className="py-2 px-3 border border-[#ffb4ab]/40 text-[#ffb4ab] rounded-full text-xs font-medium hover:bg-[#93000a]/20 transition cursor-pointer"
                     >
                       Close
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="p-5 bg-white border border-zinc-200 rounded-xl theme-dark:bg-[#141416] theme-dark:border-zinc-800 flex flex-col gap-4 items-center justify-center text-center py-10 shadow-sm">
-                  <div className="w-10 h-10 rounded-full bg-zinc-100 theme-dark:bg-zinc-800 text-zinc-400 flex items-center justify-center">
+                <div className="p-5 bg-[#1e201d] border border-[#43483f] rounded-2xl flex flex-col gap-4 items-center justify-center text-center py-10 shadow-sm">
+                  <div className="w-10 h-10 rounded-full bg-[#292a27] text-[#8d9287] flex items-center justify-center border border-[#43483f]">
                     <FileSpreadsheet size={18} />
                   </div>
                   <div>
-                    <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-white">No active CSV files</h3>
-                    <p className="text-[10px] text-zinc-500 mt-1 max-w-[200px]">Upload a spreadsheet on the main Dashboard to open a project.</p>
+                    <h3 className="text-xs font-semibold text-[#e3e3dd]">No active CSV files</h3>
+                    <p className="text-[10px] text-[#c3c8bc] mt-1 max-w-[200px]">Upload a spreadsheet on the main Dashboard to open a project.</p>
                   </div>
                   <button
                     onClick={() => setActiveTab("dashboard")}
-                    className="mt-2 px-4 py-2 bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 text-xs font-semibold rounded-lg shadow-sm"
+                    className="mt-2 px-5 py-2 bg-[#9fbf8f] text-[#1c3713] hover:bg-[#badba9] text-xs font-medium rounded-full shadow-sm cursor-pointer"
                   >
                     Upload CSV
                   </button>
@@ -400,39 +546,39 @@ export default function Home() {
               )}
 
               {/* Mock items */}
-              <div className="p-5 bg-white border border-zinc-200 rounded-xl theme-dark:bg-[#141416]/40 theme-dark:border-zinc-800/60 opacity-60 flex flex-col gap-4 shadow-sm">
+              <div className="p-5 bg-[#1e201d]/60 border border-[#43483f]/60 rounded-2xl opacity-60 flex flex-col gap-4 shadow-sm">
                 <div className="flex justify-between items-start">
-                  <div className="w-9 h-9 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-450 dark:bg-zinc-800">
+                  <div className="w-9 h-9 rounded-full bg-[#292a27] flex items-center justify-center text-[#8d9287]">
                     <FileSpreadsheet size={16} />
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-500 text-[9px] font-bold uppercase tracking-wider dark:bg-zinc-800/50">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#292a27] text-[#8d9287] text-[9px] font-bold uppercase tracking-wider">
                     Archived
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-zinc-300 truncate">Q2_Sales_Report.csv</h3>
-                  <p className="text-[10px] text-zinc-500 mt-0.5 font-mono">Archived 2 days ago • 1,240 rows</p>
+                  <h3 className="text-sm font-semibold text-[#c3c8bc] truncate">Q2_Sales_Report.csv</h3>
+                  <p className="text-[10px] text-[#8d9287] mt-0.5 font-mono">Archived 2 days ago • 1,240 rows</p>
                 </div>
                 <div className="text-left mt-2">
-                  <span className="text-[10px] text-zinc-500 italic">Read-only repository</span>
+                  <span className="text-[10px] text-[#8d9287] italic">Read-only repository</span>
                 </div>
               </div>
 
-              <div className="p-5 bg-white border border-zinc-200 rounded-xl theme-dark:bg-[#141416]/40 theme-dark:border-zinc-800/60 opacity-60 flex flex-col gap-4 shadow-sm">
+              <div className="p-5 bg-[#1e201d]/60 border border-[#43483f]/60 rounded-2xl opacity-60 flex flex-col gap-4 shadow-sm">
                 <div className="flex justify-between items-start">
-                  <div className="w-9 h-9 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-450 dark:bg-zinc-800">
+                  <div className="w-9 h-9 rounded-full bg-[#292a27] flex items-center justify-center text-[#8d9287]">
                     <FileSpreadsheet size={16} />
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-500 text-[9px] font-bold uppercase tracking-wider dark:bg-zinc-800/50">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#292a27] text-[#8d9287] text-[9px] font-bold uppercase tracking-wider">
                     Archived
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-zinc-900 theme-dark:text-zinc-300 truncate">marketing_campaign_dataset.csv</h3>
-                  <p className="text-[10px] text-zinc-500 mt-0.5 font-mono">Archived 1 week ago • 4,500 rows</p>
+                  <h3 className="text-sm font-semibold text-[#c3c8bc] truncate">marketing_campaign_dataset.csv</h3>
+                  <p className="text-[10px] text-[#8d9287] mt-0.5 font-mono">Archived 1 week ago • 4,500 rows</p>
                 </div>
                 <div className="text-left mt-2">
-                  <span className="text-[10px] text-zinc-500 italic">Read-only repository</span>
+                  <span className="text-[10px] text-[#8d9287] italic">Read-only repository</span>
                 </div>
               </div>
             </div>
@@ -443,125 +589,217 @@ export default function Home() {
         {activeTab === "analytics" && (
           <div className="w-full">
             {uploadedFilename ? (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch w-full animate-in fade-in duration-300">
-                {/* Left Column: Chat Container */}
-                <div className="lg:col-span-8 flex flex-col h-[calc(100vh-220px)] min-h-[500px]">
-                  <ChatUI
-                    filename={uploadedFilename}
-                    onArtifactGenerated={handleArtifactGenerated}
-                  />
+              <div className="w-full animate-in fade-in duration-300 space-y-4">
+                {/* Mobile Tab Switcher (< md) */}
+                <div className="flex md:hidden items-center justify-center p-1 bg-[#1e201d] rounded-full border border-[#43483f]">
+                  <button
+                    onClick={() => setMobileAnalyticsTab("chat")}
+                    className={`flex-1 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                      mobileAnalyticsTab === "chat"
+                        ? "bg-[#292a27] text-[#9fbf8f] border border-[#43483f]"
+                        : "text-[#8d9287]"
+                    }`}
+                  >
+                    💬 AI Analyst Chat
+                  </button>
+                  <button
+                    onClick={() => setMobileAnalyticsTab("dashboard")}
+                    className={`flex-1 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                      mobileAnalyticsTab === "dashboard"
+                        ? "bg-[#292a27] text-[#9fbf8f] border border-[#43483f]"
+                        : "text-[#8d9287]"
+                    }`}
+                  >
+                    📊 Workspace ({analysisArtifacts.length})
+                  </button>
                 </div>
 
-                {/* Right Column: Dashboard Workspace Panel */}
-                <div className="lg:col-span-4 flex flex-col bg-white border border-zinc-200 shadow-sm p-5 rounded-xl theme-dark:bg-[#141416] theme-dark:border-zinc-800 h-[calc(100vh-220px)] min-h-[500px] overflow-hidden">
-                  <div className="flex items-center gap-2.5 border-b border-zinc-100 theme-dark:border-zinc-800 pb-4 mb-4">
-                    <div className="p-1.5 rounded-lg bg-zinc-100 text-zinc-800 theme-dark:bg-zinc-800 theme-dark:text-zinc-200 border border-zinc-200 theme-dark:border-zinc-700">
-                      <Sparkles size={14} className="text-blue-600 theme-dark:text-blue-400 animate-pulse" />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-xs font-bold text-zinc-800 theme-dark:text-white uppercase tracking-wider">
-                        Dashboard Workspace
-                      </h3>
-                      <p className="text-[10px] text-zinc-500 mt-0.5">
-                        Collect visual charts & tables to build dashboards.
-                      </p>
-                    </div>
+                {/* Resizable Desktop Split Layout / Single Column Mobile Layout */}
+                <div
+                  ref={workspaceContainerRef}
+                  className={`w-full flex flex-col md:flex-row items-stretch gap-0 relative ${
+                    isDraggingWorkspace ? "cursor-col-resize select-none" : ""
+                  }`}
+                >
+                  {/* Left Column: Chat Container */}
+                  <div
+                    style={{
+                      width: !isDashboardDrawerOpen || isFullChatMode ? "100%" : undefined,
+                      flexBasis: !isDashboardDrawerOpen || isFullChatMode ? "100%" : `${chatWidthPct}%`,
+                    }}
+                    className={`flex flex-col h-[calc(100vh-220px)] min-h-[500px] transition-[flex-basis,width] duration-150 ${
+                      mobileAnalyticsTab === "chat" ? "flex w-full" : "hidden md:flex"
+                    }`}
+                  >
+                    <ChatUI
+                      filename={cleanedFilename || uploadedFilename}
+                      previewData={previewData}
+                      onArtifactGenerated={handleArtifactGenerated}
+                      chatWidthPct={chatWidthPct}
+                      onSetChatWidthPct={handleSetChatWidthPct}
+                      isFullChatMode={isFullChatMode}
+                      onToggleFullChatMode={handleToggleFullChatMode}
+                      artifactCount={analysisArtifacts.length}
+                      onToggleDashboardPanel={() => setIsDashboardDrawerOpen((prev) => !prev)}
+                      isDashboardPanelOpen={isDashboardDrawerOpen}
+                      onRemoveArtifact={handleRemoveArtifact}
+                    />
                   </div>
 
-                  {/* Scrollable list of collected items */}
-                  <div className="flex-1 overflow-y-auto pr-1 space-y-3.5 custom-scrollbar">
-                    {dashboardError && (
-                      <div className="text-xs text-red-500 bg-red-50 border border-red-200 p-3 rounded-lg text-center">
-                        {dashboardError}
-                      </div>
-                    )}
-
-                    {analysisArtifacts.length === 0 ? (
-                      <div className="text-center py-12 px-4 space-y-3 flex flex-col items-center justify-center h-full">
-                        <div className="w-10 h-10 rounded-full bg-zinc-50 theme-dark:bg-zinc-900 border border-zinc-200 theme-dark:border-zinc-800 flex items-center justify-center text-zinc-400">
-                          <LayoutDashboard size={16} />
-                        </div>
-                        <div className="space-y-1">
-                          <p className="text-xs font-semibold text-zinc-700 theme-dark:text-zinc-200">No artifacts collected yet</p>
-                          <p className="text-[10px] text-zinc-500 leading-relaxed max-w-[200px] mx-auto">
-                            Ask questions in the chat to automatically generate visual artifacts.
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="space-y-2.5">
-                        <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider">
-                          Collected Artifacts ({analysisArtifacts.length})
-                        </span>
-
-                        <div className="space-y-2">
-                          {analysisArtifacts.map((art) => (
-                            <div
-                              key={art.id}
-                              className="flex items-center justify-between gap-3 p-3 rounded-lg bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 hover:border-zinc-300 transition-all duration-200 group theme-dark:bg-zinc-900 theme-dark:border-zinc-800"
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                <div className="shrink-0 p-1.5 rounded-lg bg-white theme-dark:bg-zinc-800 border border-zinc-200 theme-dark:border-zinc-700">
-                                  {art.type === "chart" || art.type === "plotly_chart" || art.type === "image_chart" ? (
-                                    <BarChart3 size={13} className="text-zinc-700 dark:text-zinc-300" />
-                                  ) : art.type === "table" ? (
-                                    <LayoutDashboard size={13} className="text-zinc-700 dark:text-zinc-300" />
-                                  ) : (
-                                    <MessageSquare size={13} className="text-zinc-700 dark:text-zinc-300" />
-                                  )}
-                                </div>
-                                <div className="min-w-0">
-                                  <p className="text-xs font-semibold text-zinc-800 theme-dark:text-zinc-100 truncate max-w-[150px] sm:max-w-[180px] lg:max-w-[140px] xl:max-w-[170px]" title={art.title}>
-                                    {art.title}
-                                  </p>
-                                  <p className="text-[9px] text-zinc-500 font-mono capitalize mt-0.5">
-                                    {art.type.replace("_", " ")}
-                                  </p>
-                                </div>
-                              </div>
-
-                              <button
-                                onClick={() => handleRemoveArtifact(art.id)}
-                                className="p-1 rounded text-zinc-400 hover:text-red-500 hover:bg-red-50 transition opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
-                                title="Remove artifact"
-                              >
-                                <X size={12} />
-                              </button>
-                            </div>
-                          ))}
+                  {/* Vertical Draggable Divider Handle */}
+                  {isDashboardDrawerOpen && !isFullChatMode && (
+                    <div
+                      onMouseDown={handleMouseDownResize}
+                      onTouchStart={handleTouchStartResize}
+                      className="hidden md:flex items-center justify-center w-3 hover:w-3 cursor-col-resize group z-20 shrink-0 relative px-0.5"
+                      title="Drag to resize AI Analyst Chat and Dashboard Workspace"
+                    >
+                      <div className={`w-1 h-full rounded-full transition-all duration-200 ${
+                        isDraggingWorkspace
+                          ? "bg-[#9fbf8f] shadow-[0_0_8px_rgba(159,191,143,0.5)]"
+                          : "bg-[#43483f] group-hover:bg-[#9fbf8f]/70"
+                      }`} />
+                      <div className={`absolute w-4 h-8 rounded-full bg-[#1e201d] border border-[#43483f] flex items-center justify-center text-[#8d9287] group-hover:text-[#9fbf8f] group-hover:border-[#9fbf8f] transition-all shadow-md ${
+                        isDraggingWorkspace ? "border-[#9fbf8f] text-[#9fbf8f] scale-110" : ""
+                      }`}>
+                        <div className="flex flex-col gap-0.5">
+                          <span className="w-1 h-1 rounded-full bg-current" />
+                          <span className="w-1 h-1 rounded-full bg-current" />
+                          <span className="w-1 h-1 rounded-full bg-current" />
                         </div>
                       </div>
-                    )}
-                  </div>
+                    </div>
+                  )}
 
-                  {/* Actions Footer */}
-                  {analysisArtifacts.length > 0 && (
-                    <div className="mt-4 pt-4 border-t border-zinc-150 theme-dark:border-zinc-800 space-y-3">
-                      <button
-                        onClick={handleGenerateDashboard}
-                        disabled={isGeneratingDashboard}
-                        className={`
-                          w-full flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-semibold text-xs
-                          transition-all duration-300 shadow-sm cursor-pointer
-                          ${
-                            isGeneratingDashboard
-                              ? "bg-zinc-200 text-zinc-450 cursor-wait dark:bg-zinc-800"
-                              : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-                          }
-                        `}
-                      >
-                        {isGeneratingDashboard ? (
-                          <>
-                            <div className="w-3.5 h-3.5 border-2 border-zinc-400 border-t-transparent rounded-full animate-spin" />
-                            <span>Generating Dashboard...</span>
-                          </>
-                        ) : (
-                          <>
+                  {/* Right Column: Dashboard Workspace Panel */}
+                  {isDashboardDrawerOpen && (
+                    <div
+                      style={{
+                        width: isFullChatMode ? "0%" : undefined,
+                        flexBasis: isFullChatMode ? "0%" : `${100 - chatWidthPct}%`,
+                        display: isFullChatMode ? "none" : undefined,
+                      }}
+                      className={`flex flex-col bg-[#1e201d] border border-[#43483f] shadow-sm p-5 rounded-2xl h-[calc(100vh-220px)] min-h-[500px] overflow-hidden transition-[flex-basis,width] duration-150 animate-in fade-in slide-in-from-right-4 duration-200 ${
+                        mobileAnalyticsTab === "dashboard" ? "flex w-full" : "hidden md:flex"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between border-b border-[#43483f] pb-4 mb-4">
+                        <div className="flex items-center gap-2.5">
+                          <div className="p-1.5 rounded-full bg-[#292a27] text-[#9fbf8f] border border-[#43483f]">
                             <Sparkles size={14} className="animate-pulse" />
-                            <span>Generate Executive Dashboard</span>
-                          </>
+                          </div>
+                          <div>
+                            <h3 className="font-sans text-xs font-bold text-[#e3e3dd] uppercase tracking-wider">
+                              Dashboard Workspace
+                            </h3>
+                            <p className="text-[10px] text-[#c3c8bc] mt-0.5">
+                              Collect visual charts & tables to build dashboards.
+                            </p>
+                          </div>
+                        </div>
+
+                        <button
+                          onClick={() => setIsDashboardDrawerOpen(false)}
+                          className="p-1.5 rounded-full text-[#8d9287] hover:text-[#e3e3dd] hover:bg-[#292a27] transition cursor-pointer"
+                          title="Close Dashboard Panel"
+                        >
+                          <X size={14} />
+                        </button>
+                      </div>
+
+                      {/* Scrollable list of collected items */}
+                      <div className="flex-1 overflow-y-auto pr-1 space-y-3.5 custom-scrollbar">
+                        {dashboardError && (
+                          <div className="text-xs text-[#ffb4ab] bg-[#93000a]/20 border border-[#ffb4ab]/30 p-3 rounded-xl text-center">
+                            {dashboardError}
+                          </div>
                         )}
-                      </button>
+
+                        {analysisArtifacts.length === 0 ? (
+                          <div className="text-center py-12 px-4 space-y-3 flex flex-col items-center justify-center h-full">
+                            <div className="w-10 h-10 rounded-full bg-[#292a27] border border-[#43483f] flex items-center justify-center text-[#8d9287]">
+                              <LayoutDashboard size={16} />
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-xs font-semibold text-[#e3e3dd]">No artifacts collected yet</p>
+                              <p className="text-[10px] text-[#c3c8bc] leading-relaxed max-w-[200px] mx-auto">
+                                Ask questions in the chat and click &ldquo;Add to Dashboard&rdquo; to collect visual artifacts.
+                              </p>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="space-y-2.5">
+                            <span className="text-[9px] font-bold text-[#8d9287] uppercase tracking-wider">
+                              Collected Artifacts ({analysisArtifacts.length})
+                            </span>
+
+                            <div className="space-y-2">
+                              {analysisArtifacts.map((art) => (
+                                <div
+                                  key={art.id}
+                                  className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#1a1c19] border border-[#43483f] hover:border-[#8d9287] transition-all duration-200 group"
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    <div className="shrink-0 p-1.5 rounded-full bg-[#292a27] border border-[#43483f]">
+                                      {art.type === "chart" || art.type === "plotly_chart" || art.type === "image_chart" ? (
+                                        <BarChart3 size={13} className="text-[#9fbf8f]" />
+                                      ) : art.type === "table" ? (
+                                        <LayoutDashboard size={13} className="text-[#e3c283]" />
+                                      ) : (
+                                        <MessageSquare size={13} className="text-[#ffc0db]" />
+                                      )}
+                                    </div>
+                                    <div className="min-w-0">
+                                      <p className="text-xs font-semibold text-[#e3e3dd] truncate max-w-[150px] sm:max-w-[180px] lg:max-w-[140px] xl:max-w-[170px]" title={art.title}>
+                                        {art.title}
+                                      </p>
+                                      <p className="text-[9px] text-[#8d9287] font-mono capitalize mt-0.5">
+                                        {art.type.replace("_", " ")}
+                                      </p>
+                                    </div>
+                                  </div>
+
+                                  <button
+                                    onClick={() => handleRemoveArtifact(art.id)}
+                                    className="p-1 rounded-full text-[#8d9287] hover:text-[#ffb4ab] hover:bg-[#93000a]/20 transition opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
+                                    title="Remove artifact"
+                                  >
+                                    <X size={12} />
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Actions Footer */}
+                      {analysisArtifacts.length > 0 && (
+                        <div className="mt-4 pt-4 border-t border-[#43483f] space-y-3">
+                          <button
+                            onClick={handleGenerateDashboard}
+                            disabled={isGeneratingDashboard}
+                            className={`
+                              w-full flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium text-xs
+                              transition-all duration-300 shadow-sm cursor-pointer
+                              ${
+                                isGeneratingDashboard
+                                  ? "bg-[#292a27] text-[#8d9287] cursor-wait"
+                                  : "bg-[#9fbf8f] text-[#1c3713] hover:bg-[#badba9]"
+                              }
+                            `}
+                          >
+                            {isGeneratingDashboard ? (
+                              <>
+                                <div className="w-3.5 h-3.5 border-2 border-[#1c3713] border-t-transparent rounded-full animate-spin" />
+                                <span>Generating Dashboard...</span>
+                              </>
+                            ) : (
+                              <span>Generate Executive Dashboard</span>
+                            )}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -580,52 +818,50 @@ export default function Home() {
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
             {uploadedFilename ? (
               <div className="space-y-6">
-                <div className="flex justify-between items-center pb-4 border-b border-zinc-200 theme-dark:border-zinc-800">
+                <div className="flex justify-between items-center pb-4 border-b border-[#43483f]">
                   <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">Reports Panel</h1>
-                    <p className="text-xs text-zinc-550 mt-0.5">Consolidated executive summaries and print-ready pdf layouts.</p>
+                    <h1 className="text-2xl font-semibold tracking-tight text-[#e3e3dd]">Reports Panel</h1>
+                    <p className="text-xs text-[#c3c8bc] mt-0.5">Consolidated executive summaries and print-ready pdf layouts.</p>
                   </div>
-                  {generatedDashboardData && (
-                    <button
-                      onClick={() => window.print()}
-                      className="px-4 py-2 border border-zinc-200 text-zinc-700 bg-white hover:bg-zinc-50 font-semibold text-xs rounded-lg shadow-sm cursor-pointer flex items-center gap-1.5 theme-dark:bg-zinc-900 theme-dark:border-zinc-800 theme-dark:text-zinc-300"
-                    >
-                      <Download size={13} />
-                      Export PDF
-                    </button>
-                  )}
+                  <button
+                    onClick={() => setIsExportModalOpen(true)}
+                    className="px-5 py-2 border border-[#9fbf8f] text-[#1c3713] bg-[#9fbf8f] hover:bg-[#badba9] font-semibold text-xs rounded-full shadow-sm cursor-pointer flex items-center gap-1.5"
+                  >
+                    <Download size={13} />
+                    Export Analysis
+                  </button>
                 </div>
 
                 {generatedDashboardData ? (
-                  <div className="p-6 bg-white border border-zinc-200 rounded-xl theme-dark:bg-[#141416] theme-dark:border-zinc-800 space-y-6 shadow-sm">
-                    <div className="space-y-2 border-b border-zinc-150 theme-dark:border-zinc-850 pb-4">
-                      <h2 className="text-base font-semibold text-zinc-900 theme-dark:text-white">Executive Report Summary</h2>
-                      <p className="text-xs text-zinc-500">Auto-generated narrative insights of your active sandbox.</p>
+                  <div className="p-6 bg-[#1e201d] border border-[#43483f] rounded-2xl space-y-6 shadow-sm">
+                    <div className="space-y-2 border-b border-[#43483f] pb-4">
+                      <h2 className="text-base font-semibold text-[#e3e3dd]">Executive Report Summary</h2>
+                      <p className="text-xs text-[#c3c8bc]">Auto-generated narrative insights of your active sandbox.</p>
                     </div>
 
-                    <div className="text-xs font-medium text-zinc-700 theme-dark:text-zinc-300 leading-relaxed bg-zinc-50 theme-dark:bg-zinc-900/40 p-5 rounded-lg border border-zinc-200 theme-dark:border-zinc-800 italic">
+                    <div className="text-xs font-medium text-[#e3e3dd] leading-relaxed bg-[#1a1c19] p-5 rounded-xl border border-[#43483f] italic">
                       {generatedDashboardData.executiveSummary || "No narrative executive summary generated yet. Chat with your dataset to gather insights."}
                     </div>
 
                     <div className="space-y-3">
-                      <h3 className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Key Recommendations</h3>
+                      <h3 className="text-[10px] font-bold uppercase tracking-wider text-[#e3c283]">Key Recommendations</h3>
                       <ul className="space-y-2.5">
                         {generatedDashboardData.recommendations?.map((rec: string, idx: number) => (
-                           <li key={idx} className="text-xs text-zinc-600 theme-dark:text-zinc-400 flex items-start gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-zinc-800 theme-dark:bg-zinc-200 mt-1.5 shrink-0" />
+                           <li key={idx} className="text-xs text-[#c3c8bc] flex items-start gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#9fbf8f] mt-1.5 shrink-0" />
                             <span>{rec}</span>
                           </li>
                         )) || (
-                          <span className="text-xs text-zinc-450 italic">No recommendations extracted yet.</span>
+                          <span className="text-xs text-[#8d9287] italic">No recommendations extracted yet.</span>
                         )}
                       </ul>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center p-12 text-center bg-white theme-dark:bg-[#141416] border border-zinc-200 theme-dark:border-zinc-800 rounded-xl shadow-sm">
-                    <FileText size={32} className="text-zinc-400 mb-4" />
-                    <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-zinc-200">No report generated</h3>
-                    <p className="text-xs text-zinc-500 max-w-sm mt-1 leading-relaxed">
+                  <div className="flex flex-col items-center justify-center p-12 text-center bg-[#1e201d] border border-[#43483f] rounded-2xl shadow-sm">
+                    <FileText size={32} className="text-[#8d9287] mb-4" />
+                    <h3 className="text-xs font-semibold text-[#e3e3dd]">No report generated</h3>
+                    <p className="text-xs text-[#c3c8bc] max-w-sm mt-1 leading-relaxed">
                       To generate a report, click the &ldquo;Generate Executive Dashboard&rdquo; button inside the Analytics chat sidebar after collecting charts.
                     </p>
                   </div>
@@ -645,9 +881,9 @@ export default function Home() {
           <div className="w-full">
             {uploadedFilename && previewData ? (
               <div className="space-y-6 animate-in fade-in duration-300">
-                <div className="pb-4 border-b border-zinc-200 theme-dark:border-zinc-800">
-                  <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">Active Spreadsheet</h1>
-                  <p className="text-xs text-zinc-550 mt-0.5">Explore parsed lines and search values within column fields.</p>
+                <div className="pb-4 border-b border-[#43483f]">
+                  <h1 className="text-2xl font-semibold tracking-tight text-[#e3e3dd]">Active Spreadsheet</h1>
+                  <p className="text-xs text-[#c3c8bc] mt-0.5">Explore parsed lines and search values within column fields.</p>
                 </div>
                 <div className="h-[calc(100vh-260px)] min-h-[450px]">
                   <DatasetPreview previewData={previewData} />
@@ -665,20 +901,20 @@ export default function Home() {
         {/* Active Tab: SETTINGS */}
         {activeTab === "settings" && (
           <div className="space-y-6 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="pb-4 border-b border-zinc-200 theme-dark:border-zinc-800">
-              <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 theme-dark:text-white">Application Settings</h1>
-              <p className="text-xs text-zinc-550 mt-0.5">Configure model configurations, workspace theme preferences, and API integrations.</p>
+            <div className="pb-4 border-b border-[#43483f]">
+              <h1 className="text-2xl font-semibold tracking-tight text-[#e3e3dd]">Application Settings</h1>
+              <p className="text-xs text-[#c3c8bc] mt-0.5">Configure model configurations, workspace theme preferences, and API integrations.</p>
             </div>
 
-            <div className="bg-white border border-zinc-200 rounded-xl shadow-sm p-6 space-y-6 theme-dark:bg-[#141416] theme-dark:border-zinc-800">
+            <div className="bg-[#1e201d] border border-[#43483f] rounded-2xl shadow-sm p-6 space-y-6">
               {/* Sandbox Model Select */}
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
+                <label className="text-[10px] font-bold text-[#8d9287] uppercase tracking-wider">
                   Data Analyst Agent Model
                 </label>
                 <select
                   defaultValue="sonnet"
-                  className="w-full px-4 py-3 bg-zinc-50 text-zinc-800 placeholder-zinc-400 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-600/20 text-xs font-semibold theme-dark:bg-zinc-900 theme-dark:text-white theme-dark:border-zinc-800"
+                  className="w-full px-4 py-3 bg-[#1a1c19] text-[#e3e3dd] placeholder-[#8d9287] rounded-xl border border-[#43483f] focus:outline-none focus:border-[#9fbf8f] text-xs font-medium"
                 >
                   <option value="sonnet">Claude 3.5 Sonnet (Recommended)</option>
                   <option value="gemini-flash">Gemini 3.5 Flash (Fast)</option>
@@ -688,22 +924,22 @@ export default function Home() {
 
               {/* API Integration Key */}
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
+                <label className="text-[10px] font-bold text-[#8d9287] uppercase tracking-wider">
                   OpenAI API Key (Optional)
                 </label>
                 <div className="relative">
                   <input
                     type="password"
                     placeholder="sk-••••••••••••••••••••••••"
-                    className="w-full px-4 py-3 bg-zinc-50 text-zinc-850 placeholder-zinc-400 rounded-lg border border-zinc-200 focus:outline-none focus:ring-2 focus:ring-blue-600/20 text-xs font-semibold theme-dark:bg-zinc-900 theme-dark:text-white theme-dark:border-zinc-800"
+                    className="w-full px-4 py-3 bg-[#1a1c19] text-[#e3e3dd] placeholder-[#8d9287] rounded-xl border border-[#43483f] focus:outline-none focus:border-[#9fbf8f] text-xs font-medium"
                   />
                 </div>
-                <p className="text-[10px] text-zinc-500 font-mono">Used for running custom prompt endpoints if needed.</p>
+                <p className="text-[10px] text-[#8d9287] font-mono">Used for running custom prompt endpoints if needed.</p>
               </div>
 
               {/* Workspace Theme Preference */}
               <div className="flex flex-col gap-2">
-                <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
+                <label className="text-[10px] font-bold text-[#8d9287] uppercase tracking-wider">
                   Design Aesthetics Theme
                 </label>
                 <div className="grid grid-cols-2 gap-4">
@@ -712,28 +948,28 @@ export default function Home() {
                       document.documentElement.classList.remove("theme-dark");
                       localStorage.setItem("theme", "light");
                     }}
-                    className="p-4 rounded-xl border border-zinc-200 hover:border-zinc-300 text-left bg-zinc-50 text-zinc-800 text-xs font-bold flex flex-col gap-1 transition-all theme-dark:bg-zinc-900 theme-dark:text-zinc-300 theme-dark:border-zinc-800"
+                    className="p-4 rounded-2xl border border-[#43483f] hover:border-[#8d9287] text-left bg-[#1a1c19] text-[#e3e3dd] text-xs font-bold flex flex-col gap-1 transition-all cursor-pointer"
                   >
-                    <span>☀ Brand Light Theme</span>
-                    <span className="text-[10px] font-normal text-zinc-500">Default clean white and neutral gray layouts.</span>
+                    <span>☀ Warm Light Theme</span>
+                    <span className="text-[10px] font-normal text-[#c3c8bc]">Soft warm light mode workspace.</span>
                   </button>
                   <button
                     onClick={() => {
                       document.documentElement.classList.add("theme-dark");
                       localStorage.setItem("theme", "dark");
                     }}
-                    className="p-4 rounded-xl border border-zinc-800 text-left bg-zinc-900 text-white text-xs font-bold flex flex-col gap-1 transition-all"
+                    className="p-4 rounded-2xl border border-[#9fbf8f] text-left bg-[#121411] text-[#badba9] text-xs font-bold flex flex-col gap-1 transition-all cursor-pointer"
                   >
-                    <span>🌙 Zinc Dark Theme</span>
-                    <span className="text-[10px] font-normal text-zinc-400">Deep dark neutral zinc #09090b layouts.</span>
+                    <span>🌙 Analytical Charcoal Dark Theme</span>
+                    <span className="text-[10px] font-normal text-[#c3c8bc]">Dark analytical command center #121411.</span>
                   </button>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-zinc-150 theme-dark:border-zinc-800 flex justify-end">
+              <div className="pt-4 border-t border-[#43483f] flex justify-end">
                 <button
                   onClick={() => alert("Settings saved successfully!")}
-                  className="px-5 py-2.5 bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 font-semibold text-xs rounded-lg shadow-sm cursor-pointer"
+                  className="px-6 py-2.5 bg-[#9fbf8f] text-[#1c3713] hover:bg-[#badba9] font-medium text-xs rounded-full shadow-sm cursor-pointer"
                 >
                   Save Configurations
                 </button>
@@ -742,6 +978,15 @@ export default function Home() {
           </div>
         )}
       </div>
+
+      <ExportModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+        filename={cleanedFilename || uploadedFilename}
+        artifacts={analysisArtifacts}
+        previewData={previewData}
+        dashboardData={generatedDashboardData}
+      />
     </DashboardShell>
   );
 }

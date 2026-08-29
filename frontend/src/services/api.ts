@@ -45,7 +45,18 @@ export const uploadCSV = (file: File, onProgress?: (percent: number) => void): P
     });
 };
 
+export const loadSampleCSV = async (filename: string = "Sales_Q4.csv"): Promise<any> => {
+    const res = await fetch(`${API_BASE_URL}/upload/sample/${encodeURIComponent(filename)}`, {
+        method: "POST",
+    });
+    if (!res.ok) {
+        throw new Error("Failed to load sample dataset");
+    }
+    return await res.json();
+};
+
 // ── Streaming chat (SSE) ────────────────────────────────────────────────
+
 
 export interface StreamEvent {
     phase: "generating" | "executing" | "retrying" | "done";

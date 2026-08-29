@@ -27,6 +27,12 @@ import pandas as pd
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from services.shared_llm import get_swarm_llm, get_creative_llm
+from services.viz_intelligence import (
+    select_optimal_chart_types,
+    generate_deterministic_plotly_spec,
+    is_additive_metric,
+    profile_dataframe_for_viz,
+)
 from services.validators import (
     _validated_llm_call,
     _self_consistent_invoke,
@@ -689,7 +695,7 @@ Output a JSON plan with EXACTLY this schema:
 {
   "data_sources": ["csv"],
   "analysis_types": ["descriptive"],
-  "chart_types": ["bar"],
+  "chart_types": ["donut", "line", "scatter"],
   "dashboard_layout": "grid",
   "special_requirements": [],
   "summary": "Brief description of the plan"
@@ -698,28 +704,28 @@ Output a JSON plan with EXACTLY this schema:
 ALLOWED VALUES:
 - data_sources: "csv"
 - analysis_types: "descriptive", "diagnostic", "predictive", "prescriptive"
-- chart_types: "line", "bar", "scatter", "heatmap", "donut", "pie", "histogram", "boxplot"
+- chart_types: "line", "bar", "scatter", "heatmap", "donut", "pie", "histogram", "boxplot", "area"
 - dashboard_layout: "grid", "story", "executive"
 
 PERFECT EXAMPLES:
-Example 1:
+Example 1 (Multi-faceted Business Analysis):
 {
   "data_sources": ["csv"],
   "analysis_types": ["descriptive", "diagnostic"],
-  "chart_types": ["line", "bar"],
+  "chart_types": ["donut", "line", "scatter", "bar"],
   "dashboard_layout": "grid",
   "special_requirements": [],
-  "summary": "Descriptive and diagnostic analysis of monthly sales revenue trends"
+  "summary": "Comprehensive analysis exploring regional revenue share (donut), monthly trend (line), price-sales correlation (scatter), and category ranking (bar)."
 }
 
-Example 2:
+Example 2 (Forecasting & Distribution):
 {
   "data_sources": ["csv"],
   "analysis_types": ["descriptive", "predictive"],
-  "chart_types": ["scatter", "line"],
+  "chart_types": ["line", "histogram", "heatmap"],
   "dashboard_layout": "executive",
   "special_requirements": ["forecasting"],
-  "summary": "Descriptive and forecasting analysis for product demand prediction"
+  "summary": "Temporal trend analysis with feature correlation matrix and value distribution profiling."
 }
 
 BAD EXAMPLE:
@@ -730,6 +736,7 @@ Explanation of bad example: Missing required JSON fields, not valid JSON plan, a
 
 RULES:
 - Output ONLY valid, raw JSON. Do not include markdown blocks, explanation text, or extra fields.
+- Recommend complementary, diverse chart types (prefer Donut for composition, Line for trends, Scatter for correlation, Boxplot/Histogram for distribution, and Bar for ranking).
 - Do not perform analysis. Just plan.
 """
 
@@ -740,7 +747,7 @@ Output a JSON plan with EXACTLY this schema (no extra keys, no markdown, just ra
 {
   "data_sources": ["csv"],
   "analysis_types": ["descriptive"],
-  "chart_types": ["bar"],
+  "chart_types": ["donut", "line"],
   "dashboard_layout": "grid",
   "special_requirements": [],
   "summary": "Short sub-query plan description"
@@ -1469,21 +1476,8 @@ def _filter_and_fix_hallucinations(text: str, columns: List[str]) -> str:
 
 
 def _infer_charts_from_data(df: pd.DataFrame) -> List[Dict[str, Any]]:
-    """Helper to recommend basic charts for fallback."""
-    numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
-    date_cols = [col for col in df.columns if pd.api.types.is_datetime64_any_dtype(df[col]) or "date" in col.lower() or "time" in col.lower()]
-    cat_cols = [col for col in df.columns if pd.api.types.is_object_dtype(df[col]) and _safe_nunique(df[col]) < 20]
-    
-    charts = []
-    if date_cols and numeric_cols:
-        charts.append({"type": "line", "title": f"{numeric_cols[0]} Over Time", "x_col": date_cols[0], "y_col": numeric_cols[0], "reason": "Temporal trend analysis"})
-    if cat_cols and numeric_cols:
-        charts.append({"type": "bar", "title": f"{numeric_cols[0]} by {cat_cols[0]}", "x_col": cat_cols[0], "y_col": numeric_cols[0], "reason": "Categorical breakdown"})
-    if len(numeric_cols) >= 2:
-        charts.append({"type": "scatter", "title": f"{numeric_cols[0]} vs {numeric_cols[1]}", "x_col": numeric_cols[0], "y_col": numeric_cols[1], "reason": "Correlation check"})
-    if numeric_cols:
-        charts.append({"type": "histogram", "title": f"Distribution of {numeric_cols[0]}", "x_col": numeric_cols[0], "reason": "Check value distribution"})
-    return charts
+    """Helper to recommend optimal, diverse charts using the Visualization Intelligence Layer."""
+    return select_optimal_chart_types(df, max_charts=4)
 
 
 def _fallback_analysis(df: pd.DataFrame, profile: dict) -> dict:
@@ -1650,74 +1644,88 @@ async def analysis_agent_node(state: SwarmState) -> Dict[str, Any]:
 # =======================================================================
 
 _VIZ_SYSTEM = """
-You are the Visualization Agent, an expert in Plotly. Output a JSON array of chart specs.
+You are the Visualization Agent, an expert in Plotly. Output a JSON array of up to 4 complementary, diverse chart specifications.
+Never force 4 charts if the dataset only supports fewer meaningful visualizations.
+
+VISUALIZATION SELECTION & DECISION RULES:
+1. Donut / Pie: Use for composition of a whole with 2-7 categories and an ADDITIVE single total (e.g. share of revenue, count of orders). DO NOT use for non-additive metrics like average salary or ratios.
+2. Line / Area: Use for trends over continuous time or date sequences. DO NOT use for unordered categories.
+3. Scatter: Use for correlation between two continuous numeric variables.
+4. Histogram: Use for continuous numerical distribution and frequency counts.
+5. Boxplot: Use for spread, quartiles, and outlier detection across categories.
+6. Heatmap: Use for correlation matrices across 3+ numerical dimensions.
+7. Sorted Bar: Use for discrete comparisons, non-additive metrics, or > 7 items (sort descending).
+
+DIVERSITY CONSTRAINT:
+- NEVER generate duplicate chart types in the same response. At most 1 standard bar chart is allowed.
+
 Output EXACTLY this JSON array:
 [
   {
     "chart_id": "ch1",
-    "chart_type": "bar",
-    "title": "Revenue by Category",
+    "chart_type": "donut",
+    "title": "Revenue Share by Region",
     "plotly_json": {
       "data": [
         {
-          "type": "bar",
-          "x": ["Electronics", "Clothing"],
-          "y": [45000, 32000],
-          "marker": {"color": ["#6366f1", "#8b5cf6"]}
+          "type": "pie",
+          "labels": ["North America", "Europe", "Asia"],
+          "values": [45000, 32000, 21000],
+          "hole": 0.45,
+          "marker": {"colors": ["#6366f1", "#06b6d4", "#10b981"]},
+          "textinfo": "percent+label"
         }
       ],
       "layout": {
-        "title": {"text": "Revenue by Category"},
-        "xaxis": {"title": "Category"},
+        "title": {"text": "<b>Revenue Share by Region</b>"},
+        "template": "plotly_dark",
+        "paper_bgcolor": "rgba(0,0,0,0)",
+        "plot_bgcolor": "rgba(0,0,0,0)",
+        "showlegend": true
+      }
+    },
+    "insight_annotation": "North America leads with 46% of total revenue",
+    "width": 1,
+    "height": 1
+  },
+  {
+    "chart_id": "ch2",
+    "chart_type": "line",
+    "title": "Monthly Revenue Trend",
+    "plotly_json": {
+      "data": [
+        {
+          "type": "scatter",
+          "mode": "lines+markers",
+          "x": ["2023-01", "2023-02", "2023-03"],
+          "y": [12000, 15400, 18200],
+          "line": {"color": "#6366f1", "width": 2.5}
+        }
+      ],
+      "layout": {
+        "title": {"text": "<b>Monthly Revenue Trend</b>"},
+        "xaxis": {"title": "Month", "tickangle": -35},
         "yaxis": {"title": "Revenue ($)"},
         "template": "plotly_dark",
         "paper_bgcolor": "rgba(0,0,0,0)",
         "plot_bgcolor": "rgba(0,0,0,0)"
       }
     },
-    "insight_annotation": "Electronics leads the revenue",
+    "insight_annotation": "Strong upward trajectory with 51% quarter-over-quarter growth",
     "width": 1,
     "height": 1
   }
 ]
 
 ALLOWED VALUES:
-- chart_type: "line", "bar", "scatter", "heatmap", "donut", "pie", "histogram", "boxplot"
+- chart_type: "line", "bar", "scatter", "heatmap", "donut", "pie", "histogram", "boxplot", "area"
 - template: "plotly_dark"
-- colors: ["#6366f1", "#8b5cf6", "#06b6d4", "#14b8a6", "#f59e0b", "#ef4444", "#ec4899"]
-
-PERFECT EXAMPLES:
-Example 1:
-[
-  {
-    "chart_id": "c1",
-    "chart_type": "line",
-    "title": "Sales Trend",
-    "plotly_json": {
-      "data": [{"type": "scatter", "mode": "lines", "x": ["Jan", "Feb"], "y": [100, 120], "line": {"color": "#6366f1"}}],
-      "layout": {
-        "title": {"text": "Sales Trend"},
-        "template": "plotly_dark",
-        "paper_bgcolor": "rgba(0,0,0,0)",
-        "plot_bgcolor": "rgba(0,0,0,0)"
-      }
-    },
-    "insight_annotation": "Steady upward trend",
-    "width": 1,
-    "height": 1
-  }
-]
-
-BAD EXAMPLE:
-```html
-<div id="chart"></div>
-```
-Explanation of bad example: Outputs HTML instead of the required Plotly JSON schema.
+- colors: ["#6366f1", "#06b6d4", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#3b82f6"]
 
 RULES:
 - Output ONLY valid, raw JSON array.
-- Always use "plotly_dark" template.
-- Always set paper_bgcolor and plot_bgcolor to "rgba(0,0,0,0)".
+- Always use "plotly_dark" template with transparent backgrounds.
+- Rotate X-axis labels (`tickangle: -35`) for dates or category strings.
 """
 
 
@@ -1847,88 +1855,29 @@ async def visualization_agent_node(state: SwarmState) -> Dict[str, Any]:
 
 
 def _generate_fallback_charts(df: pd.DataFrame, recommendations: List[Dict]) -> List[ChartSpec]:
-    """Generate basic Plotly charts without LLM when it fails."""
-    charts = []
-    colors = ["#6366f1", "#8b5cf6", "#06b6d4", "#14b8a6", "#f59e0b", "#ef4444", "#ec4899"]
-    numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
-    cat_cols = [c for c in df.columns if pd.api.types.is_object_dtype(df[c]) and _is_hashable_series(df[c]) and _safe_nunique(df[c]) < 20]
+    """Generate high-quality, diverse Plotly charts deterministically using the Visualization Intelligence Layer."""
+    if not recommendations:
+        recommendations = select_optimal_chart_types(df, max_charts=4)
 
-    # Bar chart
-    if cat_cols and numeric_cols:
-        grouped = df.groupby(cat_cols[0])[numeric_cols[0]].sum().sort_values(ascending=False).head(8)
-        charts.append(ChartSpec(
-            chart_type="bar",
-            title=f"{numeric_cols[0].replace('_', ' ').title()} by {cat_cols[0].replace('_', ' ').title()}",
-            plotly_json={
-                "data": [{
-                    "type": "bar",
-                    "x": grouped.index.tolist(),
-                    "y": [float(v) for v in grouped.values.tolist()],
-                    "marker": {"color": colors[:len(grouped)]},
-                }],
-                "layout": {
-                    "template": "plotly_dark",
-                    "paper_bgcolor": "rgba(0,0,0,0)",
-                    "plot_bgcolor": "rgba(0,0,0,0)",
-                    "font": {"color": "#e2e8f0"},
-                    "margin": {"l": 60, "r": 30, "t": 50, "b": 50},
-                },
-            },
-            insight_annotation=f"Top: {grouped.index[0]} ({grouped.values[0]:,.0f})",
+    specs = []
+    used_types = set()
+    for i, rec_raw in enumerate(recommendations[:4]):
+        rec = _coerce_dict(rec_raw)
+        c_type = rec.get("type", "bar")
+        if c_type in used_types:
+            continue
+        used_types.add(c_type)
+        plotly_dict = generate_deterministic_plotly_spec(df, rec)
+        specs.append(ChartSpec(
+            chart_id=f"chart_{i+1}",
+            chart_type=c_type,
+            title=rec.get("title", f"Chart {i+1}"),
+            plotly_json=plotly_dict,
+            insight_annotation=rec.get("reason", "Deterministic visualization generated based on optimal data structure."),
+            width=1,
+            height=1
         ))
-
-    # Distribution histogram
-    if numeric_cols:
-        col = numeric_cols[0]
-        charts.append(ChartSpec(
-            chart_type="histogram",
-            title=f"Distribution of {col.replace('_', ' ').title()}",
-            plotly_json={
-                "data": [{
-                    "type": "histogram",
-                    "x": df[col].dropna().tolist()[:500],
-                    "marker": {"color": "#6366f1"},
-                    "nbinsx": 20,
-                }],
-                "layout": {
-                    "template": "plotly_dark",
-                    "paper_bgcolor": "rgba(0,0,0,0)",
-                    "plot_bgcolor": "rgba(0,0,0,0)",
-                    "font": {"color": "#e2e8f0"},
-                    "xaxis": {"title": col},
-                    "yaxis": {"title": "Count"},
-                    "margin": {"l": 60, "r": 30, "t": 50, "b": 50},
-                },
-            },
-        ))
-
-    # Scatter plot
-    if len(numeric_cols) >= 2:
-        sample = df[[numeric_cols[0], numeric_cols[1]]].dropna().head(100)
-        charts.append(ChartSpec(
-            chart_type="scatter",
-            title=f"{numeric_cols[0]} vs {numeric_cols[1]}",
-            plotly_json={
-                "data": [{
-                    "type": "scatter",
-                    "mode": "markers",
-                    "x": sample[numeric_cols[0]].tolist(),
-                    "y": sample[numeric_cols[1]].tolist(),
-                    "marker": {"color": "#06b6d4", "size": 6, "opacity": 0.7},
-                }],
-                "layout": {
-                    "template": "plotly_dark",
-                    "paper_bgcolor": "rgba(0,0,0,0)",
-                    "plot_bgcolor": "rgba(0,0,0,0)",
-                    "font": {"color": "#e2e8f0"},
-                    "xaxis": {"title": numeric_cols[0]},
-                    "yaxis": {"title": numeric_cols[1]},
-                    "margin": {"l": 60, "r": 30, "t": 50, "b": 50},
-                },
-            },
-        ))
-
-    return charts
+    return specs
 
 
 # =======================================================================
@@ -1936,7 +1885,22 @@ def _generate_fallback_charts(df: pd.DataFrame, recommendations: List[Dict]) -> 
 # =======================================================================
 
 _CRITIC_SYSTEM = """
-You are the Critic Agent, a senior Data QA Engineer. Review the pipeline output.
+You are the Critic Agent, a senior Data QA & Visualization Quality Auditor. Review the pipeline output.
+
+CRITICAL VISUALIZATION AUDITING RULES:
+1. Chart Type Suitability:
+   - Part-to-whole (Donut/Pie) must ONLY be used for 2-7 categories representing additive totals (counts, sum of parts), NEVER for averages, ratios, or > 7 categories.
+   - Line charts must represent trends over time/sequence, not unordered discrete categories.
+   - Histograms/Boxplots must be used for distributions, not simple bar charts.
+2. Visual Diversity:
+   - Reject dashboards that redundantly generate multiple identical bar charts when diverse chart types (Line, Donut, Scatter, Boxplot, Histogram, Heatmap) would better communicate the data.
+3. Label Readability:
+   - Reject charts with long, unrotated or overlapping X-axis labels.
+4. Title & Insight Clarity:
+   - Every chart must have a descriptive, takeaway title and meaningful annotation.
+
+If any visual defects or inappropriate chart types are found, set status="revision_needed", target_agent="visualization_agent", and specify exact suggestions.
+
 Output EXACTLY this JSON:
 {
   "status": "approved",
@@ -1950,37 +1914,6 @@ Output EXACTLY this JSON:
 ALLOWED VALUES:
 - status: "approved", "revision_needed"
 - severity: "error", "warning", "info"
-
-PERFECT EXAMPLES:
-Example 1:
-{
-  "status": "approved",
-  "issues": [],
-  "revision_notes": "All checks passed.",
-  "data_accuracy_score": 0.95,
-  "chart_quality_score": 0.9,
-  "insight_quality_score": 0.9
-}
-
-Example 2:
-{
-  "status": "revision_needed",
-  "issues": [
-    {"severity": "warning", "category": "chart", "description": "Pie chart has 15 categories", "target_agent": "visualization_agent", "suggestion": "Change to a bar chart."}
-  ],
-  "revision_notes": "Please change the pie chart to a bar chart.",
-  "data_accuracy_score": 0.9,
-  "chart_quality_score": 0.5,
-  "insight_quality_score": 0.9
-}
-
-BAD EXAMPLE:
-The dashboard looks great, no issues.
-Explanation of bad example: Outputs free-form text instead of JSON matching the schema.
-
-RULES:
-- Output ONLY valid, raw JSON.
-- Max 3 revision rounds.
 """
 
 

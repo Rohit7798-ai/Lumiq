@@ -36,11 +36,11 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
         size: 11,
         family: "Geist Sans, Inter, -apple-system, sans-serif" 
       },
-      margin: { l: 50, r: 30, t: 40, b: 40, ...(plotlyJson.layout?.margin || {}) },
+      margin: { l: 55, r: 30, t: 45, b: 60, ...(plotlyJson.layout?.margin || {}) },
       autosize: true,
       title: { 
-        text: chart.title, 
-        font: { size: 12, weight: "bold" }, 
+        text: `<b>${chart.title}</b>`, 
+        font: { size: 13, weight: "bold" }, 
         ...(plotlyJson.layout?.title || {}) 
       },
     };
@@ -93,7 +93,7 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
       {!isLoaded && !hasError && (
         <div className="absolute inset-0 flex items-center justify-center bg-zinc-50/50 theme-dark:bg-zinc-900/30">
           <div className="flex flex-col items-center gap-3">
-            <div className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin theme-dark:border-blue-400" />
+            <div className="w-8 h-8 border-2 border-[#9fbf8f] border-t-transparent rounded-full animate-spin" />
             <span className="text-xs text-zinc-500">Rendering chart...</span>
           </div>
         </div>
@@ -128,23 +128,23 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: index * 0.1, duration: 0.5 }}
-        className="relative group rounded-xl border border-zinc-200 bg-white theme-dark:border-zinc-800 theme-dark:bg-[#141416] 
-                   hover:border-zinc-300 theme-dark:hover:border-zinc-700 transition-all duration-200 overflow-hidden shadow-sm"
+        className="relative group rounded-2xl border border-[#43483f] bg-[#1e201d] 
+                   hover:border-[#9fbf8f]/50 transition-all duration-200 overflow-hidden shadow-sm"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 pt-3.5 pb-1">
-          <h3 className="text-xs font-semibold text-zinc-900 theme-dark:text-white truncate max-w-[200px]">{chart.title}</h3>
+          <h3 className="text-xs font-semibold text-[#e3e3dd] truncate max-w-[200px]">{chart.title}</h3>
           <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
             <button
               onClick={handleDownload}
-              className="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 theme-dark:hover:bg-zinc-800 theme-dark:text-zinc-500 theme-dark:hover:text-white transition cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-[#292a27] text-[#8d9287] hover:text-[#e3e3dd] transition cursor-pointer"
               title="Download PNG"
             >
               <Download size={12} />
             </button>
             <button
               onClick={() => setIsFullscreen(true)}
-              className="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 theme-dark:hover:bg-zinc-800 theme-dark:text-zinc-500 theme-dark:hover:text-white transition cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-[#292a27] text-[#8d9287] hover:text-[#e3e3dd] transition cursor-pointer"
               title="Fullscreen"
             >
               <Maximize2 size={12} />
@@ -157,8 +157,8 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
 
         {/* Insight annotation */}
         {chart.insight_annotation && (
-          <div className="px-4 py-2.5 border-t border-zinc-100 theme-dark:border-zinc-850">
-            <p className="text-[10px] text-zinc-500 dark:text-zinc-450 italic leading-relaxed">{chart.insight_annotation}</p>
+          <div className="px-4 py-2.5 border-t border-[#43483f]/60">
+            <p className="text-[10px] text-[#c3c8bc] italic leading-relaxed">{chart.insight_annotation}</p>
           </div>
         )}
       </motion.div>
@@ -170,21 +170,21 @@ export default function SwarmChartWrapper({ chart, theme, index }: SwarmChartWra
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-8"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 backdrop-blur-sm p-8"
             onClick={() => setIsFullscreen(false)}
           >
             <motion.div
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}
-              className="w-full max-w-5xl bg-white rounded-xl border border-zinc-200 p-6 theme-dark:bg-zinc-950 theme-dark:border-zinc-800 shadow-xl"
+              className="w-full max-w-5xl bg-[#1e201d] rounded-2xl border border-[#43483f] p-6 shadow-xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-sm font-semibold text-zinc-900 theme-dark:text-white">{chart.title}</h2>
+                <h2 className="text-sm font-semibold text-[#e3e3dd]">{chart.title}</h2>
                 <button
                   onClick={() => setIsFullscreen(false)}
-                  className="p-2 rounded-lg hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 theme-dark:hover:bg-zinc-800 theme-dark:text-zinc-500 theme-dark:hover:text-white transition cursor-pointer"
+                  className="p-2 rounded-lg hover:bg-[#292a27] text-[#8d9287] hover:text-[#e3e3dd] transition cursor-pointer"
                 >
                   <Minimize2 size={16} />
                 </button>

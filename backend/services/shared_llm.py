@@ -36,7 +36,7 @@ def get_swarm_llm() -> ChatNVIDIA:
         if not api_key:
             raise ValueError("NVIDIA_API_KEY or NVIDIA_NIM_API_KEY environment variable not set")
         
-        model_name = os.getenv("NVIDIA_NIM_MODEL", "meta/llama-3.1-8b-instruct")
+        model_name = os.getenv("NVIDIA_NIM_MODEL", "qwen/qwen2.5-coder-32b-instruct")
         _llm_instance = LoggingChatNVIDIA(
             model=model_name,
             api_key=api_key,
@@ -56,7 +56,7 @@ def get_creative_llm() -> ChatNVIDIA:
         if not api_key:
             raise ValueError("NVIDIA_API_KEY or NVIDIA_NIM_API_KEY environment variable not set")
         
-        model_name = os.getenv("NVIDIA_NIM_MODEL", "meta/llama-3.1-8b-instruct")
+        model_name = os.getenv("NVIDIA_NIM_MODEL", "qwen/qwen2.5-coder-32b-instruct")
         _creative_llm_instance = LoggingChatNVIDIA(
             model=model_name,
             api_key=api_key,

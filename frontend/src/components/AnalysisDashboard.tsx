@@ -36,6 +36,7 @@ import {
 import html2canvas from "html2canvas-pro";
 import { jsPDF } from "jspdf";
 import InteractiveChart from "./InteractiveChart";
+import ExportModal from "./ExportModal";
 import "./AnalysisDashboard.css";
 
 // ── Types ───────────────────────────────────────────────────────────────
@@ -172,6 +173,7 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedNarratives, setExpandedNarratives] = useState<Record<string, boolean>>({});
   const [showExportMenu, setShowExportMenu] = useState(false);
+  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const dashRef = useRef<HTMLDivElement>(null);
   const exportMenuRef = useRef<HTMLDivElement>(null);
 
@@ -412,12 +414,21 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                 </button>
                 {showExportMenu && (
                   <div
-                    className={`absolute right-0 top-full mt-2 z-30 rounded-lg shadow-md py-2 min-w-[150px] border animate-in fade-in slide-in-from-top-2 duration-200 ${
+                    className={`absolute right-0 top-full mt-2 z-30 rounded-xl shadow-xl py-2 min-w-[200px] border animate-in fade-in slide-in-from-top-2 duration-200 ${
                       isDarkMode
                         ? "bg-zinc-950 border-zinc-800 text-zinc-200"
                         : "bg-white border-zinc-200 text-zinc-800"
                     }`}
                   >
+                    <button
+                      onClick={() => {
+                        setShowExportMenu(false);
+                        setIsExportModalOpen(true);
+                      }}
+                      className="w-full text-left px-4 py-2 text-xs flex items-center gap-2 font-bold text-[#9fbf8f] hover:bg-[#9fbf8f]/10 cursor-pointer border-b border-[#43483f]/30"
+                    >
+                      <Download size={14} className="text-[#9fbf8f]" /> Export Analysis (Notebook / PDF)
+                    </button>
                     <button
                       onClick={() => {
                         setShowExportMenu(false);
@@ -427,7 +438,7 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
                         isDarkMode ? "hover:bg-zinc-900" : "hover:bg-zinc-50"
                       }`}
                     >
-                      <FileText size={13} className="text-zinc-500" /> PDF Document
+                      <FileText size={13} className="text-zinc-500" /> Print-Ready View (PDF)
                     </button>
                     <button
                       onClick={() => {
@@ -1028,6 +1039,13 @@ export default function AnalysisDashboard({ data, filename, onClose }: AnalysisD
           </div>
         </div>
       )}
+
+      <ExportModal
+        isOpen={isExportModalOpen}
+        onClose={() => setIsExportModalOpen(false)}
+        filename={filename}
+        dashboardData={data}
+      />
     </div>
   );
 }

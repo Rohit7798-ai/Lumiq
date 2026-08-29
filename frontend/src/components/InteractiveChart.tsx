@@ -19,14 +19,14 @@ const InteractiveChart: React.FC<InteractiveChartProps> = ({ option, title, onRe
   // Enhance option with responsive and premium features
   const enhancedOption = {
     color: [
-      '#3b82f6', // blue
-      '#f59e0b', // amber
-      '#10b981', // emerald
-      '#8b5cf6', // purple
-      '#ef4444', // red
-      '#ec4899', // pink
-      '#06b6d4', // cyan
-      '#14b8a6', // teal
+      '#badba9', // primary sage green
+      '#e3c283', // warm amber
+      '#e1a5bf', // warm rose
+      '#49663e', // muted olive
+      '#ffb4ab', // soft red
+      '#d4b476', // warm gold
+      '#343531', // dark warm neutral
+      '#afd09f', // surface tint
     ],
     ...option,
     backgroundColor: 'transparent',
@@ -43,12 +43,12 @@ const InteractiveChart: React.FC<InteractiveChartProps> = ({ option, title, onRe
     },
     tooltip: {
       trigger: 'axis',
-      backgroundColor: 'rgba(24, 24, 27, 0.95)',
-      borderColor: '#27272a',
+      backgroundColor: 'rgba(30, 32, 29, 0.95)',
+      borderColor: '#43483f',
       borderWidth: 1,
       padding: [12, 16],
       textStyle: { 
-        color: '#fafafa',
+        color: '#e3e3dd',
         fontSize: 13,
         fontWeight: 500
       },
@@ -58,11 +58,11 @@ const InteractiveChart: React.FC<InteractiveChartProps> = ({ option, title, onRe
       axisPointer: {
         type: 'cross',
         label: {
-          backgroundColor: '#18181b',
-          textStyle: { color: '#fafafa' }
+          backgroundColor: '#1a1c19',
+          textStyle: { color: '#e3e3dd' }
         },
         lineStyle: {
-          color: '#71717a',
+          color: '#8d9287',
           width: 1.5,
           type: 'dashed'
         }
@@ -70,7 +70,7 @@ const InteractiveChart: React.FC<InteractiveChartProps> = ({ option, title, onRe
       ...option.tooltip,
     },
     legend: {
-      textStyle: { color: '#71717a', fontSize: 12 },
+      textStyle: { color: '#c3c8bc', fontSize: 12 },
       bottom: 0,
       type: 'scroll',
       itemWidth: 12,
@@ -82,20 +82,31 @@ const InteractiveChart: React.FC<InteractiveChartProps> = ({ option, title, onRe
       show: false,
     },
     grid: {
-      left: '3%',
+      left: '4%',
       right: '4%',
-      bottom: '12%',
+      bottom: '15%',
       top: '12%',
       containLabel: true,
       ...option.grid,
     },
     ...(option.xAxis ? {
-      xAxis: (Array.isArray(option.xAxis) ? option.xAxis : [option.xAxis]).map((x: any) => ({
-        ...x,
-        axisLine: { lineStyle: { color: '#71717a' }, ...x.axisLine },
-        axisLabel: { color: '#71717a', fontSize: 11, margin: 12, ...x.axisLabel },
-        splitLine: { show: false, ...x.splitLine },
-      }))
+      xAxis: (Array.isArray(option.xAxis) ? option.xAxis : [option.xAxis]).map((x: any) => {
+        const hasLongLabels = Array.isArray(x.data) && x.data.some((d: any) => String(d).length > 8);
+        const autoRotate = (x.data && x.data.length > 4) || hasLongLabels ? -35 : 0;
+        return {
+          ...x,
+          axisLine: { lineStyle: { color: '#43483f' }, ...x.axisLine },
+          axisLabel: {
+            color: '#c3c8bc',
+            fontSize: 11,
+            margin: 12,
+            rotate: x.axisLabel?.rotate !== undefined ? x.axisLabel.rotate : autoRotate,
+            overflow: 'truncate',
+            ...x.axisLabel
+          },
+          splitLine: { show: false, ...x.splitLine },
+        };
+      })
     } : {}),
     ...(option.yAxis ? {
       yAxis: (Array.isArray(option.yAxis) ? option.yAxis : [option.yAxis]).map((y: any) => ({
@@ -200,6 +211,15 @@ const InteractiveChart: React.FC<InteractiveChartProps> = ({ option, title, onRe
 
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
+  }, []);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const observer = new ResizeObserver(() => {
+      chartRef.current?.getEchartsInstance()?.resize();
+    });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
   }, []);
 
   const downloadFormats = ['png', 'jpg', 'svg', 'pdf'];

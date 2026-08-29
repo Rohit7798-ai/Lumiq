@@ -28,47 +28,47 @@ export default function DatasetPreview({ previewData }: DatasetPreviewProps) {
     if (!previewData || !previewData.columns) return null;
 
     return (
-        <div className="bg-white border border-slate-200 shadow-sm rounded-3xl overflow-hidden flex flex-col h-full theme-dark:bg-[#013e37]/15 theme-dark:border-teal-900/35">
-            <div className="p-5 border-b border-slate-200 theme-dark:border-teal-900/25 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <h3 className="text-sm font-bold text-slate-800 theme-dark:text-white flex items-center gap-2">
-                    <Database size={16} className="text-[#013e37] theme-dark:text-[#ffefb3]" />
+        <div className="bg-[#1e201d] border border-[#43483f] shadow-sm rounded-2xl overflow-hidden flex flex-col h-full">
+            <div className="p-5 border-b border-[#43483f] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <h3 className="text-sm font-semibold text-[#e3e3dd] flex items-center gap-2">
+                    <Database size={16} className="text-[#9fbf8f]" />
                     Dataset Explorer
                 </h3>
                 
                 <div className="relative w-full sm:w-64">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Search size={13} className="text-slate-400" />
+                        <Search size={13} className="text-[#8d9287]" />
                     </div>
                     <input
                         type="text"
                         placeholder="Search records..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs font-semibold rounded-xl focus:ring-[#013e37]/20 focus:border-[#013e37]/35 block pl-9 p-2.5 transition-colors theme-dark:bg-[#013e37]/25 theme-dark:text-white theme-dark:border-[#013e37]/45"
+                        className="w-full bg-[#1a1c19] border border-[#43483f] text-[#e3e3dd] placeholder-[#8d9287] text-xs font-medium rounded-full focus:outline-none focus:border-[#9fbf8f] block pl-9 p-2.5 transition-colors"
                     />
                 </div>
             </div>
 
             <div className="overflow-x-auto flex-grow custom-scrollbar">
-                <table className="min-w-full divide-y divide-slate-100 theme-dark:divide-teal-900/20">
-                    <thead className="bg-[#013e37] text-[#ffefb3] sticky top-0 z-10">
+                <table className="min-w-full divide-y divide-[#43483f]">
+                    <thead className="bg-[#1a1c19] text-[#badba9] sticky top-0 z-10">
                         <tr>
                             {previewData.columns.map((col, idx) => (
                                 <th 
                                     key={idx} 
-                                    className="px-6 py-4 text-left text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b border-teal-950/20 text-[#ffefb3]"
+                                    className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wider whitespace-nowrap border-b border-[#43483f] text-[#badba9]"
                                 >
                                     {col}
                                 </th>
                             ))}
                         </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 theme-dark:divide-teal-900/10">
+                    <tbody className="divide-y divide-[#43483f]/60">
                         {filteredData.length > 0 ? (
                             filteredData.map((row, rowIdx) => (
-                                <tr key={rowIdx} className="hover:bg-slate-50 theme-dark:hover:bg-[#013e37]/25 transition-colors">
+                                <tr key={rowIdx} className="hover:bg-[#292a27]/50 transition-colors">
                                     {previewData.columns.map((col, colIdx) => (
-                                        <td key={colIdx} className="px-6 py-3.5 whitespace-nowrap text-xs text-slate-650 theme-dark:text-slate-350 font-medium border-b border-slate-100 theme-dark:border-teal-900/10">
+                                        <td key={colIdx} className="px-6 py-3.5 whitespace-nowrap text-xs text-[#e3e3dd] font-normal border-b border-[#43483f]/40 font-mono">
                                             {String(row[col])}
                                         </td>
                                     ))}
@@ -76,7 +76,7 @@ export default function DatasetPreview({ previewData }: DatasetPreviewProps) {
                             ))
                         ) : (
                             <tr>
-                                <td colSpan={previewData.columns.length} className="px-6 py-8 text-center text-xs text-slate-400">
+                                <td colSpan={previewData.columns.length} className="px-6 py-8 text-center text-xs text-[#8d9287]">
                                     No records found matching &quot;{searchTerm}&quot;
                                 </td>
                             </tr>
@@ -85,7 +85,7 @@ export default function DatasetPreview({ previewData }: DatasetPreviewProps) {
                 </table>
             </div>
             
-            <div className="p-3 bg-slate-50 theme-dark:bg-[#013e37]/20 border-t border-slate-200 theme-dark:border-teal-900/25 text-xs text-slate-500 theme-dark:text-slate-400 font-bold text-right">
+            <div className="p-3 bg-[#1a1c19] border-t border-[#43483f] text-xs text-[#c3c8bc] font-medium text-right font-mono">
                 Showing {filteredData.length} records
             </div>
         </div>

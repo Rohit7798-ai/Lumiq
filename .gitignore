@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+backend/.pytest_cache/
 venv/
 .venv/
 .venv-codex/
@@ -12,9 +13,20 @@ uploads/*
 backend/uploads/*
 !backend/uploads/.gitkeep
 
+# Generated cleaning & test outputs
+/cleaning_output/
+backend/cleaning_output/
+test_output/
+backend/tests/test_output/
+/tests/
+testsprite_tests/
+*.log
+
 # Environment variables
 backend/.env
 .env
+*.env.local
+backend/*.env.local
 
 # Editor files
 .vscode/
@@ -24,6 +36,9 @@ backend/.env
 
 # Node files
 node_modules/
+frontend/node_modules/
 .next/
+frontend/.next/
 dist/
 build/
+

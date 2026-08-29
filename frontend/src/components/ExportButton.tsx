@@ -67,8 +67,8 @@ export default function ExportButton({
     display: 'flex' as const,
     alignItems: 'center' as const,
     gap: '6px',
-    padding: '7px 14px',
-    borderRadius: '10px',
+    padding: '7px 16px',
+    borderRadius: '9999px',
     fontSize: '0.82rem',
     fontWeight: 600 as const,
     cursor: loading !== null ? 'not-allowed' : 'pointer',
@@ -86,9 +86,9 @@ export default function ExportButton({
           title="Export as PDF"
           style={{
             ...baseBtn,
-            border: '1px solid #013e37',
-            background: loading === 'pdf' ? '#025f52' : '#013e37',
-            color: '#ffefb3',
+            border: '1px solid #9fbf8f',
+            background: loading === 'pdf' ? '#badba9' : '#9fbf8f',
+            color: '#1c3713',
             opacity: loading !== null && loading !== 'pdf' ? 0.5 : 1,
           }}
         >
@@ -103,9 +103,9 @@ export default function ExportButton({
           title="Export as Jupyter Notebook"
           style={{
             ...baseBtn,
-            border: '1px solid #025f52',
-            background: loading === 'notebook' ? '#013e37' : 'transparent',
-            color: '#025f52',
+            border: '1px solid #43483f',
+            background: loading === 'notebook' ? '#292a27' : 'transparent',
+            color: '#e3e3dd',
             opacity: loading !== null && loading !== 'notebook' ? 0.5 : 1,
           }}
         >
@@ -113,11 +113,11 @@ export default function ExportButton({
           Export Notebook
         </button>
 
-        <Download size={14} style={{ color: '#94a3b8', marginLeft: '2px' }} />
+        <Download size={14} style={{ color: '#8d9287', marginLeft: '2px' }} />
       </div>
 
       {error && (
-        <p style={{ color: '#ef4444', fontSize: '0.75rem', marginTop: '2px' }}>
+        <p style={{ color: '#ffb4ab', fontSize: '0.75rem', marginTop: '2px' }}>
           {error}
         </p>
       )}

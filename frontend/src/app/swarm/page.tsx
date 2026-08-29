@@ -241,17 +241,17 @@ export default function SwarmPage() {
             >
               <div className="text-center space-y-3">
                 <div className="flex items-center justify-center gap-2 mb-3">
-                  <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600">
+                  <div className="p-3 rounded-2xl bg-[#1e201d] border border-[#43483f] text-[#9fbf8f] shadow-sm">
                     <Brain size={32} />
                   </div>
                 </div>
-                <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 theme-dark:text-white">
+                <h1 className="font-sans text-3xl md:text-4xl font-semibold tracking-tight text-[#e3e3dd]">
                   Multi-Agent{" "}
-                  <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-400 bg-clip-text text-transparent">
+                  <span className="text-[#9fbf8f] font-semibold">
                     Data Analyst Swarm
                   </span>
                 </h1>
-                <p className="text-slate-500 theme-dark:text-slate-400 text-xs md:text-sm max-w-lg mx-auto leading-relaxed">
+                <p className="text-[#c3c8bc] text-xs md:text-sm max-w-lg mx-auto leading-relaxed">
                   Provide your dataset and query guidelines. Six specialized AI agents will parse, filter, design, critique, and construct your interactive visualization dashboards.
                 </p>
 
@@ -267,8 +267,8 @@ export default function SwarmPage() {
                   ].map((agent) => (
                     <span
                       key={agent.label}
-                      className="px-2.5 py-1 rounded-full bg-slate-100 theme-dark:bg-[#013e37]/20 border border-slate-200 theme-dark:border-teal-900/30 text-[10px]
-                                 font-semibold text-slate-600 theme-dark:text-slate-300 flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-full bg-[#1e201d] border border-[#43483f] text-xs
+                                 font-medium text-[#c3c8bc] flex items-center gap-1.5 hover:border-[#9fbf8f]/50 transition"
                     >
                       <span>{agent.emoji}</span>
                       <span>{agent.label}</span>
@@ -277,7 +277,7 @@ export default function SwarmPage() {
                 </div>
               </div>
 
-              <div className="w-full max-w-md bg-white theme-dark:bg-[#013e37]/15 p-6 rounded-3xl border border-slate-200 theme-dark:border-teal-900/25 shadow-md">
+              <div className="w-full max-w-md">
                 <FileUpload onUploadSuccess={(fn: string) => handleUploadSuccess(fn)} />
               </div>
             </motion.div>
@@ -293,20 +293,20 @@ export default function SwarmPage() {
               className="flex flex-col items-center justify-center min-h-[60vh] gap-8 py-6 max-w-3xl mx-auto"
             >
               <div className="text-center space-y-3">
-                <div className="flex items-center justify-center gap-2 text-emerald-600 font-bold text-xs uppercase tracking-widest bg-emerald-50 theme-dark:bg-[#013e37]/25 px-3 py-1.5 rounded-full border border-emerald-100 theme-dark:border-teal-900/30">
+                <div className="flex items-center justify-center gap-2 text-[#9fbf8f] font-medium text-xs uppercase tracking-wider bg-[#1e201d] px-3.5 py-1.5 rounded-full border border-[#43483f]">
                   <Database size={13} />
                   <span>Dataset Loaded: {filename}</span>
                 </div>
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-slate-800 theme-dark:text-white">
+                <h2 className="font-sans text-2xl md:text-3xl font-semibold text-[#e3e3dd]">
                   Describe Your Analysis Goal
                 </h2>
-                <p className="text-slate-500 theme-dark:text-slate-400 text-xs max-w-md mx-auto leading-relaxed">
+                <p className="text-[#c3c8bc] text-xs max-w-md mx-auto leading-relaxed">
                   Outline what trends, aggregations, or dashboards you need. The multi-agent swarm will collaborate to write the code and render ECharts.
                 </p>
               </div>
 
               {/* Query input */}
-              <div className="w-full space-y-5 bg-white border border-slate-200 shadow-sm p-6 rounded-3xl theme-dark:bg-[#013e37]/15 theme-dark:border-teal-900/30">
+              <div className="w-full space-y-5 bg-[#1e201d] border border-[#43483f] shadow-sm p-6 rounded-2xl">
                 <div className="relative">
                   <textarea
                     value={query}
@@ -319,12 +319,12 @@ export default function SwarmPage() {
                     }}
                     placeholder="e.g., Show me sales trends, key KPIs, and identify top-performing categories with a forecast..."
                     rows={3}
-                    className="w-full p-4 pr-12 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#013e37]/20 transition resize-none theme-dark:bg-[#013e37]/25 theme-dark:text-white theme-dark:border-[#013e37]/45"
+                    className="w-full p-4 pr-12 rounded-xl bg-[#1a1c19] border border-[#43483f] text-xs text-[#e3e3dd] placeholder-[#8d9287] focus:outline-none focus:border-[#9fbf8f] transition resize-none"
                   />
                   <button
                     onClick={handleSubmitQuery}
                     disabled={!query.trim()}
-                    className="absolute right-3 bottom-3.5 p-2 rounded-xl bg-[#013e37] hover:bg-[#012622] text-[#ffefb3] disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer group shadow"
+                    className="absolute right-3 bottom-3.5 p-2 rounded-xl bg-[#9fbf8f] hover:bg-[#badba9] text-[#1c3713] disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer group shadow"
                   >
                     <Zap size={14} className="group-hover:scale-110 transition-transform" />
                   </button>
@@ -332,7 +332,7 @@ export default function SwarmPage() {
 
                 {/* Suggested queries */}
                 <div className="space-y-2">
-                  <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">
+                  <span className="text-[10px] font-bold text-[#8d9287] uppercase tracking-wider block">
                     Suggested Analysis Prompts
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -340,9 +340,9 @@ export default function SwarmPage() {
                       <button
                         key={sq}
                         onClick={() => setQuery(sq)}
-                        className="text-left p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-slate-100 hover:border-slate-300 transition text-xs text-slate-600 hover:text-slate-900 cursor-pointer flex items-start gap-2 group theme-dark:bg-[#013e37]/10 theme-dark:border-teal-900/35 theme-dark:text-slate-350 theme-dark:hover:text-white"
+                        className="text-left p-3 rounded-xl bg-[#1a1c19] border border-[#43483f] hover:border-[#9fbf8f]/60 hover:bg-[#292a27]/50 transition text-xs text-[#c3c8bc] hover:text-[#e3e3dd] cursor-pointer flex items-start gap-2 group"
                       >
-                        <BarChart3 size={13} className="text-indigo-500 shrink-0 mt-0.5 group-hover:scale-115 transition-transform" />
+                        <BarChart3 size={13} className="text-[#9fbf8f] shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                         <span>{sq}</span>
                       </button>
                     ))}
@@ -350,7 +350,7 @@ export default function SwarmPage() {
                 </div>
 
                 {error && (
-                  <div className="text-xs text-red-500 bg-red-50 border border-red-200 p-3.5 rounded-xl text-center">
+                  <div className="text-xs text-[#ffb4ab] bg-[#93000a]/20 border border-[#ffb4ab]/30 p-3.5 rounded-xl text-center">
                     {error}
                   </div>
                 )}
@@ -369,16 +369,16 @@ export default function SwarmPage() {
             >
               <div className="text-center space-y-2">
                 <div className="flex items-center justify-center gap-2">
-                  <Loader2 size={16} className="text-[#013e37] theme-dark:text-[#ffefb3] animate-spin" />
-                  <h2 className="font-display text-lg font-bold text-slate-800 theme-dark:text-white">Swarm Collaborating</h2>
+                  <Loader2 size={16} className="text-[#9fbf8f] animate-spin" />
+                  <h2 className="font-sans text-lg font-semibold text-[#e3e3dd]">Swarm Collaborating</h2>
                 </div>
-                <p className="text-xs text-slate-400 max-w-md mx-auto italic truncate">
+                <p className="text-xs text-[#c3c8bc] max-w-md mx-auto italic truncate">
                   &ldquo;{query}&rdquo;
                 </p>
               </div>
 
               {/* Agent Progress */}
-              <div className="w-full bg-white border border-slate-200 shadow-sm p-6 rounded-3xl theme-dark:bg-[#013e37]/15 theme-dark:border-teal-900/35">
+              <div className="w-full bg-[#1e201d] border border-[#43483f] shadow-sm p-6 rounded-2xl">
                 <SwarmAgentProgress
                   messages={wsMessages}
                   progress={progress}
@@ -388,12 +388,12 @@ export default function SwarmPage() {
 
               {/* Error Display */}
               {error && (
-                <div className="text-xs text-red-500 bg-red-50 border border-red-200 p-4 rounded-xl text-center max-w-lg">
+                <div className="text-xs text-[#ffb4ab] bg-[#93000a]/20 border border-[#ffb4ab]/30 p-4 rounded-xl text-center max-w-lg">
                   <p className="font-bold mb-1">Pipeline Error</p>
                   <p>{error}</p>
                   <button
                     onClick={handleBackToQuery}
-                    className="mt-3 px-4 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 transition cursor-pointer text-[10px] font-bold border border-red-200"
+                    className="mt-3 px-4 py-1.5 rounded-lg bg-[#93000a]/40 hover:bg-[#93000a]/60 text-[#ffb4ab] transition cursor-pointer text-[10px] font-bold border border-[#ffb4ab]/30"
                   >
                     Try Again
                   </button>
@@ -404,7 +404,7 @@ export default function SwarmPage() {
               {pipelineStatus !== "failed" && (
                 <button
                   onClick={handleBackToQuery}
-                  className="text-xs text-slate-400 hover:text-slate-600 transition flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-[#8d9287] hover:text-[#e3e3dd] transition flex items-center gap-1 cursor-pointer"
                 >
                   <ArrowLeft size={12} />
                   Cancel process
@@ -425,7 +425,7 @@ export default function SwarmPage() {
               <div className="flex justify-between items-center pb-2">
                 <button
                   onClick={handleBackToQuery}
-                  className="flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-800 transition py-1.5 px-3 rounded-lg hover:bg-slate-100 theme-dark:text-slate-400 theme-dark:hover:bg-[#013e37]/20"
+                  className="flex items-center gap-1.5 text-xs font-medium text-[#c3c8bc] hover:text-[#e3e3dd] transition py-1.5 px-3 rounded-lg bg-[#1e201d] border border-[#43483f] hover:border-[#9fbf8f]/50"
                 >
                   <ArrowLeft size={13} />
                   New Swarm Query

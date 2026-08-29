@@ -80,15 +80,15 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
   return (
     <div className="w-full">
       {/* Progress bar */}
-      <div className="relative h-2 bg-zinc-150 theme-dark:bg-zinc-800 rounded-full overflow-hidden mb-6">
+      <div className="relative h-2 bg-[#1a1c19] border border-[#43483f] rounded-full overflow-hidden mb-6">
         <motion.div
           className="absolute inset-y-0 left-0 rounded-full"
           style={{
             backgroundColor: status === "failed"
-              ? "#ef4444"
+              ? "#ffb4ab"
               : status === "running"
-              ? "#2563eb" // Signature accent for running
-              : "#18181b", // Monochrome generic completed fill
+              ? "#9fbf8f"
+              : "#badba9",
           }}
           initial={{ width: "0%" }}
           animate={{ width: `${progress}%` }}
@@ -111,14 +111,14 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.05 }}
-            className={`relative p-3 rounded-lg border transition-all duration-205 ${
+            className={`relative p-3 rounded-xl border transition-all duration-200 ${
               step.status === "running"
-                ? "bg-blue-50/50 border-blue-500/30 theme-dark:bg-blue-950/10 theme-dark:border-blue-900/30"
+                ? "bg-[#1e201d] border-[#9fbf8f]"
                 : step.status === "done"
-                ? "bg-zinc-50/50 border-zinc-200 theme-dark:bg-zinc-900/50 theme-dark:border-zinc-800"
+                ? "bg-[#1a1c19] border-[#43483f]"
                 : step.status === "error"
-                ? "bg-red-50/50 border-red-500/20 theme-dark:bg-red-950/10 theme-dark:border-red-900/30"
-                : "bg-white border-zinc-200 theme-dark:bg-[#141416] theme-dark:border-zinc-850"
+                ? "bg-[#93000a]/20 border-[#ffb4ab]/30"
+                : "bg-[#121411] border-[#43483f]/60"
             }`}
           >
             {/* Agent avatar & name */}
@@ -126,7 +126,7 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
               <span className="text-base" role="img" aria-label={step.name}>
                 {step.emoji}
               </span>
-              <span className="text-[10px] font-bold text-zinc-700 theme-dark:text-zinc-300 uppercase tracking-wider truncate">
+              <span className="text-[10px] font-bold text-[#e3e3dd] uppercase tracking-wider truncate">
                 {step.name}
               </span>
             </div>
@@ -135,18 +135,18 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
             <div className="flex items-center gap-1.5">
               {step.status === "running" ? (
                 <motion.div
-                  className="w-1.5 h-1.5 rounded-full bg-blue-600 theme-dark:bg-blue-400"
+                  className="w-1.5 h-1.5 rounded-full bg-[#9fbf8f]"
                   animate={{ scale: [1, 1.3, 1], opacity: [1, 0.6, 1] }}
                   transition={{ duration: 1, repeat: Infinity }}
                 />
               ) : step.status === "done" ? (
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#badba9]" />
               ) : step.status === "error" ? (
-                <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#ffb4ab]" />
               ) : (
-                <div className="w-1.5 h-1.5 rounded-full bg-zinc-300 theme-dark:bg-zinc-700" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#8d9287]" />
               )}
-              <span className="text-[10px] text-zinc-500 theme-dark:text-zinc-500 truncate">
+              <span className="text-[10px] text-[#c3c8bc] truncate">
                 {step.status === "pending" ? "Pending" : step.message.slice(0, 40)}
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
                   {[0, 1, 2].map((i) => (
                     <motion.div
                       key={i}
-                      className="w-1 h-1 rounded-full bg-blue-600 theme-dark:bg-blue-400"
+                      className="w-1 h-1 rounded-full bg-[#9fbf8f]"
                       animate={{ y: [0, -4, 0] }}
                       transition={{ duration: 0.6, repeat: Infinity, delay: i * 0.15 }}
                     />
@@ -181,9 +181,9 @@ export default function SwarmAgentProgress({ messages, progress, status }: Swarm
           key={messages[messages.length - 1].message}
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-4 text-xs text-zinc-650 theme-dark:text-zinc-400 flex items-center gap-2"
+          className="mt-4 text-xs text-[#c3c8bc] flex items-center gap-2"
         >
-          <div className="w-1.5 h-1.5 rounded-full bg-blue-600 theme-dark:bg-blue-400 animate-pulse" />
+          <div className="w-1.5 h-1.5 rounded-full bg-[#9fbf8f] animate-pulse" />
           {messages[messages.length - 1].message}
         </motion.div>
       )}

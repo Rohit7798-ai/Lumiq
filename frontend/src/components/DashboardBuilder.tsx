@@ -27,7 +27,12 @@ import {
   MessageSquare,
   Send,
   X,
-  RefreshCw
+  RefreshCw,
+  Terminal,
+  Copy,
+  Check,
+  Edit3,
+  Code
 } from "lucide-react";
 import html2canvas from "html2canvas-pro";
 import { jsPDF } from "jspdf";
@@ -1074,13 +1079,13 @@ export default function DashboardBuilder({ filename, previewData }: DashboardBui
       {/* Floating Chat Assistant Button */}
       <button
         onClick={() => setIsChatOpen(true)}
-        className="fixed bottom-6 right-6 z-40 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center border border-blue-400/20 group cursor-pointer"
+        className="fixed bottom-6 right-6 z-40 bg-[#9fbf8f] hover:bg-[#badba9] text-[#1c3713] p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center border border-[#badba9]/30 group cursor-pointer"
         title="Open Dashboard Chat AI"
       >
-        <MessageSquare size={24} className="group-hover:rotate-12 transition-transform duration-300" />
+        <MessageSquare size={24} className="group-hover:rotate-12 transition-transform duration-300 text-[#1c3713]" />
         <span className="absolute -top-1 -right-1 flex h-3 w-3">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#9fbf8f] opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-[#9fbf8f]"></span>
         </span>
       </button>
 
@@ -1090,28 +1095,24 @@ export default function DashboardBuilder({ filename, previewData }: DashboardBui
           isChatOpen ? "translate-x-0" : "translate-x-full"
         } ${
           isDarkMode
-            ? "glass-panel bg-black/90 border-white/10 text-white"
-            : "bg-white/95 border-slate-200 text-slate-800"
+            ? "glass-panel bg-[#121411]/95 border-[#43483f] text-[#e3e3dd]"
+            : "bg-[#1e201d]/95 border-[#43483f] text-[#e3e3dd]"
         }`}
       >
         {/* Header */}
-        <div className={`p-4 border-b flex items-center justify-between ${isDarkMode ? "border-white/10 bg-white/5" : "border-slate-100 bg-slate-50/50"}`}>
+        <div className="p-4 border-b flex items-center justify-between border-[#43483f] bg-[#1a1c19]">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-blue-500/10 text-blue-500">
+            <div className="p-1.5 rounded-full bg-[#292a27] text-[#9fbf8f] border border-[#43483f]">
               <Sparkles size={16} />
             </div>
             <div>
-              <h3 className="text-sm font-bold tracking-tight">Dashboard Chat AI</h3>
-              <p className="text-[10px] text-gray-400">Contextual answers & live actions</p>
+              <h3 className="text-sm font-bold tracking-tight text-[#e3e3dd]">Dashboard Chat AI</h3>
+              <p className="text-[10px] text-[#c3c8bc]">Contextual answers & live actions</p>
             </div>
           </div>
           <button
             onClick={() => setIsChatOpen(false)}
-            className={`p-1.5 rounded-xl border transition-all cursor-pointer ${
-              isDarkMode
-                ? "bg-white/5 border-white/10 text-gray-400 hover:text-white hover:bg-white/10"
-                : "bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-800 hover:bg-slate-200"
-            }`}
+            className="p-1.5 rounded-full border border-[#43483f] transition-all cursor-pointer bg-[#292a27] text-[#c3c8bc] hover:text-[#e3e3dd] hover:bg-[#343531]"
           >
             <X size={16} />
           </button>
@@ -1124,12 +1125,12 @@ export default function DashboardBuilder({ filename, previewData }: DashboardBui
         >
           {chatMessages.length === 0 && (
             <div className="flex flex-col items-center justify-center h-full text-center p-6 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-blue-500/5 flex items-center justify-center border border-blue-500/10">
-                <Sparkles className="text-blue-500 animate-pulse" size={28} />
+              <div className="w-16 h-16 rounded-full bg-[#292a27] flex items-center justify-center border border-[#43483f]">
+                <Sparkles className="text-[#9fbf8f] animate-pulse" size={28} />
               </div>
               <div className="space-y-1">
-                <h4 className="text-sm font-semibold text-gray-300">Ask your Dashboard Assistant</h4>
-                <p className="text-xs text-gray-500 max-w-[280px]">
+                <h4 className="text-sm font-semibold text-[#e3e3dd]">Ask your Dashboard Assistant</h4>
+                <p className="text-xs text-[#c3c8bc] max-w-[280px]">
                   Query statistics, perform comparisons, or ask me to change filters for you.
                 </p>
               </div>
@@ -1159,161 +1160,12 @@ export default function DashboardBuilder({ filename, previewData }: DashboardBui
           )}
 
           {chatMessages.map((msg, idx) => (
-            <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"} animate-in fade-in duration-205`}>
-              <div className={`max-w-[85%] rounded-2xl p-4 shadow-sm flex flex-col gap-2 ${
-                msg.role === "user" 
-                  ? "bg-white text-black font-semibold rounded-tr-none" 
-                  : isDarkMode 
-                    ? "glass-panel text-white border border-white/10 rounded-tl-none" 
-                    : "bg-slate-100 border border-slate-200 text-slate-800 rounded-bl-none"
-              }`}>
-                
-                {/* Code Execution Panel */}
-                {msg.role === "assistant" && msg.code && (
-                  <details className="group/code overflow-hidden rounded-lg">
-                    <summary className={`list-none flex items-center justify-between text-[10px] font-mono cursor-pointer select-none p-1.5 rounded ${
-                      isDarkMode ? "bg-gray-950 text-green-400" : "bg-white text-green-600 border border-slate-200"
-                    }`}>
-                      <span className="flex items-center gap-1.5">
-                        ⚙️ View Pandas Query Code
-                      </span>
-                      <span className="transition-transform group-open/code:rotate-180">
-                        ▼
-                      </span>
-                    </summary>
-                    <pre className="mt-1 bg-gray-950 p-2.5 rounded text-[11px] text-emerald-400 font-mono overflow-x-auto max-h-40 overflow-y-auto border border-gray-850">
-                      {msg.code}
-                    </pre>
-                  </details>
-                )}
-
-                {/* Content rendering */}
-                <div className="text-xs leading-relaxed space-y-2">
-                  {typeof msg.content === 'object' && msg.content !== null ? (
-                    <>
-                      {/* Narrative Insight */}
-                      {msg.content.narrative && (
-                        <div className={`p-3 rounded-xl border flex items-start gap-2 ${
-                          isDarkMode 
-                            ? "bg-blue-950/20 border-blue-900/40 text-blue-200" 
-                            : "bg-blue-50 border-blue-100 text-blue-800"
-                        }`}>
-                          <span className="mt-0.5 text-sm shrink-0">💡</span>
-                          <span className="font-medium leading-relaxed">{msg.content.narrative}</span>
-                        </div>
-                      )}
-
-                      {/* Filter Action Feedback */}
-                      {msg.content.action && (
-                        <div className={`p-2.5 rounded-lg border text-[11px] font-medium flex items-center gap-2 bg-emerald-500/5 border-emerald-500/20 text-emerald-450`}>
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-450 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                          </span>
-                          <span>Applied live dashboard filters!</span>
-                        </div>
-                      )}
-
-                      {/* Chart rendering */}
-                      {msg.content.type === 'plotly_chart' && msg.content.html && (
-                        <div className="mt-2 w-full bg-gray-950/40 rounded-xl border border-gray-800 overflow-hidden shadow-inner">
-                          <iframe 
-                            srcDoc={msg.content.html} 
-                            className="w-full h-[320px] border-0 rounded-lg bg-gray-900"
-                            sandbox="allow-scripts allow-same-origin"
-                            title="Assistant Interactive Chart"
-                          />
-                        </div>
-                      )}
-
-                      {msg.content.type === 'chart' && msg.content.option && (
-                        <div className="mt-2 w-full bg-gray-950/40 rounded-xl border border-gray-800 p-2 overflow-hidden shadow-inner min-h-[300px]">
-                          <InteractiveChart option={msg.content.option} title={msg.content.title || "Calculated Chart"} />
-                        </div>
-                      )}
-
-                      {msg.content.type === 'image_chart' && msg.content.image && (
-                        <div className="mt-2 w-full flex flex-col items-center gap-2 bg-gray-900/60 p-2 rounded-xl border border-gray-800">
-                          <img 
-                            src={`data:image/png;base64,${msg.content.image}`} 
-                            alt="Calculated Plot" 
-                            className="max-w-full h-auto rounded-lg shadow-sm"
-                          />
-                        </div>
-                      )}
-
-                      {/* Table rendering */}
-                      {msg.content.type === 'table' && Array.isArray(msg.content.data) && msg.content.data.length > 0 && (
-                        <div className="mt-2 overflow-x-auto max-h-60 overflow-y-auto rounded-xl border border-gray-800">
-                          <table className="text-[10px] w-full border-collapse">
-                            <thead className={`sticky top-0 ${isDarkMode ? "bg-gray-800" : "bg-slate-200"}`}>
-                              <tr>
-                                {Object.keys(msg.content.data[0]).map((col) => (
-                                  <th key={col} className="px-2.5 py-1.5 text-left text-gray-400 font-bold border-b border-gray-800 whitespace-nowrap">
-                                    {col}
-                                  </th>
-                                ))}
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {msg.content.data.map((row: any, i: number) => (
-                                <tr key={i} className={i % 2 === 0 ? isDarkMode ? 'bg-gray-900/30' : 'bg-slate-50/50' : ''}>
-                                  {Object.values(row).map((val: any, j: number) => (
-                                    <td key={j} className="px-2.5 py-1 text-gray-300 border-b border-gray-800/40 whitespace-nowrap">
-                                      {val === null || val === undefined ? <span className="text-gray-500 italic">null</span> : String(val)}
-                                    </td>
-                                  ))}
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      )}
-
-                      {/* Raw scalar fallback */}
-                      {msg.content.type === 'text' && msg.content.data !== undefined && msg.content.data !== null && (
-                        <p className="font-semibold text-gray-100">{String(msg.content.data)}</p>
-                      )}
-                    </>
-                  ) : (
-                    <p>{msg.content}</p>
-                  )}
-                </div>
-
-                {/* Performance timing info */}
-                {msg.elapsed !== undefined && (
-                  <div className="flex items-center gap-2.5 text-[9px] text-gray-500 font-mono mt-1 border-t border-gray-800/35 pt-1.5">
-                    <span>⚡ {msg.elapsed}s</span>
-                    {msg.attempts && msg.attempts > 1 && (
-                      <span className="text-amber-500">🔄 {msg.attempts} attempts</span>
-                    )}
-                  </div>
-                )}
-
-                {/* Suggested follow-up questions */}
-                {msg.role === "assistant" && msg.content?.suggested_questions && (
-                  <div className="mt-3 space-y-1.5 border-t border-gray-800 pt-3">
-                    <p className="text-[9px] uppercase tracking-wider font-bold text-gray-500">Suggested Follow-ups:</p>
-                    <div className="flex flex-col gap-1.5">
-                      {msg.content.suggested_questions.map((q: string, qidx: number) => (
-                        <button
-                          key={qidx}
-                          onClick={() => handleSendChatMessage(q)}
-                          className={`w-full text-left px-3 py-1.5 rounded-xl border text-[11px] font-medium transition-all hover:bg-blue-600/10 hover:text-blue-400 cursor-pointer ${
-                            isDarkMode
-                              ? "bg-gray-950/40 border-gray-800 hover:border-blue-500/30 text-gray-300"
-                              : "bg-white border-slate-200 hover:border-blue-500/30 text-slate-700"
-                          }`}
-                        >
-                          ❓ &nbsp; {q}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-              </div>
-            </div>
+            <DashboardChatMessageItem
+              key={idx}
+              msg={msg}
+              isDarkMode={isDarkMode}
+              onSendFollowUp={handleSendChatMessage}
+            />
           ))}
 
           {/* Streaming Loader / Generator Preview */}
@@ -1333,13 +1185,6 @@ export default function DashboardBuilder({ filename, previewData }: DashboardBui
                     {chatStreamPhase === "retrying" && `🔄 ${chatRetryMsg || "Self-healing error..."}`}
                   </span>
                 </div>
-
-                {chatStreamPhase === "generating" && chatStreamCode && (
-                  <pre className="bg-gray-950 p-2 rounded text-[10px] text-green-400 font-mono overflow-x-auto max-h-32 overflow-y-auto">
-                    {chatStreamCode}
-                    <span className="animate-pulse">▊</span>
-                  </pre>
-                )}
               </div>
             </div>
           )}
@@ -1378,6 +1223,244 @@ export default function DashboardBuilder({ filename, previewData }: DashboardBui
         </div>
       </div>
 
+    </div>
+  );
+}
+
+interface DashboardChatMessageItemProps {
+  msg: any;
+  isDarkMode: boolean;
+  onSendFollowUp: (q: string) => void;
+}
+
+function DashboardChatMessageItem({ msg, isDarkMode, onSendFollowUp }: DashboardChatMessageItemProps) {
+  const [showCode, setShowCode] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [codeContent, setCodeContent] = useState<string>(msg.code || "");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setCodeContent(msg.code || "");
+  }, [msg.code]);
+
+  const handleCopyCode = async () => {
+    if (!codeContent) return;
+    try {
+      await navigator.clipboard.writeText(codeContent);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // fallback
+    }
+  };
+
+  return (
+    <div className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"} animate-in fade-in duration-205`}>
+      <div className={`max-w-[85%] rounded-2xl p-4 shadow-sm flex flex-col gap-2 ${
+        msg.role === "user" 
+          ? "bg-white text-black font-semibold rounded-tr-none" 
+          : isDarkMode 
+            ? "glass-panel text-white border border-white/10 rounded-tl-none" 
+            : "bg-slate-100 border border-slate-200 text-slate-800 rounded-bl-none"
+      }`}>
+        
+        {/* Assistant Header with Show Code Toggle */}
+        {msg.role === "assistant" && msg.code && (
+          <div className="flex items-center justify-between pb-2 mb-1 border-b border-white/10">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 font-mono flex items-center gap-1">
+              <span>📊</span>
+              <span>Results</span>
+            </span>
+            <button
+              onClick={() => setShowCode(!showCode)}
+              className={`flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-[10px] font-semibold transition-all cursor-pointer border ${
+                showCode
+                  ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40 shadow-sm"
+                  : isDarkMode
+                    ? "bg-gray-950 text-gray-400 border-gray-800 hover:text-white"
+                    : "bg-white text-slate-600 border-slate-200 hover:text-black"
+              }`}
+              title={showCode ? "Hide Python Code" : "Show Generated Code"}
+            >
+              <Terminal size={11} className={showCode ? "text-emerald-400" : ""} />
+              <span>{showCode ? "Hide Code" : "Show Code"}</span>
+            </button>
+          </div>
+        )}
+
+        {/* Code Panel (only when Show Code is ON) */}
+        {msg.role === "assistant" && msg.code && showCode && (
+          <div className="bg-gray-950 border border-gray-800 rounded-xl overflow-hidden shadow-inner mb-2">
+            <div className="flex items-center justify-between px-3 py-1.5 bg-gray-900 border-b border-gray-800 text-[10px]">
+              <span className="font-mono text-emerald-400 font-bold flex items-center gap-1">
+                <Terminal size={11} />
+                Python Script
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => setIsEditing(!isEditing)}
+                  className="flex items-center gap-1 px-2 py-0.5 rounded bg-gray-800 text-gray-300 hover:text-white border border-gray-700 transition cursor-pointer"
+                >
+                  {isEditing ? <Eye size={10} /> : <Edit3 size={10} />}
+                  <span>{isEditing ? "View" : "Edit"}</span>
+                </button>
+                <button
+                  onClick={handleCopyCode}
+                  className="flex items-center gap-1 px-2 py-0.5 rounded bg-gray-800 text-gray-300 hover:text-white border border-gray-700 transition cursor-pointer"
+                >
+                  {copied ? <Check size={10} className="text-emerald-400" /> : <Copy size={10} />}
+                  <span>{copied ? "Copied" : "Copy"}</span>
+                </button>
+              </div>
+            </div>
+            {isEditing ? (
+              <textarea
+                value={codeContent}
+                onChange={(e) => setCodeContent(e.target.value)}
+                rows={Math.min(12, Math.max(4, codeContent.split('\n').length + 1))}
+                className="w-full bg-gray-950 text-emerald-400 font-mono text-[11px] p-2.5 focus:outline-none resize-y"
+                spellCheck={false}
+              />
+            ) : (
+              <pre className="p-2.5 text-[11px] text-emerald-400 font-mono overflow-x-auto max-h-48 overflow-y-auto whitespace-pre select-text">
+                {codeContent}
+              </pre>
+            )}
+          </div>
+        )}
+
+        {/* Content rendering */}
+        <div className="text-xs leading-relaxed space-y-2">
+          {typeof msg.content === 'object' && msg.content !== null ? (
+            <>
+              {/* Narrative Insight */}
+              {msg.content.narrative && (
+                <div className={`p-3 rounded-xl border flex items-start gap-2 ${
+                  isDarkMode 
+                    ? "bg-blue-950/20 border-blue-900/40 text-blue-200" 
+                    : "bg-blue-50 border-blue-100 text-blue-800"
+                }`}>
+                  <span className="mt-0.5 text-sm shrink-0">💡</span>
+                  <span className="font-medium leading-relaxed">{msg.content.narrative}</span>
+                </div>
+              )}
+
+              {/* Filter Action Feedback */}
+              {msg.content.action && (
+                <div className={`p-2.5 rounded-lg border text-[11px] font-medium flex items-center gap-2 bg-emerald-500/5 border-emerald-500/20 text-emerald-450`}>
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-450 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span>Applied live dashboard filters!</span>
+                </div>
+              )}
+
+              {/* Chart rendering */}
+              {msg.content.type === 'plotly_chart' && msg.content.html && (
+                <div className="mt-2 w-full bg-gray-950/40 rounded-xl border border-gray-800 overflow-hidden shadow-inner">
+                  <iframe 
+                    srcDoc={msg.content.html} 
+                    className="w-full h-[320px] border-0 rounded-lg bg-gray-900"
+                    sandbox="allow-scripts allow-same-origin"
+                    title="Assistant Interactive Chart"
+                  />
+                </div>
+              )}
+
+              {msg.content.type === 'chart' && msg.content.option && (
+                <div className="mt-2 w-full bg-gray-950/40 rounded-xl border border-gray-800 p-2 overflow-hidden shadow-inner min-h-[300px]">
+                  <InteractiveChart option={msg.content.option} title={msg.content.title || "Calculated Chart"} />
+                </div>
+              )}
+
+              {msg.content.type === 'image_chart' && msg.content.image && (
+                <div className="mt-2 w-full flex flex-col items-center gap-2 bg-gray-900/60 p-2 rounded-xl border border-gray-800">
+                  <img 
+                    src={`data:image/png;base64,${msg.content.image}`} 
+                    alt="Calculated Plot" 
+                    className="max-w-full h-auto rounded-lg shadow-sm"
+                  />
+                </div>
+              )}
+
+              {/* Table rendering */}
+              {msg.content.type === 'table' && Array.isArray(msg.content.data) && msg.content.data.length > 0 && (
+                <div className="mt-2 overflow-x-auto max-h-60 overflow-y-auto rounded-xl border border-gray-800">
+                  <table className="text-[10px] w-full border-collapse">
+                    <thead className={`sticky top-0 ${isDarkMode ? "bg-gray-800" : "bg-slate-200"}`}>
+                      <tr>
+                        {Object.keys(msg.content.data[0]).map((col) => (
+                          <th key={col} className="px-2.5 py-1.5 text-left text-gray-400 font-bold border-b border-gray-800 whitespace-nowrap">
+                            {col}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {msg.content.data.map((row: any, i: number) => (
+                        <tr key={i} className={i % 2 === 0 ? isDarkMode ? 'bg-gray-900/30' : 'bg-slate-50/50' : ''}>
+                          {Object.values(row).map((val: any, j: number) => (
+                            <td key={j} className="px-2.5 py-1 text-gray-300 border-b border-gray-800/40 whitespace-nowrap">
+                              {val === null || val === undefined ? <span className="text-gray-500 italic">null</span> : String(val)}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {/* Raw scalar/text fallback */}
+              {(msg.content.type === 'text' || msg.content.type === 'scalar') && msg.content.data !== undefined && msg.content.data !== null && (
+                typeof msg.content.data === 'string' || typeof msg.content.data === 'number' || typeof msg.content.data === 'boolean' ? (
+                  <p className="font-semibold text-gray-100">{String(msg.content.data)}</p>
+                ) : (
+                  <pre className="text-xs font-mono p-2 rounded bg-gray-900 border border-gray-800 text-emerald-400 overflow-x-auto">
+                    {JSON.stringify(msg.content.data, null, 2)}
+                  </pre>
+                )
+              )}
+            </>
+          ) : (
+            <p>{msg.content}</p>
+          )}
+        </div>
+
+        {/* Performance timing info */}
+        {msg.elapsed !== undefined && (
+          <div className="flex items-center gap-2.5 text-[9px] text-gray-500 font-mono mt-1 border-t border-gray-800/35 pt-1.5">
+            <span>⚡ {msg.elapsed}s</span>
+            {msg.attempts && msg.attempts > 1 && (
+              <span className="text-amber-500">🔄 {msg.attempts} attempts</span>
+            )}
+          </div>
+        )}
+
+        {/* Suggested follow-up questions */}
+        {msg.role === "assistant" && msg.content?.suggested_questions && (
+          <div className="mt-3 space-y-1.5 border-t border-gray-800 pt-3">
+            <p className="text-[9px] uppercase tracking-wider font-bold text-gray-500">Suggested Follow-ups:</p>
+            <div className="flex flex-col gap-1.5">
+              {msg.content.suggested_questions.map((q: string, qidx: number) => (
+                <button
+                  key={qidx}
+                  onClick={() => onSendFollowUp(q)}
+                  className={`w-full text-left px-3 py-1.5 rounded-xl border text-[11px] font-medium transition-all hover:bg-blue-600/10 hover:text-blue-400 cursor-pointer ${
+                    isDarkMode
+                      ? "bg-gray-950/40 border-gray-800 hover:border-blue-500/30 text-gray-300"
+                      : "bg-white border-slate-200 hover:border-blue-500/30 text-slate-700"
+                  }`}
+                >
+                  ❓ &nbsp; {q}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </div>
     </div>
   );
 }

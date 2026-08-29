@@ -1,0 +1,1996 @@
+name,age,salary,join_date,city,email,phone,is_subscribed,referral_notes
+Emily Smyth,28.0," $159,000 ",2020-10-14,New York  ,emily.smyth4@example.com,+1 (908) 386-3794,y,campaign_a
+Bob Johnson,44.0,122000,2020-12-15,SAN-FRANCISCO,bob.johnson49@example.com,9593103413,false,
+Charlie Williams,26.0," $66,000 ",Mar 15 2021, Boston ,charlie.williams35@example.com,8350305641,false,
+Emma Miller,57.0," $140,000 ",10/13/2023,BOSTON,EMMA.MILLER29@EXAMPLE.COM,101-226-9166,True,promo_2024
+Emily Hall,63.0,$82000 ,08/01/2021,New York  ,emily.hall65@example.com,1489325288,no,campaign_a
+Alice Smith,26.0,"113,000",16/11/2021,San Francisco,alice.smith34@example.com,+1 (383) 465-7871,yes,
+Alice Taylor,36.0,49000,09/08/2020,San Francisco,alice.taylor86@example.com,9973763116,yes,promo_2024
+John Miller,34.0,"102,000",Mar 09 2023, Boston ,john.miller32@example.com  ,108-013-2677,1,
+David Brown,68.0,$116000 ,10/04/2021,DENVER,david.brown8@example.com,+1 (500) 978-8208,False,
+Jessica Williams,59.0,"$124,000",11/19/2023,Austin,jessica.williams34@example.com,346-247-5107,True,
+Bob Johnson,32.0,114000,2024-11-17,Chicago,bob.johnson86@example.com,1241182449,true,
+Bob Smith,22.0,61000,2021/12/15,New York  ,not_an_email,2805982620,yes,friend_ref
+Emily Williams,48.0,"140,000",26/03/2021,Boston,emily@,6342160733,n,
+Emily Williams,39.0,$110000 ,2024-06-01, Austin ,emily.williams34@example.com,401-965-5698,yes,promo_2024
+Michael Wilson,64.0,124000,12/10/2020,boston,michael.wilson86@example.com,4823662994,n,
+Sarah Taylor,35.0,"146,000",05/17/2020, Boston ,sarah.taylor12@example.com,4332003791,N,partner
+David Williams,28.0,"73,000",02/08/2024,San Francisco,david.williams16@example.com,8895798687,true,campaign_a
+James Wilson,40.0,87000,05/02/2024,austin,james.wilson30@example.com,3166587603,N,
+James Taylor,-10.0,$94000 ,24/12/2024,AUSTIN,james.taylor63@example.com,0656272980,no,friend_ref
+Jessica Davis,51.0,$142000 ,2022-07-09,San Francisco,missingdot@domain,+1 (053) 100-3309,Y,
+Alice Davis,60.0,"$50,000,000",2021-05-04, Boston ,outlier_20@example.com,5551234567,True,
+Charlie Smyth,53.0,$91000 ,07/06/2021, Seattle ,charlie.smyth79@example.com,7769453147,1,
+Emma Jones,43.0,121000,17/01/2024,san francisco,emma.jones11@example.com,8377701436,0,
+Charlie Miller,41.0,"60,000",24/02/2022, Boston ,charlie.miller25@example.com,989-413-4352,yes,campaign_a
+Robert Johnson,,$106000 ,03/02/2022,BOSTON,ROBERT.JOHNSON62@EXAMPLE.COM,1902294131,False,
+Michael Miller,49.0,"$124,000",04/12/2024,AUSTIN,michael.miller81@example.com,+1 (232) 812-0679,true,partner
+Jon Clark,64.0,$70000 ,08/09/2020,SAN-FRANCISCO, jon.clark35@example.com ,499-471-7464,yes,campaign_a
+Sarah Brown,58.0,47000,25/01/2024,New York,sarah.brown61@example.com,+1 (429) 671-7565,y,
+Robert Davis,51.0,77000,2020-07-28,CHICAGO,robert.davis85@example.com,0385977034,N,
+John Clark,22.0,"56,000",04/08/2020,seattle,john.clark64@example.com,4677378263,no,
+James Miller,41.0,$119000 ,2021/08/18, Chicago ,james.miller45@example.com,6753396360,1,
+Emily Clark,59.0,$57000 ,2020-09-15,san francisco,emily.clark93@example.com,2174596158,0,promo_2024
+Sarah Smyth,49.0,"$142,000",03/23/2023,SAN-FRANCISCO,sarah.smyth4@example.com,+1 (455) 623-8692,1,friend_ref
+Emma Taylor,38.0,$160000 ,18/11/2022,san francisco ,emma.taylor10@example.com,9464743671,N,
+Jessica Clark,-3.0,$140000 ,04/20/2022, Austin ,jessica.clark29@example.com,2104709521,n,
+Michael Jones,52.0,82000,03/08/2020, Seattle ,michael.jones97@example.com,685-160-4817,1,campaign_a
+Jon Clark,57.0,"123,000",2020/11/27,san francisco,jon.clark90@example.com,2004711382,N,partner
+Sarah Hall,53.0,"$80,000",2022/04/15,boston,sarah.hall31@example.com  ,5850643171,yes,
+Charlie Williams,35.0,"149,000",2022-03-26,san francisco , charlie.williams36@example.com ,+1 (842) 102-0539,yes,
+David Wilson,45.0,$58000 ,2024-04-20,New York  ,david.wilson94@example.com,8470076617,false,promo_2024
+Jane Brown,40.0,$122000 ,04/12/2020, Seattle ,jane.brown56@example.com,5766156545,no,promo_2024
+David Smyth,59.0,116000,2020/07/12, Boston ,david.smyth93@example.com,451-983-2731,true,
+James Miller,66.0,68000,2022-06-12,Denver,james.miller24@example.com,6120183667,False,
+John Johnson,64.0,$122000 ,2023-05-07,San Francisco,john.johnson45@example.com,9784036900,true,
+Jon Smith,67.0,116000,2020-07-28,AUSTIN,not_an_email,+1 (596) 966-4160,False,
+Robert Jones,59.0,$55000 ,11/12/2022, New York,robert.jones43@example.com  ,+1 (188) 355-2312,y,promo_2024
+Jane Clark,50.0," $157,000 ",06/28/2024,AUSTIN,jane.clark20@example.com,123,false,promo_2024
+Emily Smyth,24.0," $148,000 ",2021/06/20,SEATTLE, emily.smyth65@example.com ,5182037788,1,
+Charlie Clark,26.0,$116000 ,24/05/2022,Seattle,charlie.clark43@example.com,5462914865,N,promo_2024
+Emily Clark,35.0,$143000 ,05/04/2021, Austin ,emily.clark10@example.com,8880592962,y,promo_2024
+David Jones,50.0,75000,2023/04/12,boston,david.jones60@example.com,886-239-2407,True,campaign_a
+Jon Johnson,49.0,$73000 ,2022-01-14,CHICAGO,jon.johnson51@example.com,1530515220,y,partner
+Emma Taylor,31.0," $138,000 ",07/04/2024,New York,EMMA.TAYLOR31@EXAMPLE.COM,+1 (971) 179-8089,1,
+Charlie Williams,55.0," $53,000 ",2024-09-26,SEATTLE,CHARLIE.WILLIAMS50@EXAMPLE.COM,5405153195,Y,
+James Clark,26.0,"$103,000",02/04/2022,AUSTIN,james.clark6@example.com,6874034505,1,partner
+Charlie Johnson,39.0,$138000 ,20/07/2020,AUSTIN,CHARLIE.JOHNSON70@EXAMPLE.COM,4479627570,1,
+James Smith,65.0,"48,000",2024/11/26,New York  ,james.smith5@example.com,+1 (556) 909-2755,y,
+David Jones,33.0," $94,000 ",05/25/2020, Boston ,david.jones91@example.com,4731217271,Y,
+Jon Wilson,67.0,"134,000",2022-09-08, Seattle ,jon.wilson26@example.com,+1 (705) 895-7829,1,partner
+Michael Miller,42.0,$102000 ,05/06/2024,DENVER,michael.miller99@example.com,018-242-2535,no,
+Emily Wilson,27.0," $66,000 ",03/06/2024,chicago,emily.wilson73@example.com,1094396907,true,
+James Clark,32.0,$106000 ,20/06/2021, Austin ,james.clark41@example.com,562-588-1537,yes,
+David Taylor,42.0,137000,Mar 16 2021,austin,david.taylor64@example.com,1687339500,Y,
+Michael Smith,68.0,96000,02/07/2020,Denver,michael.smith47@example.com  ,7849912165,y,
+Michael Miller,43.0,$111000 ,17/10/2021,Seattle,michael.miller42@example.com,6949588879,Y,
+David Taylor,63.0," $144,000 ",2024-04-24,Chicago,david.taylor75@example.com,+1 (962) 309-1307,N,
+Michael Taylor,57.0,$129000 ,11/07/2024,Austin,michael.taylor59@example.com,5497334843,N,
+Robert Davis,68.0," $60,000 ",07/13/2024,CHICAGO,robert.davis99@example.com,415-747-3384,False,friend_ref
+Alice Smith,48.0,"$105,000",18/01/2021,boston,alice.smith53@example.com,7734540193,y,
+Jessica Johnson,40.0,46000,10/04/2024, New York,jessica.johnson37@example.com,8728743152,yes,campaign_a
+Sarah Clark,47.0,110000,2020-07-22,denver,sarah.clark24@example.com,+1 (304) 637-4549,Y,
+Alice Smith,65.0,159000,11/10/2020,Boston,alice.smith79@example.com,7279568783,no,
+Michael Hall,57.0," $70,000 ",03/06/2024,Chicago,michael.hall67@example.com,+1 (971) 870-7286,0,campaign_a
+Robert Smith,59.0,99000,2020-09-02, Austin ,robert.smith61@example.com,265-676-6182,True,
+Jane Hall,51.0,$114000 ,27/07/2024,San Francisco,jane.hall32@example.com,3106903311,yes,
+John Miller,25.0,"82,000",06/19/2024,austin,john.miller31@example.com  ,+1 (836) 440-8926,false,partner
+James Wilson,33.0,"105,000",28/05/2021,CHICAGO,james.wilson60@example.com,688-263-4351,N,promo_2024
+Bob Miller,59.0,"116,000",04/28/2023,Boston, bob.miller39@example.com ,1739363854,true,
+Emma Davis,35.0,"$97,000",24/04/2024,New York  ,emma.davis3@example.com,9642353693,true,partner
+Robert Clark,44.0," $137,000 ",2023-03-18,BOSTON,robert.clark68@example.com,+1 (006) 231-2038,Y,partner
+Emily Davis,23.0," $80,000 ",Jan 17 2022,New York, emily.davis23@example.com ,339-845-4615,N,
+Emily Smyth,57.0,"$126,000",2021/02/16,Boston,emily.smyth83@example.com,+1 (180) 339-7401,True,
+John Johnson,31.0,$136000 ,06/05/2020, Denver ,john.johnson73@example.com,+1 (856) 218-5016,False,partner
+James Jones,53.0,$115000 ,Mar 22 2023,New York  ,james.jones11@example.com,+1 (311) 426-2655,true,
+James Brown,57.0,"$97,000",2020-02-12,new york ,james.brown77@example.com,604-661-8398,true,
+Jane Smyth,26.0,$76000 ,2024/10/07,san francisco,JANE.SMYTH14@EXAMPLE.COM,596-575-6924,false,
+David Jones,42.0,$149000 ,19/02/2022,CHICAGO,david.jones76@example.com,+1 (807) 374-1672,Y,
+David Miller,47.0,$156000 ,01/26/2024, New York,david.miller90@example.com,113-529-0965,true,
+Robert Wilson,65.0,"109,000",2022-01-16,seattle,robert.wilson38@example.com,1254573875,false,
+John Hall,65.0,"139,000",18/03/2024,New York,john.hall43@example.com,3622660937,n,
+Robert Smyth,45.0,"$103,000",2022/11/28,Seattle,robert.smyth68@example.com,696-915-5792,False,
+Emily Johnson,45.0,$110000 ,2023/10/05,Chicago,emily.johnson55@example.com,282-742-2579,y,
+David Wilson,67.0,"107,000",01/10/2020,SEATTLE,david.wilson38@example.com,4279788191,True,promo_2024
+James Hall,63.0,"$83,000",2023-05-12,austin, james.hall57@example.com ,3959629233,False,
+Charlie Hall,54.0,"$131,000",07/02/2021, Chicago ,charlie.hall84@example.com,+1 (325) 367-2946,no,
+Robert Brown,59.0,N/A,11/22/2023, Boston ,robert.brown9@example.com,6374545892,Y,promo_2024
+Jon Clark,32.0,$45000 ,12/05/2021,DENVER,jon.clark21@example.com,+1 (154) 152-0643,no,
+Emma Smyth,22.0,"$149,000",2023/12/05,san francisco , emma.smyth10@example.com ,155-426-2218,false,friend_ref
+David Taylor,28.0," $60,000 ",06/14/2023,BOSTON,david.taylor18@example.com,+1 (389) 994-0438,1,
+John Williams,60.0,"$158,000",2022/06/05,AUSTIN,john.williams73@example.com,2710910430,true,partner
+David Hall,31.0,"$50,000,000",26/04/2024,Austin,outlier_100@example.com,5551234567,Y,friend_ref
+Jon Smith,44.0,145000,06/05/2021,boston,jon.smith94@example.com,0564814917,False,
+Jane Brown,29.0,"$110,000",2020-01-08,Denver,jane.brown61@example.com,208-635-3654,Y,friend_ref
+Alice Wilson,40.0,84000,2020-09-15, New York,alice.wilson48@example.com,493-759-7383,True,
+Jessica Hall,180.0,138000,17/04/2020,NEW-YORK, jessica.hall54@example.com ,+1 (410) 386-5719,1,
+Sarah Smith,42.0,95000,09/08/2022,austin,sarah.smith10@example.com  ,1212775618,0,
+Jon Smyth,24.0,154000,23/02/2021,SAN-FRANCISCO,JON.SMYTH46@EXAMPLE.COM,420-678-8317,yes,friend_ref
+Jane Williams,63.0,120000,03/01/2020,DENVER,JANE.WILLIAMS83@EXAMPLE.COM,1070296670,y,
+Emma Johnson,40.0," $157,000 ",01/03/2023,new york,emma.johnson50@example.com,8380657875,y,
+Sarah Williams,55.0,"119,000",08/02/2021,NEW-YORK,sarah.williams35@example.com,0396522395,yes,campaign_a
+Sarah Taylor,53.0,$67000 ,02/02/2020,san francisco ,sarah.taylor78@example.com,059-325-2500,no,campaign_a
+Jon Jones,42.0,$65000 ,11/11/2023,BOSTON,jon.jones91@example.com,9539264422,1,promo_2024
+Jane Taylor,53.0,"$140,000",11/06/2021,chicago,jane.taylor82@example.com  ,+1 (570) 433-1541,0,friend_ref
+David Davis,52.0,"118,000",2021-08-03, Austin ,david@,1152621815,yes,
+Emily Johnson,35.0," $97,000 ",05/22/2024,SEATTLE,emily.johnson39@example.com  ,+1 (872) 050-6149,n,
+Bob Smyth,53.0,"$78,000",07/06/2024,Austin,bob.smyth49@example.com,4774349021,False,
+John Miller,52.0,$75000 ,2022-02-13,DENVER,john.miller65@example.com,123,no,partner
+Alice Clark,26.0,$116000 ,06/28/2024,SAN-FRANCISCO,alice.clark67@example.com,998-616-2299,no,
+Jon Brown,63.0,$122000 ,Mar 09 2020, Denver ,jon.brown19@example.com,6065307450,0,promo_2024
+Jessica Williams,42.0," $98,000 ",15/04/2020,SAN-FRANCISCO,jessica.williams53@example.com,+1 (508) 214-8628,n,friend_ref
+Jessica Smith,67.0,$92000 ,2024-07-21,San Francisco,jessica.smith88@example.com,972-798-5524,1,
+Jessica Taylor,65.0,$128000 ,2024-01-28,denver,jessica.taylor61@example.com,+1 (903) 494-4665,true,partner
+Sarah Smyth,45.0," $121,000 ",2022-05-22,new york,sarah.smyth62@example.com,544-432-8309,yes,campaign_a
+Bob Miller,58.0,"88,000",2024/11/26,AUSTIN,bob.miller86@example.com,2824172482,n,
+Robert Brown,51.0,"$105,000",2024-10-20, Austin ,robert.brown61@example.com,6846022356,y,
+Robert Johnson,33.0,"$52,000",07/05/2023,Denver,robert.johnson74@example.com,123,n,promo_2024
+Charlie Wilson,37.0,157000,Mar 04 2022,San Francisco,charlie.wilson65@example.com,0447898562,n,
+James Miller,35.0," $120,000 ",2021-02-12,new york ,james.miller49@example.com,+1 (890) 901-0016,true,
+Jane Williams,64.0," $124,000 ",2021-07-27,Boston, jane.williams66@example.com ,+1 (173) 934-8356,0,partner
+Charlie Williams,58.0,"$64,000",2024-02-24,New York,charlie.williams33@example.com,+1 (447) 012-0455,yes,
+Jane Clark,61.0,"$138,000",2022-06-06,boston,jane.clark52@example.com,6762120216,0,
+David Jones,68.0,$61000 ,2023/02/14,Seattle,david.jones6@example.com,0899358891,Y,partner
+Jane Wilson,54.0,$154000 ,2021/02/25,Seattle,jane.wilson42@example.com,0838663177,0,
+Emma Hall,57.0,"$150,000",10/21/2024,Boston,emma.hall66@example.com,7550375899,no,
+Emily Williams,40.0,"$92,000",16/03/2020,NEW-YORK,emily.williams92@example.com,4933163735,Y,
+James Davis,,$115000 ,17/08/2024,austin,james.davis89@example.com,216-995-8669,false,partner
+James Johnson,54.0," $134,000 ",24/12/2022,san francisco,james.johnson26@example.com,5228851587,Y,campaign_a
+Jessica Miller,,"$130,000",25/05/2021,Denver, jessica.miller37@example.com ,438-057-1983,N,
+Emily Smith,65.0,"$115,000",09/12/2020,AUSTIN,emily.smith80@example.com,735-989-3347,y,promo_2024
+David Smith,59.0,45000,2023-12-05, Austin ,david.smith20@example.com,9479851583,y,
+Michael Miller,43.0,"82,000",2024-09-16,NEW-YORK,michael.miller15@example.com,+1 (993) 056-1648,True,campaign_a
+Michael Wilson,34.0,"$55,000",2021-09-18,AUSTIN,michael.wilson81@example.com,+1 (361) 386-1207,no,
+James Brown,38.0,$102000 ,2023/06/01,Seattle,james.brown87@example.com  ,+1 (919) 015-8144,0,
+Jessica Clark,47.0," $153,000 ",11/05/2022, New York,jessica.clark87@example.com,508-821-0099,n,campaign_a
+Alice Miller,38.0," $68,000 ",2020-09-15,boston,alice.miller38@example.com,+1 (397) 552-3149,0,
+Sarah Clark,42.0,"$66,000",26/04/2022,chicago,sarah.clark92@example.com,525-777-5478,true,friend_ref
+Michael Williams,54.0," $149,000 ",25/07/2024,Chicago,michael.williams5@example.com,+1 (872) 563-9427,false,
+Emily Williams,32.0,"117,000",02/06/2023,denver,EMILY.WILLIAMS98@EXAMPLE.COM,3038567700,True,campaign_a
+Jessica Hall,59.0,"$151,000",13/05/2024,chicago,jessica.hall67@example.com,577-908-2723,y,
+Sarah Hall,43.0,$106000 ,19/04/2023,Denver, sarah.hall83@example.com ,2992280920,1,
+Sarah Clark,27.0,$122000 ,Mar 08 2023,New York  ,sarah.clark77@example.com,298-425-7991,n,
+Michael Clark,61.0," $157,000 ",2024/02/03,austin,michael.clark85@example.com,0686508637,N,promo_2024
+David Johnson,27.0," $157,000 ",2023-05-07,CHICAGO,david.johnson91@example.com  ,180-635-6512,True,
+Charlie Taylor,57.0," $92,000 ",08/09/2024,CHICAGO,charlie.taylor74@example.com,2137213865,yes,
+Emily Smith,60.0,53000,2021-06-03,Denver,emily.smith93@example.com,9849027703,n,
+Sarah Wilson,45.0,"45,000",2020/05/25,seattle,sarah.wilson46@example.com,380-118-4895,n,
+David Taylor,57.0,82000,09/09/2020,NEW-YORK,david.taylor89@example.com,7357790714,Y,campaign_a
+David Jones,40.0,131000,2020/09/06,Seattle,david.jones41@example.com,+1 (423) 733-3433,False,
+James Smyth,61.0,,08/12/2020,New York,james.smyth64@example.com,9472846392,True,
+Charlie Miller,55.0,"$133,000",2020/11/07,denver,charlie.miller75@example.com,4284347955,false,
+David Brown,65.0,57000,2021/09/14,austin,david.brown26@example.com,2702672885,False,
+Jon Hall,62.0,140000,06/12/2022,San Francisco,not_an_email,5939982455,no,
+Bob Davis,43.0," $123,000 ",03/02/2023,boston,bob.davis44@example.com,+1 (449) 647-5987,yes,
+Alice Clark,28.0,$157000 ,Jan 01 2024,Chicago,ALICE.CLARK68@EXAMPLE.COM,921-643-3472,Y,
+Charlie Davis,66.0," $120,000 ",2023/11/24, Austin ,charlie.davis68@example.com,+1 (578) 317-4564,True,friend_ref
+Charlie Brown,52.0,$143000 ,2022-10-08,Austin,charlie.brown71@example.com,+1 (866) 326-6341,False,campaign_a
+Bob Clark,33.0,$59000 ,2024/08/09, Boston ,bob.clark25@example.com,+1 (802) 144-2703,n,
+Bob Davis,,"141,000",2020/05/25,CHICAGO,bob.davis10@example.com,4601367303,n,
+Emily Brown,,"$111,000",08/21/2022,chicago,emily.brown26@example.com  ,+1 (313) 650-2491,yes,
+Robert Davis,32.0," $132,000 ",2022-11-02,boston,robert.davis46@example.com,127-358-5730,yes,
+Emma Wilson,44.0,104000,2024-09-06,CHICAGO,emma.wilson68@example.com,485-708-6209,N,
+Michael Miller,40.0,127000,2020-02-17,san francisco, michael.miller6@example.com ,317-310-9678,n,promo_2024
+John Williams,51.0,52000,12/14/2024,BOSTON,john.williams91@example.com,+1 (801) 413-8113,True,friend_ref
+Michael Hall,58.0,$103000 ,26/03/2020,SEATTLE,michael.hall71@example.com,2897558556,False,
+Michael Williams,47.0,N/A,01/10/2022, Austin ,bad@@domain.com,350-488-8992,true,
+Sarah Williams,47.0,"$72,000",2022/08/06,SAN-FRANCISCO,sarah.williams89@example.com,1940961055,no,friend_ref
+Robert Clark,25.0,50000,10/05/2024,Denver,robert.clark65@example.com,6799813646,N,
+David Brown,30.0," $106,000 ",13/08/2021, New York,david.brown72@example.com,3314659116,False,campaign_a
+Jane Jones,36.0,"92,000",2020-02-24,SEATTLE,jane.jones32@example.com,+1 (405) 147-7053,True,
+Bob Wilson,46.0," $129,000 ",2020-05-06,austin,bob.wilson37@example.com,4070164510,1,
+Robert Smyth,33.0," $103,000 ",01/08/2020,CHICAGO,robert.smyth43@example.com,0555438404,yes,campaign_a
+Alice Johnson,46.0," $131,000 ",08/07/2021,CHICAGO,alice.johnson55@example.com,5782329832,y,
+James Johnson,68.0,"85,000",2020/06/14,boston,james.johnson39@example.com,4231220994,n,campaign_a
+Jon Hall,52.0,"92,000",16/08/2023,DENVER, jon.hall21@example.com ,4633312797,1,
+John Taylor,58.0,"$112,000",2024/02/15,BOSTON,john.taylor6@example.com,8608680347,0,
+Bob Taylor,63.0," $137,000 ",25/03/2020,New York  ,bob.taylor51@example.com,2793714521,no,
+David Hall,32.0,"117,000",2021-03-06,denver,david.hall54@example.com,7421230940,yes,partner
+Alice Williams,60.0," $76,000 ",21/10/2022,SEATTLE,ALICE.WILLIAMS7@EXAMPLE.COM,+1 (020) 994-5101,Y,
+Emily Hall,45.0,56000,2022-06-13,boston,emily.hall98@example.com,472-145-8683,N,promo_2024
+Emma Hall,38.0,124000,2021/10/19, Boston ,emma.hall67@example.com,+1 (293) 430-1071,False,partner
+John Jones,40.0,53000,09/18/2022,chicago,john@,5699023557,0,
+Emma Wilson,25.0," $83,000 ",2022-09-18,CHICAGO,emma.wilson27@example.com,+1 (512) 405-6829,no,campaign_a
+Robert Jones,37.0,151000,10/09/2021,Boston, robert.jones15@example.com ,1780782357,y,promo_2024
+Jessica Wilson,," $155,000 ",2020-01-10,boston,jessica.wilson88@example.com,+1 (570) 184-0943,true,
+James Davis,29.0,,04/09/2024,Boston,james.davis70@example.com,+1 (249) 321-4958,0,promo_2024
+Jon Miller,60.0,$125000 ,06/10/2024,New York,jon.miller26@example.com,8179217174,n,friend_ref
+Jessica Taylor,64.0,155000,2023-08-01, Chicago ,jessica.taylor61@example.com,2459928161,True,
+Sarah Miller,46.0," $71,000 ",07/19/2023,san francisco ,sarah.miller70@example.com,+1 (197) 199-7581,1,
+Jon Clark,25.0,"149,000",2024-11-26,DENVER,jon.clark97@example.com  ,4699733549,1,campaign_a
+Jon Taylor,30.0,52000,01/01/2024,new york,jon.taylor15@example.com,+1 (369) 656-6668,y,
+David Jones,64.0,"$50,000,000",Mar 24 2020,DENVER,outlier_200@example.com,5551234567,n,
+Sarah Smith,54.0," $114,000 ",Jan 02 2022,SEATTLE,sarah.smith91@example.com,1284781891,Y,
+Emily Wilson,56.0,$105000 ,08/19/2024, Denver ,emily.wilson54@example.com,4420949407,true,promo_2024
+Bob Davis,39.0,123000,2022-05-01,new york ,bob.davis78@example.com,+1 (275) 243-7280,y,
+Jessica Johnson,46.0,"101,000",10/24/2021,DENVER,jessica.johnson7@example.com,1027674783,y,
+David Smith,55.0,"$50,000",2024/11/12,CHICAGO,david.smith79@example.com,5441496739,y,
+John Clark,28.0,"89,000",2022-05-07,New York,john.clark4@example.com  ,391-119-2692,0,promo_2024
+Emily Davis,42.0,"$144,000",Jan 13 2022,CHICAGO,emily.davis43@example.com,4271739627,False,partner
+Robert Brown,38.0,$47000 ,2021-11-21,New York,robert.brown5@example.com,+1 (569) 087-7661,N,partner
+Jon Taylor,25.0,"$127,000",09/28/2022, Seattle ,jon.taylor11@example.com,432-806-3461,Y,
+Alice Johnson,37.0," $53,000 ",2022/08/18,new york ,alice.johnson3@example.com  ,+1 (061) 387-8293,y,
+John Davis,22.0,51000,20/08/2020,Seattle,john.davis76@example.com,1799313656,y,
+James Williams,29.0,$141000 ,12/12/2021,Denver,james.williams57@example.com,+1 (219) 620-7100,Y,
+Bob Miller,62.0,$102000 ,2021-03-20,BOSTON,bob.miller77@example.com,1456083318,True,
+Emma Clark,31.0,$105000 ,2021-03-22,boston,emma.clark7@example.com,+1 (645) 970-1082,True,
+Alice Hall,42.0,59000,2021/02/08, Austin ,alice.hall26@example.com,+1 (797) 062-3972,N,
+Charlie Brown,25.0,$59000 ,07/06/2023,SAN-FRANCISCO,charlie.brown29@example.com,929-831-6873,N,
+Jessica Williams,59.0,"$118,000",Jan 02 2023,SAN-FRANCISCO,jessica.williams94@example.com  ,+1 (671) 773-1806,true,
+Jon Smith,58.0,$48000 ,Mar 28 2023, Austin ,jon.smith24@example.com,7016580464,n,promo_2024
+Sarah Jones,45.0,$59000 ,2022-08-20,Boston,sarah.jones47@example.com,1832538179,n,
+Bob Wilson,44.0," $109,000 ",08/23/2020,BOSTON,bob.wilson58@example.com,+1 (137) 116-2411,y,
+Jessica Williams,56.0,105000,2023-08-24,Seattle, jessica.williams38@example.com ,856-955-7988,true,
+Bob Williams,25.0,$81000 ,10/06/2021, Austin ,bob.williams24@example.com,+1 (223) 105-9274,N,
+Charlie Jones,56.0,$48000 ,03/15/2023,SAN-FRANCISCO,missingdot@domain,8547492975,y,promo_2024
+Bob Smith,25.0," $69,000 ",04/26/2024,austin,missingdot@domain,7186375998,y,partner
+Charlie Miller,50.0,"56,000",2023/12/14,Chicago,charlie.miller37@example.com,6629912347,False,promo_2024
+John Miller,67.0,"62,000",2021/07/10, Boston ,john.miller6@example.com,9478730024,no,campaign_a
+David Johnson,53.0," $53,000 ",2022/10/16,austin,david.johnson34@example.com,158-904-2902,y,
+Charlie Miller,62.0,"110,000",20/02/2021, Boston ,charlie.miller70@example.com,4451895202,false,friend_ref
+Jon Williams,57.0," $151,000 ",2024-12-18,san francisco , jon.williams54@example.com ,0754527985,no,
+Jessica Hall,27.0,"$142,000",Jan 25 2020,san francisco ,jessica.hall97@example.com,0890714014,False,
+Alice Johnson,39.0,89000,25/09/2021, Boston ,alice.johnson65@example.com  ,0833428013,N,
+Emma Clark,49.0,$74000 ,2020/06/04,new york ,emma.clark15@example.com,5480157164,0,
+David Brown,52.0,"92,000",2020-11-16,DENVER,david.brown51@example.com,1126691215,1,
+Jessica Miller,59.0,$141000 ,2022/08/22,BOSTON,JESSICA.MILLER63@EXAMPLE.COM,114-773-2010,y,
+Emily Jones,26.0,$111000 ,2023/04/10,SAN-FRANCISCO,emily.jones63@example.com,+1 (880) 061-6756,y,
+Jessica Brown,67.0,"$142,000",2024/11/16,boston,jessica.brown61@example.com,064-796-9545,false,
+Robert Taylor,44.0,97000,08/11/2020,New York  ,robert.taylor31@example.com,1415208507,1,
+Robert Davis,46.0,$57000 ,22/12/2020,Seattle,robert.davis44@example.com,+1 (529) 456-3718,true,partner
+James Williams,59.0," $53,000 ",14/08/2024,Seattle,james.williams45@example.com,4846853664,y,friend_ref
+Sarah Davis,61.0," $100,000 ",09/07/2020,san francisco,sarah.davis60@example.com,4665136442,no,
+John Williams,49.0,"$160,000",09/03/2021, Denver ,john.williams4@example.com,8207001594,false,promo_2024
+David Hall,54.0," $111,000 ",2024-05-16,denver,david.hall31@example.com,+1 (559) 636-3212,1,
+Sarah Smith,56.0,"132,000",Mar 12 2022, Austin ,sarah.smith92@example.com,+1 (900) 348-6451,0,
+David Brown,41.0,"158,000",2023/11/11,Chicago,DAVID.BROWN5@EXAMPLE.COM,7656124815,false,
+John Smith,30.0,,2022-06-19,boston,john.smith15@example.com,296-577-2429,1,
+David Miller,,"123,000",08/07/2020,denver,david.miller90@example.com  ,6942152910,0,partner
+Jon Williams,39.0,$108000 ,28/07/2021,boston,jon.williams77@example.com,+1 (362) 620-4439,False,partner
+Jon Smith,47.0,$136000 ,12/20/2023,austin,JON.SMITH10@EXAMPLE.COM,3759900489,y,promo_2024
+Sarah Johnson,51.0," $85,000 ",2023-03-09,chicago,SARAH.JOHNSON41@EXAMPLE.COM,5644948562,y,
+Emily Clark,36.0,105000,2021/12/15,DENVER,emily.clark15@example.com,+1 (075) 877-7121,true,
+Jane Hall,35.0," $45,000 ",2024-03-14, Seattle ,jane.hall32@example.com,123,0,partner
+Emma Clark,,102000,2024-03-07,Chicago,emma.clark83@example.com,189-616-4236,1,
+James Clark,41.0,"122,000",11/04/2022,San Francisco,james.clark66@example.com,674-996-1659,True,
+Emma Clark,63.0,$82000 ,2023/02/26,san francisco ,EMMA.CLARK39@EXAMPLE.COM,386-490-8108,Y,campaign_a
+Charlie Brown,,"104,000",2021-07-02,Seattle,charlie.brown54@example.com,9779452321,no,
+John Smith,51.0," $156,000 ",05/20/2023,Austin,john.smith89@example.com,+1 (641) 220-3103,Y,
+Alice Miller,31.0,"$47,000",Mar 24 2021,denver,alice.miller63@example.com,9334960501,0,campaign_a
+John Davis,65.0,$156000 ,2021-12-02,AUSTIN,john.davis55@example.com,4671795760,0,
+Alice Taylor,67.0,61000,07/27/2023, Boston ,alice.taylor61@example.com,9341722329,0,
+Alice Wilson,65.0," $150,000 ",2020/02/11,New York, alice.wilson15@example.com ,7455084289,0,promo_2024
+Jon Taylor,,"$125,000",06/06/2021,Seattle,jon.taylor91@example.com,1255213760,True,
+Bob Jones,31.0,$112000 ,Mar 26 2021,BOSTON,bob.jones53@example.com,850-720-8115,yes,
+John Clark,62.0," $147,000 ",07/13/2022,boston,john.clark93@example.com,0489267389,Y,
+Alice Brown,68.0," $61,000 ",2024-05-07,New York,alice.brown66@example.com,+1 (200) 894-3468,false,
+Michael Jones,50.0,"$139,000",08/06/2023,New York,michael.jones45@example.com,926-831-5893,N,
+David Smyth,35.0," $92,000 ",2023/10/18,New York,david.smyth34@example.com,7762282772,N,
+Emma Smith,29.0,"$97,000",06/19/2020,boston,EMMA.SMITH6@EXAMPLE.COM,544-702-2960,y,partner
+John Smyth,," $84,000 ",2023/06/26, Seattle ,john.smyth61@example.com,228-777-2519,1,
+John Clark,67.0,nan,2024-11-04, Austin ,john.clark25@example.com,+1 (098) 378-0182,n,
+Robert Taylor,47.0,"$107,000",2022/07/06,Austin,robert.taylor4@example.com,+1 (411) 182-4224,1,promo_2024
+Sarah Jones,28.0,97000,2022-07-27,San Francisco,sarah.jones7@example.com,9378861405,1,promo_2024
+Bob Wilson,30.0,$97000 ,17/11/2020,Seattle,bob.wilson19@example.com,+1 (386) 870-0794,yes,partner
+Bob Taylor,35.0,110000,2020-03-24,CHICAGO,bob.taylor39@example.com,284-639-8554,Y,campaign_a
+Alice Davis,63.0,$122000 ,22/01/2020, Seattle ,alice.davis53@example.com,7681180715,1,
+James Hall,50.0,N/A,11/23/2022,New York,james.hall25@example.com,123,Y,
+Jessica Brown,58.0," $122,000 ",19/02/2021,SEATTLE,jessica.brown96@example.com,+1 (938) 430-8948,1,promo_2024
+Jessica Jones,51.0,"$111,000",Jan 09 2021,AUSTIN, jessica.jones69@example.com ,+1 (519) 036-1332,Y,
+Emma Miller,43.0,"$76,000",2023-04-11,Denver,emma.miller43@example.com,1997179110,N,
+Jane Smith,49.0,"$131,000",Jan 10 2024,DENVER,jane.smith52@example.com,3990767699,yes,
+Charlie Taylor,26.0,"152,000",03/21/2024,San Francisco,charlie.taylor46@example.com,7232002496,False,friend_ref
+Jane Davis,55.0,"131,000",2020-04-17, Chicago ,jane.davis55@example.com,3153779599,y,
+James Smith,66.0,"124,000",08/24/2021,austin,james.smith95@example.com,0501508124,false,
+John Williams,68.0," $153,000 ",2021-03-07,SAN-FRANCISCO,john.williams23@example.com,0261534735,False,promo_2024
+Jon Johnson,45.0,"99,000",19/10/2020,san francisco , jon.johnson69@example.com ,0428973179,Y,campaign_a
+Emma Wilson,66.0,$108000 ,2022-10-13,austin,emma.wilson27@example.com,+1 (363) 466-9254,no,
+Michael Jones,49.0,$100000 ,08/11/2022,San Francisco,plainaddress,341-514-8881,no,
+Michael Williams,65.0," $69,000 ",12/24/2021,chicago,michael.williams2@example.com,5669078263,True,
+Michael Davis,34.0,$134000 ,2021-08-15,BOSTON,michael.davis48@example.com,4075536668,yes,friend_ref
+Charlie Taylor,47.0,"94,000",2023/02/11,BOSTON, charlie.taylor82@example.com ,+1 (820) 970-2316,Y,
+Emma Smith,48.0,"59,000",2024-07-16,Chicago,emma.smith50@example.com,2346729949,n,
+Jane Davis,43.0,$157000 ,2023-08-19, New York,jane.davis95@example.com,7546926329,y,promo_2024
+David Hall,62.0,"$130,000",2021-08-14,new york ,DAVID.HALL48@EXAMPLE.COM,6724380701,false,friend_ref
+David Smith,42.0,$104000 ,03/02/2023,NEW-YORK,DAVID.SMITH92@EXAMPLE.COM,220-912-4186,true,
+Charlie Johnson,50.0," $152,000 ",07/23/2020,San Francisco,CHARLIE.JOHNSON57@EXAMPLE.COM,+1 (335) 331-0600,Y,
+Jon Clark,42.0,"125,000",2024/04/18,san francisco ,jon.clark55@example.com,552-065-0637,False,
+Jon Williams,28.0," $146,000 ",05/04/2021, Austin ,jon.williams81@example.com,2525715099,True,
+John Williams,37.0,"141,000",02/02/2024,new york,john.williams48@example.com,6303975245,1,campaign_a
+James Smith,25.0,"130,000",2021/10/28,SAN-FRANCISCO,james.smith67@example.com,0171302321,n,
+Jon Miller,37.0,"122,000",2022/05/19,BOSTON,jon.miller82@example.com,715-662-7768,0,
+David Miller,60.0,"$50,000,000",07/15/2022,Denver,outlier_300@example.com,5551234567,1,partner
+Robert Jones,26.0,"$49,000",06/10/2023,AUSTIN,robert.jones98@example.com,123,false,promo_2024
+Robert Clark,65.0," $76,000 ",27/11/2024,boston,robert.clark2@example.com  ,6691836264,1,
+Robert Miller,44.0,"79,000",2023-12-10,Denver, robert.miller22@example.com ,+1 (686) 462-2522,no,
+Jessica Williams,34.0,$160000 ,2023-11-20,san francisco ,jessica.williams82@example.com,+1 (614) 150-9377,yes,
+John Clark,22.0,111000,08/25/2023,Seattle,john.clark78@example.com,+1 (553) 566-9055,N,
+Jessica Johnson,66.0,76000,2023/10/22,new york,jessica.johnson66@example.com,5050573976,0,promo_2024
+Robert Miller,58.0," $136,000 ",2020-03-16,chicago,robert.miller39@example.com,727-178-3332,1,promo_2024
+Jane Jones,52.0,"$130,000",2021/09/21, Austin ,jane.jones12@example.com,+1 (399) 156-6863,no,
+Charlie Hall,45.0,$85000 ,12/01/2024,seattle,charlie.hall8@example.com,6655289931,y,campaign_a
+Jessica Williams,64.0,"$150,000",2024-06-10,AUSTIN,jessica.williams36@example.com,+1 (737) 460-5233,y,partner
+Bob Clark,43.0,105000,07/03/2023,denver,bob.clark37@example.com,8612590472,y,
+James Hall,28.0,"154,000",22/07/2023,San Francisco,james.hall8@example.com,123,n,
+Bob Hall,66.0,"$130,000",11/13/2023,seattle,bob.hall81@example.com,1111783099,no,friend_ref
+David Davis,42.0," $155,000 ",2021-07-27,BOSTON,david.davis51@example.com,871-898-1312,0,promo_2024
+John Johnson,38.0,"$49,000",09/10/2020,seattle,john.johnson70@example.com,0340848729,false,friend_ref
+Robert Smyth,41.0,"72,000",09/07/2024,Boston,robert.smyth36@example.com,184-462-6714,n,
+Robert Brown,63.0,"122,000",Mar 11 2023,boston,missingdot@domain,3141818615,true,
+James Williams,36.0,"$58,000",09/24/2021,Chicago,james.williams76@example.com,859-484-9102,N,partner
+Emma Taylor,250.0,$63000 ,2024-12-09,SAN-FRANCISCO,emma.taylor93@example.com,3967275784,n,
+Jessica Smyth,62.0,"138,000",2020-03-19,CHICAGO,jessica.smyth11@example.com,7068277881,N,
+David Hall,55.0," $50,000 ",22/03/2023, Seattle ,david.hall23@example.com,+1 (850) 676-2515,True,promo_2024
+Bob Brown,,"95,000",2022-11-17, Austin ,bob.brown60@example.com,0509754510,yes,
+Emma Williams,29.0,"45,000",2022/04/16,new york,emma.williams48@example.com,123,N,
+Alice Brown,24.0,$70000 ,2022/02/14,new york ,alice.brown71@example.com,2568621102,n,
+Jessica Jones,53.0,"99,000",24/03/2024,Austin,JESSICA.JONES32@EXAMPLE.COM,+1 (363) 718-9239,no,
+John Brown,27.0,$93000 ,23/05/2024,san francisco ,john.brown29@example.com,860-414-5456,yes,
+Robert Jones,28.0,$77000 ,2022-06-10,SAN-FRANCISCO,robert.jones13@example.com,2555989534,y,promo_2024
+John Taylor,28.0," $114,000 ",2022/05/24,boston,john.taylor98@example.com,+1 (023) 684-8557,1,
+David Wilson,30.0,"$117,000",2021/12/27,Seattle,david.wilson64@example.com,+1 (127) 868-6694,False,
+Robert Smith,38.0,73000,04/09/2022,DENVER,robert.smith29@example.com,123,false,campaign_a
+Charlie Smyth,61.0,"$52,000",04/24/2022, Boston ,charlie.smyth23@example.com  ,9164983735,1,
+Alice Hall,27.0,"103,000",2021/04/19,BOSTON,alice.hall94@example.com,4226931216,no,friend_ref
+Robert Smith,,"$142,000",2021-04-25,Seattle,robert.smith35@example.com,0018513279,0,
+John Wilson,24.0,"$82,000",2024-07-05, Boston ,plainaddress,625-436-1721,no,promo_2024
+Charlie Smyth,43.0,$131000 ,11/22/2021,new york,charlie.smyth80@example.com,1475410225,0,promo_2024
+Sarah Miller,30.0,94000,2022/08/14, Boston ,sarah.miller89@example.com,5236687887,False,friend_ref
+Robert Smyth,-3.0,"105,000",01/12/2020,SAN-FRANCISCO,robert.smyth18@example.com  ,633-302-1260,no,promo_2024
+Emma Taylor,27.0," $46,000 ",25/03/2023,denver,emma.taylor61@example.com,+1 (476) 570-4120,y,
+John Miller,57.0," $78,000 ",23/05/2024,DENVER,john.miller55@example.com,1862369036,no,partner
+Emma Jones,45.0,69000,02/03/2020,BOSTON,emma.jones78@example.com,+1 (342) 811-3904,yes,
+Jon Taylor,24.0,N/A,01/12/2022,Seattle,jon.taylor51@example.com,123,1,
+Jessica Smith,62.0,"136,000",21/11/2021,chicago,jessica.smith99@example.com,889-857-2545,N,partner
+Alice Williams,53.0,"46,000",2022-09-28,Seattle,alice.williams64@example.com,4214955112,true,partner
+Emily Johnson,40.0," $154,000 ",08/12/2021,new york,emily.johnson48@example.com,+1 (740) 903-8021,1,friend_ref
+David Davis,56.0,"$104,000",2020-03-24,Boston,david.davis51@example.com,5155973714,y,campaign_a
+Sarah Smith,49.0,"$72,000",Jan 25 2021,SEATTLE,sarah.smith35@example.com,+1 (214) 614-7683,yes,
+David Jones,48.0,"113,000",2023/06/23, Denver ,david.jones2@example.com,3199255027,Y,
+Michael Hall,62.0,"$119,000",24/04/2020, New York,michael.hall54@example.com,123,true,
+Jessica Smyth,48.0," $151,000 ",09/25/2023,BOSTON,jessica.smyth15@example.com,5289286646,no,promo_2024
+Jon Clark,61.0,$57000 ,2024-10-26,new york,jon.clark86@example.com,3786137157,N,
+Charlie Williams,41.0,$146000 ,2021-01-14, Seattle ,charlie@,8955296386,False,
+Emily Miller,32.0,"57,000",2024/02/21,boston,emily.miller98@example.com,8253110609,no,
+John Hall,44.0,"128,000",18/04/2022,boston,john.hall93@example.com,+1 (404) 120-9117,y,
+Jane Smyth,35.0,"$107,000",2023-02-16, New York,jane.smyth27@example.com,5722402990,False,
+John Johnson,23.0," $111,000 ",04/28/2021, Seattle , john.johnson15@example.com ,3124473158,1,
+David Williams,67.0,"$95,000",10/10/2024,chicago,david.williams27@example.com,7694591966,no,
+John Wilson,63.0,112000,04/01/2023,CHICAGO,john.wilson42@example.com,313-552-5105,False,friend_ref
+Michael Smyth,28.0," $136,000 ",2020/10/21, Austin ,michael.smyth88@example.com,+1 (533) 077-0461,false,
+Alice Taylor,58.0,104000,2021-07-02,NEW-YORK, alice.taylor44@example.com ,6445561857,0,
+Emily Smyth,36.0,N/A,2021/02/11, Denver ,emily.smyth29@example.com,5800401041,1,
+Jane Johnson,31.0,$158000 ,04/11/2023,SEATTLE,jane.johnson74@example.com,+1 (457) 314-4158,Y,friend_ref
+Robert Smyth,,$149000 ,08/04/2021, New York,robert.smyth27@example.com,8547281235,n,friend_ref
+Jon Brown,58.0,$63000 ,04/12/2020,austin,jon.brown3@example.com,+1 (078) 754-1815,True,
+Charlie Smith,,"99,000",13/04/2022, Austin ,charlie.smith77@example.com,+1 (861) 031-3100,True,
+Alice Taylor,68.0,133000,06/04/2023,BOSTON,alice.taylor45@example.com,+1 (401) 289-7432,y,
+Emma Johnson,33.0,"$157,000",2021-11-25,New York  ,emma.johnson77@example.com,+1 (073) 710-0943,y,promo_2024
+Bob Hall,56.0,107000,08/01/2022,CHICAGO,bob.hall39@example.com,+1 (971) 480-2632,False,partner
+Charlie Williams,62.0," $80,000 ",09/06/2023,Boston,charlie.williams87@example.com,9644309859,false,
+John Davis,40.0,"130,000",2022-08-10,boston,not_an_email,+1 (349) 107-4065,true,
+Bob Wilson,31.0,$70000 ,10/02/2024,boston,bob.wilson5@example.com,6661449429,y,friend_ref
+Bob Johnson,58.0," $104,000 ",2021/07/26,austin,bob.johnson13@example.com,123,True,
+James Miller,37.0,"92,000",09/19/2024,new york ,james.miller7@example.com,+1 (607) 870-1041,true,
+Robert Jones,54.0,"51,000",Mar 18 2024,Denver,robert.jones18@example.com,2440793110,n,
+Emma Smith,41.0,"68,000",2024/05/27,DENVER,emma.smith85@example.com,0223288377,0,
+Bob Miller,31.0,None,2020-10-13,Austin,bob.miller75@example.com,9705277402,false,partner
+Michael Smyth,43.0,"154,000",2022/11/10,san francisco ,michael.smyth9@example.com,6792988425,1,
+John Hall,65.0,"142,000",2021/02/06,san francisco ,john.hall97@example.com,0941017590,1,
+Emily Taylor,65.0,"70,000",26/09/2023,seattle,emily.taylor12@example.com,1302056981,N,partner
+Alice Williams,57.0,"$147,000",2023/07/21,SEATTLE,alice.williams10@example.com  ,4117309850,true,
+Charlie Smyth,58.0," $111,000 ",2024-05-13,denver,CHARLIE.SMYTH70@EXAMPLE.COM,4005643502,Y,promo_2024
+Alice Davis,24.0,$54000 ,2024-12-20,new york,alice.davis71@example.com  ,010-783-5674,yes,
+James Williams,57.0,$94000 ,2021/07/23,SEATTLE,james.williams71@example.com,+1 (955) 356-0331,N,promo_2024
+James Smith,30.0,"$81,000",20/06/2022,denver,james.smith38@example.com,1114837537,true,friend_ref
+Michael Brown,67.0,107000,05/04/2020,Chicago,michael.brown40@example.com,5203771070,no,
+Jessica Taylor,50.0,,Mar 22 2023,AUSTIN,jessica.taylor69@example.com,8509549305,N,promo_2024
+James Smyth,40.0,$113000 ,10/24/2023,SEATTLE,james.smyth21@example.com,+1 (320) 441-3845,true,
+Emily Brown,42.0,"153,000",2023/08/01,Denver,emily.brown2@example.com,+1 (783) 609-1498,y,
+James Brown,31.0,"$128,000",2021-02-21,CHICAGO,james.brown24@example.com,+1 (950) 830-4405,n,
+Jon Wilson,42.0,$151000 ,11/14/2020,Austin,missingdot@domain,123,y,promo_2024
+Jon Taylor,54.0,136000,2021-07-27,SAN-FRANCISCO,jon.taylor85@example.com,113-989-8681,0,partner
+Charlie Brown,45.0,"$85,000",2021/08/24,SAN-FRANCISCO,charlie.brown47@example.com,+1 (157) 937-6392,1,friend_ref
+Sarah Brown,48.0," $63,000 ",25/11/2023, Denver , sarah.brown24@example.com ,+1 (648) 712-0602,True,partner
+Charlie Johnson,43.0,"$123,000",02/24/2020,austin,charlie.johnson58@example.com,6472298120,1,
+Jane Wilson,41.0," $51,000 ",2024/09/19, Boston ,jane.wilson37@example.com,+1 (220) 368-4995,no,
+Emma Davis,60.0,74000,07/02/2021,san francisco ,emma.davis4@example.com  ,8307053496,true,promo_2024
+Emma Miller,39.0,59000,26/12/2020, Austin ,emma.miller94@example.com,5478150618,Y,
+Emily Clark,36.0,$78000 ,27/08/2021,new york ,emily.clark94@example.com  ,+1 (183) 061-7893,N,
+David Clark,64.0,157000,2021/05/22,seattle,david.clark63@example.com,587-413-1467,0,promo_2024
+Charlie Hall,53.0,"132,000",09/05/2020,austin,charlie.hall53@example.com,+1 (456) 676-6404,Y,campaign_a
+Emma Miller,29.0," $123,000 ",2022-03-20,san francisco ,plainaddress,+1 (155) 810-8358,True,
+Robert Williams,35.0,"$76,000",2020-01-25,chicago,robert.williams65@example.com,+1 (244) 033-0416,N,promo_2024
+Jon Smyth,56.0,"$64,000",07/07/2024,SEATTLE,jon.smyth42@example.com,+1 (447) 314-9764,1,
+Emma Brown,68.0," $92,000 ",2020-08-08,boston,emma.brown51@example.com,7914521182,no,
+Sarah Davis,48.0,"88,000",2020/06/23,seattle,sarah.davis1@example.com,8787535778,no,
+Jon Miller,32.0,"$156,000",16/07/2020,San Francisco,jon.miller81@example.com,8660416448,y,
+Michael Clark,51.0,"87,000",2021/09/23,SAN-FRANCISCO,michael.clark2@example.com,7104331875,no,
+Michael Williams,49.0,84000,09/07/2024,Chicago, michael.williams10@example.com ,4249128965,N,partner
+Alice Johnson,61.0,$66000 ,2020-06-03,new york ,alice.johnson18@example.com,7548138666,false,
+Sarah Williams,57.0,133000,09/14/2020,SAN-FRANCISCO,sarah@,756-398-3652,false,
+John Taylor,38.0," $46,000 ",01/21/2022, Chicago ,john.taylor83@example.com  ,4409079772,no,
+John Taylor,30.0,"$151,000",2020-08-21,boston,john.taylor41@example.com,3905529580,Y,
+Alice Wilson,39.0," $133,000 ",2023-03-21,SAN-FRANCISCO,alice.wilson40@example.com,+1 (579) 197-1112,False,promo_2024
+James Johnson,27.0,76000,25/12/2021,Denver,james.johnson40@example.com,+1 (242) 956-3343,N,
+Jon Davis,50.0,"132,000",13/10/2020, Chicago ,jon.davis69@example.com,+1 (654) 358-8418,0,
+Jon Wilson,42.0," $93,000 ",2020-06-23,boston,jon.wilson81@example.com,+1 (267) 551-2542,yes,
+Sarah Davis,37.0," $92,000 ",2022/08/22,SEATTLE,sarah.davis39@example.com,+1 (381) 664-9690,true,friend_ref
+Sarah Johnson,27.0,"143,000",13/08/2022,SAN-FRANCISCO,bad@@domain.com,+1 (324) 412-3361,True,campaign_a
+John Davis,47.0,$105000 ,2023-12-08,SAN-FRANCISCO,john.davis50@example.com,2654696815,n,friend_ref
+James Williams,61.0,"$95,000",16/03/2021, Chicago ,james.williams6@example.com,562-624-4670,1,promo_2024
+Emma Smyth,22.0," $61,000 ",2024/07/22,Chicago,emma.smyth2@example.com,6604641978,True,promo_2024
+James Johnson,22.0," $135,000 ",2022/04/17,AUSTIN,james.johnson56@example.com,177-509-5465,true,
+Charlie Miller,60.0,"$138,000",13/12/2024, New York,charlie.miller23@example.com  ,+1 (276) 457-9389,false,
+Sarah Hall,27.0,126000,01/07/2023,Boston,sarah.hall96@example.com,+1 (161) 394-4988,yes,
+Emma Williams,33.0,"$130,000",07/06/2024,DENVER,bad@@domain.com,062-447-9513,False,
+Robert Taylor,43.0," $105,000 ",06/11/2020,DENVER,robert.taylor45@example.com,7382646091,n,campaign_a
+Bob Brown,31.0," $66,000 ",2022/10/14, Denver ,bob@,+1 (873) 682-6911,no,
+Jane Johnson,35.0,121000,2022-06-21,DENVER,jane.johnson86@example.com,5888636774,y,
+John Wilson,65.0," $94,000 ",14/07/2023, Denver ,bad@@domain.com,+1 (299) 819-9605,Y,
+Jon Jones,46.0,"155,000",12/08/2021,New York  ,jon.jones23@example.com,3524103977,y,promo_2024
+James Taylor,37.0,"$53,000",2020/11/22, Denver ,james.taylor67@example.com,+1 (164) 819-8077,1,promo_2024
+Charlie Miller,31.0," $142,000 ",12/06/2020,BOSTON, charlie.miller53@example.com ,7341517734,0,campaign_a
+Sarah Smith,36.0,117000,23/05/2022,denver,sarah.smith73@example.com,123,n,
+Jane Taylor,55.0,"124,000",11/05/2022,NEW-YORK,jane.taylor67@example.com,+1 (728) 727-6015,y,
+James Hall,51.0,"$126,000",24/04/2024,Denver,james.hall47@example.com,158-148-8810,N,
+Emily Williams,39.0,"56,000",03/17/2020,san francisco,emily.williams8@example.com,+1 (977) 180-5137,n,
+Sarah Williams,,"$160,000",2023/11/07,SEATTLE,sarah.williams1@example.com,+1 (472) 587-8444,true,campaign_a
+Emily Davis,54.0,"65,000",07/22/2020,new york ,emily.davis13@example.com,8231334845,False,
+Emily Johnson,32.0,"123,000",2022/09/16,chicago,emily.johnson93@example.com,7452455574,1,
+David Jones,23.0,"70,000",05/27/2022,boston,david.jones4@example.com,+1 (588) 339-8741,N,
+Robert Taylor,67.0," $80,000 ",2024-07-02,Austin,robert.taylor8@example.com,5741721562,True,
+Alice Jones,66.0,N/A,2022/06/25, Seattle ,alice.jones96@example.com,7375534490,0,promo_2024
+Michael Jones,,147000,08/10/2024,new york, michael.jones82@example.com ,8182819793,true,
+Robert Johnson,43.0,$144000 ,07/19/2020, Boston ,robert.johnson1@example.com,0356243958,False,friend_ref
+Alice Johnson,,"$153,000",2021-09-12,SAN-FRANCISCO,alice.johnson42@example.com,3342643350,1,
+Jessica Hall,47.0,$143000 ,03/02/2024,denver,jessica.hall65@example.com,+1 (123) 179-5563,True,
+Bob Wilson,48.0,"$154,000",2022-06-10, New York,bob.wilson56@example.com,+1 (316) 704-5023,True,
+Robert Davis,64.0,$124000 ,06/07/2021,Denver,robert.davis67@example.com,+1 (251) 207-3465,false,
+John Jones,48.0,None,17/12/2024, New York,john.jones21@example.com,3161177687,true,
+Bob Johnson,28.0," $140,000 ",08/03/2021, Chicago , bob.johnson19@example.com ,6491334245,True,
+Bob Johnson,24.0,$147000 ,2020-04-06,CHICAGO,bob.johnson19@example.com,3265097753,0,partner
+Sarah Brown,54.0,"88,000",2022/06/26,SEATTLE,sarah.brown99@example.com,584-156-0821,True,friend_ref
+Jessica Jones,27.0,"109,000",07/09/2023,CHICAGO,jessica.jones88@example.com  ,5892988085,y,
+Jon Clark,31.0,$123000 ,2021/05/02,san francisco ,jon.clark38@example.com,+1 (677) 524-0148,N,promo_2024
+John Miller,37.0,$65000 ,07/10/2023,san francisco ,john.miller45@example.com,+1 (426) 192-3724,no,
+Michael Smyth,29.0,$123000 ,02/25/2021,DENVER,MICHAEL.SMYTH35@EXAMPLE.COM,1769274381,false,
+Jessica Clark,39.0,138000,11/17/2022,AUSTIN,jessica.clark54@example.com,+1 (510) 173-9739,N,
+Sarah Taylor,63.0,"$118,000",2020/04/12,AUSTIN,sarah.taylor51@example.com  ,7798066039,true,promo_2024
+Robert Davis,44.0,76000,Jan 11 2023, Denver ,robert.davis90@example.com,2388565271,n,
+Bob Smyth,53.0,$141000 ,2021/05/28,Boston,bob.smyth45@example.com,5225013948,True,
+Sarah Hall,64.0,"78,000",2022/09/12,new york ,sarah.hall18@example.com  ,499-153-7038,n,friend_ref
+Alice Williams,23.0,$106000 ,18/09/2023,austin,alice.williams53@example.com,6964546553,y,
+Jessica Hall,54.0,113000,10/08/2020,san francisco ,jessica.hall92@example.com,374-907-9779,True,
+Emily Smith,65.0,137000,2024-05-24,CHICAGO,emily.smith92@example.com,2637484539,True,campaign_a
+Jessica Smith,29.0," $54,000 ",14/09/2020,Seattle,jessica.smith94@example.com,2207151169,1,friend_ref
+Jessica Jones,49.0,"$108,000",13/05/2021,San Francisco,jessica.jones30@example.com,157-184-0908,True,
+Charlie Miller,45.0,"67,000",06/08/2024,Chicago,charlie.miller45@example.com,123,yes,promo_2024
+James Brown,55.0,$57000 ,10/05/2021,Chicago,james.brown59@example.com,6718153523,yes,
+Emma Clark,63.0," $112,000 ",2024/12/18,Boston,emma.clark97@example.com,5273466661,0,campaign_a
+Emma Brown,," $84,000 ",09/06/2024,Denver,EMMA.BROWN95@EXAMPLE.COM,6358068828,no,
+Jane Williams,35.0,"$123,000",2020-07-07, Boston ,bad@@domain.com,5263560229,1,campaign_a
+Alice Clark,,93000,2021-08-09, Boston ,ALICE.CLARK81@EXAMPLE.COM,231-112-7128,Y,partner
+Bob Wilson,29.0,"158,000",2020/09/28, Chicago ,bob.wilson26@example.com,7711306211,y,
+James Smith,24.0,64000,Mar 12 2022,boston,JAMES.SMITH26@EXAMPLE.COM,+1 (248) 132-3570,n,campaign_a
+Michael Johnson,48.0," $47,000 ",12/11/2021,SAN-FRANCISCO, michael.johnson5@example.com ,+1 (060) 906-9130,Y,partner
+Sarah Clark,37.0,123000,2022/11/15, Austin ,sarah.clark20@example.com,+1 (324) 264-2506,0,
+Michael Williams,47.0,$98000 ,2023/08/13,austin,michael.williams47@example.com,2833339395,1,
+Bob Williams,50.0," $151,000 ",07/01/2023,austin,bob.williams44@example.com,6862703692,y,friend_ref
+Jane Miller,53.0," $142,000 ",2024-12-21,CHICAGO, jane.miller87@example.com ,0051553234,False,partner
+Emma Jones,57.0,"157,000",2021/07/04,boston,emma.jones21@example.com,+1 (431) 271-0267,yes,
+Jessica Jones,," $130,000 ",06/03/2022,austin,jessica.jones9@example.com,123,False,
+Jane Jones,55.0,$48000 ,02/03/2022, Denver ,jane.jones90@example.com,650-471-5802,False,
+David Williams,39.0,87000,07/14/2024,AUSTIN,david.williams17@example.com,+1 (837) 441-7158,y,promo_2024
+Alice Smyth,37.0,"$155,000",12/01/2020,SAN-FRANCISCO,alice.smyth80@example.com,751-910-2312,Y,
+John Hall,52.0,$135000 ,2024/12/06, New York,john.hall37@example.com,072-801-2342,no,promo_2024
+Alice Johnson,47.0,120000,07/17/2024, Denver ,alice.johnson28@example.com,3804421017,1,
+James Hall,42.0," $91,000 ",10/09/2020,Austin,james.hall58@example.com,123,false,
+Emma Jones,50.0,$139000 ,28/01/2023,DENVER,emma.jones41@example.com,265-062-2923,false,
+Emma Miller,39.0," $107,000 ",14/07/2023,SAN-FRANCISCO, emma.miller63@example.com ,+1 (157) 942-3873,true,campaign_a
+Emily Brown,55.0,137000,2021/06/19,BOSTON,emily@,633-535-7485,y,friend_ref
+Robert Taylor,58.0,47000,13/02/2024,seattle,robert.taylor80@example.com,+1 (794) 176-3425,n,
+John Jones,42.0," $85,000 ",27/04/2024,CHICAGO,john.jones77@example.com,+1 (038) 843-6604,yes,
+Emily Miller,31.0," $93,000 ",10/15/2021,NEW-YORK,emily.miller14@example.com,3974292501,y,
+Robert Miller,47.0,"$123,000",2022-06-19,Seattle,robert.miller66@example.com,2711221823,no,
+James Smyth,63.0,"133,000",27/02/2024,AUSTIN,james.smyth58@example.com,123,n,friend_ref
+Michael Jones,23.0,$82000 ,2020/11/23,CHICAGO,michael.jones71@example.com,0339705195,y,
+Emily Hall,46.0," $70,000 ",06/07/2022, Seattle ,emily.hall34@example.com,+1 (707) 986-3210,n,
+Sarah Hall,59.0,$91000 ,21/11/2020, Boston ,sarah.hall73@example.com,3804032537,1,friend_ref
+Emma Davis,37.0,"$58,000",2020-10-02, Seattle ,emma.davis36@example.com,692-105-3365,yes,campaign_a
+Jane Brown,65.0,$157000 ,2021-01-04,austin,jane.brown93@example.com,984-409-7123,0,
+Emma Miller,,"$50,000,000",16/12/2022,San Francisco,outlier_500@example.com,5551234567,no,
+Emma Davis,68.0,63000,2022/07/06,seattle,emma.davis48@example.com,4278656194,0,
+Michael Clark,62.0," $88,000 ",05/10/2021,San Francisco,michael.clark89@example.com,+1 (188) 081-9048,n,campaign_a
+Emma Smyth,64.0," $73,000 ",2022-12-14, Chicago ,emma.smyth29@example.com,+1 (308) 172-1436,Y,
+Jessica Williams,33.0,"$132,000",2020-05-15,New York,jessica.williams55@example.com,0945653469,yes,promo_2024
+Emma Jones,46.0,"$143,000",12/19/2023,Chicago, emma.jones88@example.com ,7174811317,0,
+Bob Wilson,22.0,"$120,000",03/08/2024,DENVER,bob.wilson60@example.com,+1 (804) 918-7274,False,
+Jon Clark,22.0,"140,000",10/01/2023,San Francisco,jon.clark29@example.com,123,0,
+Robert Miller,62.0,$98000 ,2020/05/14,New York  ,robert.miller9@example.com,5768321021,True,
+Bob Davis,57.0,,2021/05/05,New York  ,bob.davis2@example.com,0184980425,n,partner
+Emma Williams,56.0,"54,000",2021-09-05,new york ,emma.williams62@example.com,123,false,promo_2024
+Alice Clark,36.0,$61000 ,14/09/2024, Boston ,alice.clark31@example.com,1690618120,false,
+Michael Taylor,53.0," $156,000 ",20/11/2024, Chicago ,michael.taylor61@example.com,5889144449,n,
+Charlie Brown,38.0,"130,000",03/26/2024,SAN-FRANCISCO,charlie.brown25@example.com,+1 (885) 379-8214,Y,friend_ref
+Emily Davis,58.0,"88,000",10/03/2022,chicago,emily.davis16@example.com,601-347-7894,1,partner
+Sarah Smyth,33.0,"$142,000",2020-02-09,AUSTIN, sarah.smyth71@example.com ,+1 (630) 900-1594,n,campaign_a
+Michael Jones,42.0,$66000 ,2021-09-20,denver,michael.jones21@example.com,+1 (471) 136-3379,n,
+John Williams,46.0,"$74,000",2020/07/23, Boston ,john.williams57@example.com,9608437685,0,campaign_a
+Jane Hall,32.0,"71,000",06/13/2022,new york,jane.hall32@example.com,697-093-1706,1,partner
+Jon Miller,38.0,"66,000",17/11/2024, Chicago ,jon.miller5@example.com,312-198-0418,1,
+Jane Williams,27.0,"118,000",2022/09/16, Austin ,jane.williams22@example.com,391-114-2817,True,friend_ref
+James Smith,23.0,"$159,000",2023-03-06,chicago,james.smith61@example.com  ,594-737-2132,1,
+Bob Davis,56.0," $158,000 ",11/17/2023,SEATTLE,bob.davis78@example.com,6486287203,no,partner
+David Miller,23.0,"144,000",26/10/2023, Chicago ,david.miller84@example.com,2037476775,yes,
+Jane Clark,46.0,$156000 ,10/10/2020,NEW-YORK,JANE.CLARK66@EXAMPLE.COM,155-348-2012,True,
+Michael Jones,51.0,86000,2022-01-26, New York,michael.jones57@example.com,808-981-2657,n,
+David Brown,30.0,"117,000",03/14/2023,austin,not_an_email,2047137271,False,campaign_a
+Jessica Davis,31.0," $151,000 ",09/11/2024, Chicago ,jessica.davis29@example.com,+1 (458) 476-0944,n,friend_ref
+Alice Davis,48.0," $98,000 ",03/05/2022,San Francisco,alice.davis21@example.com,1506662670,0,partner
+David Taylor,37.0,66000,2021/10/11,san francisco,david.taylor11@example.com  ,+1 (028) 671-2007,false,campaign_a
+Emily Taylor,28.0,,2020-01-20,New York,emily.taylor25@example.com,7149498194,y,promo_2024
+Emma Taylor,64.0,$105000 ,09/10/2022,SAN-FRANCISCO,emma.taylor84@example.com,345-337-2201,0,
+Robert Smyth,67.0,"$97,000",12/19/2024, Chicago ,robert.smyth91@example.com,0526351004,1,campaign_a
+Emma Johnson,64.0," $141,000 ",28/01/2021, Denver ,emma.johnson33@example.com,5202389743,Y,
+Charlie Taylor,180.0,"109,000",03/11/2021, Chicago ,charlie.taylor68@example.com,999-360-7984,false,
+Sarah Clark,51.0," $122,000 ",27/06/2021,Denver,sarah.clark58@example.com,039-464-0830,yes,
+Jon Brown,68.0,126000,2024/11/02,SEATTLE,jon.brown75@example.com,+1 (413) 685-2830,Y,
+Emma Smith,32.0,130000,14/03/2023,new york ,EMMA.SMITH94@EXAMPLE.COM,4881121031,y,
+Emma Jones,51.0," $106,000 ",2022-02-12,new york,emma.jones46@example.com,840-911-2252,Y,
+Charlie Miller,47.0," $69,000 ",2023-10-24,DENVER,charlie.miller96@example.com,787-655-3007,Y,campaign_a
+David Hall,27.0," $57,000 ",2024-09-25,Denver,david.hall76@example.com,851-905-3486,true,friend_ref
+Robert Brown,48.0,112000,08/10/2020,DENVER,robert@,+1 (521) 289-9151,false,
+Jon Johnson,25.0," $152,000 ",02/26/2024,seattle,JON.JOHNSON71@EXAMPLE.COM,046-154-0211,0,
+James Jones,57.0,"$76,000",2022-03-06,Austin,james.jones81@example.com,+1 (228) 360-8493,1,
+Emily Miller,59.0,119000,2022-04-20,SAN-FRANCISCO,emily.miller91@example.com,7016934292,n,
+John Williams,30.0,"$80,000",21/01/2024,San Francisco,john.williams92@example.com,6153722155,true,
+Alice Clark,64.0,"129,000",2023/08/09,san francisco ,alice.clark7@example.com,+1 (200) 784-3614,1,partner
+James Wilson,36.0,133000,09/07/2023,new york,james.wilson62@example.com,0376388214,true,campaign_a
+Robert Miller,37.0,"77,000",19/10/2024,New York,robert.miller81@example.com,2058695073,1,
+James Brown,60.0,"$90,000",20/08/2023,seattle,james.brown32@example.com,+1 (573) 857-3680,y,
+Jessica Smith,26.0,$115000 ,24/04/2021,san francisco, jessica.smith28@example.com ,+1 (961) 497-3153,true,friend_ref
+John Davis,66.0,$152000 ,2021-07-11, Boston ,john.davis12@example.com,9406557820,Y,
+Jane Johnson,35.0,$82000 ,15/11/2020,San Francisco,jane.johnson80@example.com  ,+1 (354) 621-2760,y,partner
+Jon Smyth,28.0,"134,000",12/17/2022,denver,jon.smyth58@example.com,+1 (893) 762-9745,N,promo_2024
+Alice Miller,27.0,"59,000",2020-04-24,CHICAGO,alice.miller72@example.com,9208283230,n,
+Jon Jones,30.0,$50000 ,05/04/2023,Seattle,jon.jones90@example.com,971-681-5724,yes,promo_2024
+Jessica Hall,62.0,"55,000",02/15/2023,New York,jessica.hall8@example.com,+1 (902) 556-1844,y,partner
+Bob Davis,40.0,"$145,000",2022-07-16,Seattle,bob.davis65@example.com  ,+1 (004) 365-5158,1,
+Alice Miller,45.0,91000,2021-10-13,SAN-FRANCISCO,alice.miller71@example.com,0633699879,Y,friend_ref
+Jane Smyth,47.0,"$112,000",2024-09-24,NEW-YORK,jane.smyth34@example.com,287-738-3638,Y,
+Robert Miller,63.0,138000,2023-05-06, Seattle ,robert.miller32@example.com,258-631-4417,Y,
+Charlie Jones,,74000,22/09/2022, Denver ,charlie.jones38@example.com,0176464489,yes,promo_2024
+Charlie Williams,68.0," $104,000 ",11/23/2020,seattle,charlie.williams5@example.com,4333353849,n,promo_2024
+Jon Smyth,29.0,"122,000",03/10/2021,BOSTON,jon.smyth64@example.com,5306011987,0,partner
+James Wilson,23.0," $48,000 ",2020/06/25,Boston,james.wilson15@example.com,8036577449,yes,friend_ref
+David Jones,41.0,"$148,000",11/25/2024, Seattle ,david.jones14@example.com,+1 (687) 509-2632,n,friend_ref
+Jon Williams,27.0,49000,2021/09/18, Austin ,jon.williams96@example.com,+1 (053) 766-6081,yes,friend_ref
+Jessica Smith,60.0,"$156,000",Mar 22 2023,seattle,jessica.smith10@example.com,1234550688,0,
+Michael Clark,40.0,"$50,000",2021-05-18,san francisco ,michael.clark68@example.com,5437882603,yes,
+Charlie Davis,," $117,000 ",10/05/2020,Boston,charlie.davis3@example.com,4926999699,True,partner
+Jon Wilson,46.0,"117,000",2021-06-19,chicago,missingdot@domain,4993231234,False,
+John Miller,47.0,$103000 ,15/11/2020,Seattle,john.miller96@example.com,389-359-5382,true,campaign_a
+David Clark,49.0,"115,000",10/25/2023,new york ,david.clark70@example.com,123,0,promo_2024
+Emily Clark,43.0,"$141,000",04/25/2022,san francisco ,emily.clark52@example.com,4840027300,1,
+John Smyth,64.0,123000,Jan 03 2020,DENVER,john.smyth68@example.com,1491507628,1,promo_2024
+Robert Jones,50.0,$81000 ,Jan 23 2021,SAN-FRANCISCO,robert.jones18@example.com,6292508177,False,promo_2024
+James Brown,38.0,"69,000",2021-08-08, New York,james.brown17@example.com,2356178170,Y,
+Sarah Johnson,37.0,130000,08/16/2021, New York,sarah.johnson49@example.com,123,1,
+John Smyth,50.0,"$77,000",2023-08-18, Austin ,john.smyth19@example.com,+1 (782) 210-2179,Y,
+Michael Miller,68.0,"101,000",28/04/2023,SAN-FRANCISCO,michael.miller15@example.com,5605397079,no,
+Robert Smith,31.0,46000,18/07/2020,AUSTIN,robert.smith11@example.com,3552165058,1,
+Robert Smyth,42.0," $103,000 ",09/19/2020,seattle,robert.smyth31@example.com,4802205093,False,campaign_a
+Michael Brown,61.0,"$125,000",2020/05/12,boston,michael.brown81@example.com,0715238676,y,
+Sarah Davis,26.0,$129000 ,2023/10/18,CHICAGO,sarah.davis50@example.com,9687225893,True,
+Michael Smith,45.0,"$79,000",07/13/2022,austin,michael.smith88@example.com  ,1248255442,n,
+Jessica Taylor,30.0," $139,000 ",27/07/2022,chicago,jessica.taylor25@example.com,9156241528,y,campaign_a
+David Johnson,66.0," $112,000 ",2022-02-08,seattle,david.johnson72@example.com,078-468-5095,true,
+Alice Brown,58.0,"$151,000",16/10/2023,Boston,alice.brown7@example.com,+1 (593) 401-5364,no,
+Charlie Williams,35.0," $105,000 ",2020/04/26,new york ,charlie.williams58@example.com  ,421-410-5276,False,
+Michael Smith,," $75,000 ",09/28/2024,seattle,MICHAEL.SMITH52@EXAMPLE.COM,+1 (866) 059-8678,y,
+Robert Jones,39.0," $88,000 ",06/26/2023, Seattle ,robert.jones92@example.com,+1 (824) 911-6502,yes,
+James Brown,26.0,"$61,000",03/06/2022,chicago,james.brown1@example.com,8368214448,N,
+Emma Hall,50.0,$82000 ,01/12/2021,san francisco,emma.hall47@example.com,+1 (254) 318-3281,no,
+Sarah Johnson,25.0,"$46,000",04/14/2024,Denver,sarah.johnson63@example.com,+1 (750) 827-6817,false,
+Charlie Brown,30.0," $155,000 ",2020-06-05, Boston ,charlie.brown66@example.com,768-316-0827,0,friend_ref
+Emma Hall,33.0,48000,05/03/2021,boston,emma.hall95@example.com,+1 (165) 914-3882,Y,
+Alice Taylor,39.0,$107000 ,2023/04/06,denver,ALICE.TAYLOR38@EXAMPLE.COM,+1 (449) 791-2799,y,
+Jane Smith,55.0,"$137,000",08/23/2021,chicago,jane.smith18@example.com,+1 (832) 201-2560,yes,
+Michael Davis,58.0,"132,000",11/17/2022,SEATTLE,michael.davis24@example.com,003-044-3619,no,
+Jessica Johnson,58.0," $138,000 ",2022-11-01,San Francisco,jessica.johnson39@example.com,830-930-9671,no,
+John Clark,65.0,$103000 ,2023-11-05,san francisco ,john.clark15@example.com,+1 (111) 661-2201,y,partner
+Alice Williams,49.0," $71,000 ",2020/11/06,seattle,alice.williams84@example.com,812-421-1408,false,campaign_a
+Jane Johnson,,69000,2022-12-13, Seattle , jane.johnson95@example.com ,+1 (995) 297-0137,1,campaign_a
+Michael Jones,23.0,"54,000",2020-03-16, Austin ,michael.jones55@example.com,738-740-2990,1,promo_2024
+David Williams,28.0,"78,000",04/23/2020,san francisco ,david.williams5@example.com  ,5679756491,false,
+David Johnson,38.0,"$45,000",2020-09-02,SAN-FRANCISCO,david.johnson66@example.com,+1 (683) 176-4172,yes,
+James Hall,23.0,58000,03/08/2020, Boston ,james.hall66@example.com,307-351-0458,1,
+Robert Williams,56.0,131000,2023/07/23,New York, robert.williams77@example.com ,8053396274,y,
+Sarah Smyth,52.0,N/A,2022/07/14,seattle,sarah.smyth13@example.com,+1 (901) 107-9771,N,friend_ref
+Michael Wilson,67.0," $79,000 ",2020-06-08,New York  ,michael.wilson41@example.com  ,9809497698,n,
+Emma Clark,40.0,"$93,000",04/16/2021, New York,emma.clark7@example.com,332-562-3899,False,
+John Smyth,64.0,$72000 ,15/09/2020, Boston , john.smyth14@example.com ,0418135998,0,promo_2024
+Jon Davis,59.0," $129,000 ",2020/02/18,New York  , jon.davis34@example.com ,758-839-7857,yes,
+John Miller,33.0," $93,000 ",2020/05/20, Austin ,john.miller12@example.com,2879429688,Y,partner
+Emily Clark,67.0,"$160,000",07/04/2024,NEW-YORK,emily.clark55@example.com,3274883565,Y,partner
+Jane Brown,66.0," $151,000 ",18/07/2023,Boston,jane.brown93@example.com,+1 (047) 842-1702,y,
+Charlie Taylor,56.0," $45,000 ",2024/04/09,denver,charlie.taylor69@example.com,0624672879,no,
+Jon Williams,68.0," $129,000 ",2021/04/23,Denver,jon.williams14@example.com,6052304588,yes,campaign_a
+Bob Brown,49.0,"49,000",2022/05/01,austin,bob.brown52@example.com,7182498980,1,
+Michael Johnson,55.0,"58,000",2022/10/06,NEW-YORK,michael.johnson81@example.com,6989396987,N,promo_2024
+Charlie Jones,25.0,"123,000",2024-11-06, Seattle ,charlie.jones88@example.com,3605117160,True,friend_ref
+David Jones,28.0,78000,2022/10/02,san francisco,not_an_email,9942489420,true,partner
+David Davis,32.0,nan,07/28/2022,Austin,david.davis63@example.com,+1 (097) 453-3890,false,
+David Miller,48.0,"$82,000",07/21/2020,denver,david.miller78@example.com,0062212242,0,partner
+Bob Miller,28.0,"$80,000",06/28/2020,SAN-FRANCISCO,bob.miller69@example.com,008-017-9867,no,
+Sarah Jones,30.0,97000,2021/11/26,Austin, sarah.jones10@example.com ,0384375365,True,
+Michael Jones,54.0,"$61,000",25/12/2024,denver,michael.jones65@example.com,4006445475,no,
+Alice Johnson,68.0," $132,000 ",2020/08/15,BOSTON,alice.johnson98@example.com,272-038-8621,True,
+Jessica Smyth,38.0,"126,000",20/07/2020,SEATTLE,jessica.smyth42@example.com,2493534001,0,
+Michael Smyth,38.0,130000,2022-05-14,DENVER,michael.smyth69@example.com,5179937810,N,friend_ref
+Emily Taylor,54.0," $156,000 ",2023/10/19,new york ,emily.taylor76@example.com,904-579-2714,n,
+Jon Hall,30.0," $151,000 ",15/10/2021,SEATTLE,jon.hall67@example.com,1218706293,yes,friend_ref
+Jane Johnson,,"$158,000",2020/02/23,New York, jane.johnson60@example.com ,898-761-0814,yes,friend_ref
+Michael Brown,54.0,$145000 ,26/07/2022,chicago,michael.brown25@example.com,123,true,partner
+Emma Smyth,,$159000 ,2023-05-03,Chicago,emma.smyth2@example.com,5411340785,False,
+Sarah Davis,57.0,$100000 ,10/04/2024,new york,sarah.davis49@example.com,9626970838,False,
+Michael Clark,23.0,$120000 ,2021-06-15,BOSTON,michael.clark73@example.com,932-012-6578,yes,
+Jon Wilson,58.0,"$62,000",06/11/2023,Denver,jon.wilson16@example.com,1274692118,true,
+Robert Taylor,31.0,106000,2024/10/03,austin,robert.taylor7@example.com,+1 (454) 218-5457,1,friend_ref
+John Taylor,22.0,"$47,000",13/11/2020,san francisco ,john.taylor91@example.com,0723247282,true,
+Jon Davis,50.0,$62000 ,07/18/2020,seattle,JON.DAVIS1@EXAMPLE.COM,+1 (801) 195-0927,Y,
+Jane Miller,36.0,$155000 ,05/10/2020,New York  ,JANE.MILLER6@EXAMPLE.COM,950-074-1894,Y,
+Sarah Wilson,48.0,121000,2022-08-25,AUSTIN,sarah.wilson53@example.com  ,+1 (827) 348-1310,false,partner
+Alice Clark,68.0," $77,000 ",28/06/2021,San Francisco,alice.clark54@example.com,4860673983,True,
+Michael Brown,62.0,$83000 ,09/02/2021,SAN-FRANCISCO,michael.brown43@example.com,+1 (406) 579-5515,False,
+Jessica Smith,42.0,108000,2020-11-20,Seattle, jessica.smith30@example.com ,+1 (786) 190-2547,N,
+Emily Smith,39.0,"55,000",22/02/2020, Austin ,emily.smith24@example.com,9500260151,false,campaign_a
+Emma Clark,53.0,"101,000",2021-08-20, Seattle ,emma.clark46@example.com,503-100-6493,N,promo_2024
+John Brown,49.0,,02/03/2022,chicago, john.brown81@example.com ,+1 (599) 285-5359,1,
+John Miller,49.0," $150,000 ",2020/02/18,Austin,john.miller92@example.com,3784233944,n,
+David Davis,43.0,"72,000",Jan 03 2022,AUSTIN,david.davis28@example.com,+1 (262) 417-8429,False,friend_ref
+Alice Williams,24.0,$127000 ,2020-06-08, Chicago ,alice.williams82@example.com,6843021166,yes,
+Emily Jones,57.0,$114000 ,28/10/2022, Austin ,emily.jones12@example.com,+1 (642) 603-3620,false,
+Jane Smyth,66.0,$45000 ,02/26/2020,CHICAGO,jane.smyth21@example.com,023-621-9215,False,promo_2024
+Emily Jones,54.0,113000,2022-09-18,Seattle,emily.jones94@example.com,7721688005,N,friend_ref
+Jon Wilson,33.0,80000,2022-01-22,austin,jon.wilson66@example.com,7200283948,y,friend_ref
+John Brown,63.0," $61,000 ",02/14/2020,NEW-YORK,john.brown74@example.com,+1 (020) 203-0423,0,
+Jessica Johnson,24.0,"142,000",02/14/2024,Boston,jessica.johnson7@example.com,+1 (005) 937-7756,True,
+James Smyth,27.0,"$158,000",2023-05-13,Boston,james.smyth21@example.com,+1 (310) 438-4196,no,friend_ref
+Jon Miller,57.0,$152000 ,2023-08-25,Austin,jon.miller50@example.com,219-865-5049,Y,
+David Miller,36.0,"$89,000",2022/11/20,SAN-FRANCISCO, david.miller22@example.com ,6261142436,Y,
+Charlie Brown,54.0," $50,000 ",2023-10-22,boston,charlie.brown95@example.com,+1 (341) 996-4338,y,campaign_a
+Emma Johnson,37.0,"$70,000",02/03/2021,Chicago,emma.johnson86@example.com,5457694757,true,campaign_a
+Alice Jones,39.0," $138,000 ",2024-07-26,san francisco,alice.jones56@example.com,1254508095,true,
+Jessica Jones,45.0,95000,04/03/2023,san francisco,jessica.jones2@example.com,235-914-2614,True,
+Alice Johnson,41.0,"$148,000",14/10/2023,Austin,alice.johnson85@example.com,0081785221,True,
+Jane Williams,54.0,78000,Jan 04 2023, Chicago ,jane.williams25@example.com,0865237772,n,
+John Smyth,,134000,2021-08-18,Chicago,john.smyth4@example.com,8000272214,n,
+John Taylor,29.0,$72000 ,2024-11-23,chicago,john.taylor64@example.com,3136955286,y,
+Emily Davis,61.0,"159,000",06/03/2021,denver,emily.davis82@example.com,3938992045,n,friend_ref
+Jane Williams,24.0,"$56,000",02/08/2024,AUSTIN,jane.williams50@example.com,+1 (182) 360-1071,Y,friend_ref
+Michael Clark,53.0,$152000 ,09/28/2022,seattle,michael.clark52@example.com,422-332-2280,y,
+Emily Hall,65.0,"68,000",2022/07/02,seattle,emily.hall24@example.com,+1 (535) 063-7311,Y,campaign_a
+Jon Williams,57.0,"$143,000",2024-06-05, New York,jon.williams85@example.com,260-846-3975,0,
+Charlie Brown,64.0,$56000 ,02/03/2022,Seattle,charlie.brown43@example.com  ,+1 (196) 939-5787,0,friend_ref
+John Brown,26.0,$128000 ,2020-03-24,san francisco,john.brown20@example.com,123,True,
+Jon Johnson,60.0,"68,000",2023-11-13,AUSTIN,jon.johnson59@example.com,8897865339,no,partner
+Charlie Brown,59.0,"68,000",02/03/2020,San Francisco,charlie.brown16@example.com,123,yes,
+David Wilson,49.0," $83,000 ",10/15/2023,AUSTIN,david.wilson12@example.com,+1 (560) 450-0635,n,
+Robert Miller,50.0," $157,000 ",Mar 19 2022,CHICAGO,ROBERT.MILLER29@EXAMPLE.COM,9702551282,n,campaign_a
+Sarah Brown,40.0,"100,000",06/25/2022, Seattle ,sarah.brown38@example.com,+1 (414) 916-9993,N,campaign_a
+Bob Taylor,48.0," $112,000 ",2021-03-08, Austin ,bob.taylor76@example.com,9739889413,False,
+John Hall,52.0," $160,000 ",2022/04/10,San Francisco,john.hall48@example.com,220-300-4496,N,promo_2024
+Jessica Smith,35.0,104000,2023/06/17,SAN-FRANCISCO,jessica.smith25@example.com,708-619-9314,N,
+David Williams,45.0,,Mar 07 2022,New York,david.williams21@example.com,+1 (033) 474-2463,n,partner
+Michael Hall,23.0,nan,10/28/2021,BOSTON,michael.hall49@example.com,217-741-7430,n,
+James Jones,39.0,"88,000",24/06/2023,new york ,james.jones26@example.com,+1 (293) 020-2569,yes,
+Alice Williams,66.0,$160000 ,2023-06-27,CHICAGO,ALICE.WILLIAMS57@EXAMPLE.COM,995-530-2453,n,campaign_a
+Jessica Davis,30.0,,2022-08-03,san francisco ,jessica.davis12@example.com,224-050-7648,0,partner
+Charlie Brown,33.0,$51000 ,18/11/2022,Austin,charlie.brown69@example.com,7258122590,1,
+Michael Brown,31.0,"107,000",2021-08-19, Boston , michael.brown24@example.com ,123,no,
+John Davis,60.0," $58,000 ",10/09/2024,Chicago,john.davis23@example.com,171-222-7643,false,friend_ref
+Jane Smyth,38.0,$127000 ,2021-04-24,austin,jane.smyth89@example.com,444-704-8878,0,
+Jane Smith,54.0," $54,000 ",2022/04/26, Denver ,jane.smith64@example.com,2663295634,y,
+Charlie Taylor,44.0," $63,000 ",01/21/2021,San Francisco,charlie.taylor74@example.com,9411563029,1,
+Alice Davis,61.0,"130,000",2020-07-13,boston,alice.davis43@example.com,123,False,
+Jessica Williams,33.0,"57,000",06/24/2020,boston,jessica.williams66@example.com,+1 (582) 686-8764,False,
+Charlie Brown,30.0,"$131,000",2020/07/06,Seattle,charlie.brown57@example.com,+1 (585) 664-6419,true,promo_2024
+Sarah Johnson,34.0,"$84,000",05/06/2020,BOSTON,sarah.johnson69@example.com,4789117972,False,
+Robert Wilson,29.0,"$47,000",2021/07/14,New York  ,robert.wilson3@example.com,000-532-8538,Y,
+James Johnson,57.0," $90,000 ",27/07/2021,chicago,james.johnson85@example.com,+1 (007) 686-2763,True,friend_ref
+Jessica Wilson,35.0,$106000 ,2020-09-11,SEATTLE,jessica.wilson81@example.com,123,no,
+Emily Wilson,60.0," $131,000 ",12/08/2024,denver,emily.wilson24@example.com,1875067761,false,friend_ref
+John Clark,37.0,"124,000",2023/10/15,Seattle,john.clark15@example.com,+1 (159) 698-3845,Y,
+Robert Hall,47.0,"142,000",2024-06-19,san francisco,robert.hall18@example.com,989-925-5394,0,friend_ref
+Sarah Taylor,61.0,120000,2020/08/19, New York,not_an_email,+1 (897) 474-8599,True,
+Sarah Wilson,40.0,111000,2021-07-24, Denver ,sarah.wilson49@example.com,+1 (044) 509-2860,yes,
+Jane Davis,25.0,,05/18/2021, New York,jane.davis46@example.com,088-983-0574,False,campaign_a
+Jessica Hall,37.0,None,2022-01-02,new york,jessica.hall28@example.com,6619953056,n,campaign_a
+David Davis,68.0,"$128,000",2024/08/06,Seattle,david.davis83@example.com  ,365-103-4444,0,
+Charlie Miller,41.0,"93,000",02/11/2021,SEATTLE,charlie.miller79@example.com,2562221905,true,
+John Brown,56.0,145000,2022/10/08, Austin ,john.brown42@example.com,+1 (383) 507-1245,y,promo_2024
+John Hall,27.0,$53000 ,2021/11/05,san francisco,john.hall64@example.com,8839585585,Y,friend_ref
+Robert Jones,53.0,$55000 ,2020-01-11, New York,ROBERT.JONES68@EXAMPLE.COM,914-774-4735,0,campaign_a
+Jon Davis,58.0,78000,04/02/2024,NEW-YORK,jon.davis30@example.com,3318361133,y,
+John Wilson,44.0," $106,000 ",04/01/2023,austin,john.wilson72@example.com,1521746535,True,
+Michael Taylor,34.0,$156000 ,2023/02/24,Denver,michael.taylor57@example.com,+1 (969) 143-3629,1,partner
+Bob Jones,23.0,"$59,000",10/18/2024,new york, bob.jones62@example.com ,+1 (521) 189-6844,true,campaign_a
+Sarah Clark,57.0,$92000 ,11/23/2022,SEATTLE,sarah.clark97@example.com,1902217978,no,campaign_a
+Michael Wilson,43.0,112000,2022-06-26,san francisco,michael.wilson35@example.com,7286811230,True,
+Jon Taylor,43.0,"$158,000",28/11/2024,san francisco,jon.taylor14@example.com,5528669335,True,
+John Hall,34.0,"$95,000",19/02/2020,Austin,john.hall75@example.com,+1 (829) 742-5513,yes,campaign_a
+Jessica Wilson,24.0,"52,000",2022/04/23,Denver,jessica.wilson27@example.com,8736627135,n,
+James Taylor,-10.0,$156000 ,06/21/2020,New York  ,JAMES.TAYLOR58@EXAMPLE.COM,+1 (663) 979-2551,1,promo_2024
+Emily Johnson,23.0," $114,000 ",2023/11/13,denver,emily.johnson1@example.com,2816441610,false,friend_ref
+Charlie Wilson,45.0,"49,000",01/09/2024, Denver , charlie.wilson63@example.com ,7636281444,False,
+Alice Smith,," $78,000 ",06/10/2020,SEATTLE,alice.smith65@example.com,9874551358,no,
+Alice Smith,29.0,$141000 ,2022-12-25,BOSTON,alice.smith26@example.com,+1 (881) 873-8775,n,
+Bob Davis,67.0,N/A,12/02/2024,Austin,bob.davis66@example.com,+1 (028) 262-5420,y,friend_ref
+Jon Taylor,30.0,nan,Jan 02 2020,New York  ,jon.taylor89@example.com,1932453810,Y,friend_ref
+James Brown,57.0,$140000 ,14/10/2022,SEATTLE,JAMES.BROWN24@EXAMPLE.COM,422-404-3261,n,
+Michael Miller,22.0,$96000 ,2021-01-05,New York  ,michael.miller5@example.com,+1 (366) 219-5368,0,
+Charlie Smith,58.0,$48000 ,2021-10-15,New York,CHARLIE.SMITH25@EXAMPLE.COM,+1 (221) 138-6908,1,
+Jane Smyth,39.0,"$146,000",19/02/2023,NEW-YORK,jane.smyth71@example.com,+1 (707) 443-6023,y,
+Jane Smyth,35.0,"$79,000",2021-12-22,BOSTON,jane.smyth75@example.com,+1 (772) 690-3265,y,
+Jon Clark,,62000,12/12/2022, Austin , jon.clark15@example.com ,9158912686,True,campaign_a
+Emma Wilson,25.0," $109,000 ",05/15/2022,AUSTIN,emma.wilson4@example.com,819-190-7499,1,
+Robert Wilson,62.0,70000,05/18/2021,denver,robert.wilson66@example.com,+1 (082) 139-8654,yes,
+Jane Williams,22.0,"$87,000",2021-04-01,BOSTON,missingdot@domain,123,True,
+James Taylor,22.0,N/A,25/10/2023,New York,james.taylor31@example.com,7989790608,no,partner
+Emma Brown,," $152,000 ",22/05/2024,austin,emma.brown32@example.com,3711815198,y,campaign_a
+Jane Smith,26.0,"86,000",2022-07-14,SAN-FRANCISCO,jane.smith58@example.com,+1 (994) 494-6672,True,
+Emily Hall,27.0,"64,000",09/15/2021,new york ,emily.hall1@example.com,2085817452,n,
+Jane Williams,32.0," $143,000 ",09/23/2021,CHICAGO,jane.williams14@example.com,125-590-4610,true,
+John Smith,51.0,"56,000",Mar 19 2021,new york ,john.smith9@example.com  ,4850766534,true,friend_ref
+Emma Miller,28.0,"87,000",16/06/2020,SAN-FRANCISCO,emma.miller94@example.com,435-861-7682,Y,
+Emma Clark,,$98000 ,2022/12/26,san francisco,emma.clark20@example.com,1976878494,False,
+Alice Jones,54.0,$117000 ,05/03/2022,New York,alice.jones41@example.com,4046682121,False,campaign_a
+Jane Jones,66.0,"$81,000",2020/02/22,chicago, jane.jones26@example.com ,7306343594,N,
+Michael Brown,47.0,"$144,000",2022-02-27,SEATTLE,michael.brown6@example.com,5434123016,1,
+Alice Davis,54.0,"52,000",23/01/2021,San Francisco,alice.davis14@example.com,9990114003,n,
+Robert Davis,63.0,"$50,000",03/25/2023,Boston,robert.davis88@example.com,084-194-7855,0,
+Charlie Wilson,57.0,$156000 ,2024/12/01,San Francisco,charlie.wilson18@example.com,0371616088,y,
+Alice Clark,29.0,107000,Jan 15 2021,SEATTLE,alice.clark72@example.com,123,y,campaign_a
+Alice Johnson,29.0,$49000 ,2024/11/25,san francisco,alice.johnson71@example.com,6706751691,false,friend_ref
+Jon Jones,41.0,"$94,000",01/08/2020,New York  ,jon.jones26@example.com,842-431-9839,no,
+John Brown,26.0,"85,000",03/04/2020,New York  ,john.brown10@example.com,+1 (864) 633-9534,false,
+Jon Brown,53.0," $148,000 ",2023/02/11,AUSTIN,jon.brown32@example.com,1281775123,no,
+Bob Johnson,51.0,$138000 ,03/10/2020,Austin,bob.johnson56@example.com,546-772-0517,True,
+Charlie Miller,63.0,"$106,000",02/16/2021, Denver ,charlie.miller40@example.com,123,False,
+Bob Miller,33.0,151000,2020/08/14,BOSTON,bob.miller33@example.com,6327135386,y,
+Michael Miller,64.0,147000,13/09/2024,BOSTON,michael.miller23@example.com,534-050-8927,false,
+Emma Miller,42.0,$52000 ,2024/10/15,Chicago,emma.miller91@example.com,6190384227,0,friend_ref
+John Hall,28.0,$54000 ,2022/11/16,san francisco ,john.hall78@example.com,6204298514,n,
+Jane Smyth,,"148,000",Jan 06 2021,DENVER,JANE.SMYTH73@EXAMPLE.COM,2647106801,n,promo_2024
+David Williams,24.0,"70,000",2021/07/27,Austin,david.williams24@example.com,+1 (931) 729-4763,n,promo_2024
+Robert Miller,44.0," $123,000 ",23/02/2022, Denver ,robert.miller95@example.com  ,+1 (272) 812-9163,False,promo_2024
+Jane Miller,32.0," $66,000 ",2022/06/07,BOSTON,jane.miller34@example.com,5070886406,yes,
+Michael Smith,32.0,"66,000",06/25/2020,Boston,michael.smith31@example.com,+1 (890) 932-2533,y,
+Jon Smith,44.0,"$52,000",12/08/2024,SAN-FRANCISCO,jon.smith37@example.com,036-988-8439,y,
+Alice Miller,23.0," $140,000 ",02/05/2021,san francisco,alice.miller97@example.com,+1 (907) 596-5999,y,
+Emma Miller,45.0,"$53,000",03/20/2023,San Francisco,emma.miller83@example.com,+1 (759) 192-2671,false,
+David Johnson,54.0,96000,2023-02-05, Austin ,david.johnson80@example.com,+1 (300) 992-8452,N,
+Charlie Hall,39.0,"143,000",2020-10-21,SAN-FRANCISCO,charlie.hall39@example.com,8779724792,y,friend_ref
+Robert Brown,29.0,"$139,000",2022/09/16, Boston ,robert.brown6@example.com,9333299865,y,
+Robert Wilson,55.0,109000,07/09/2024, Boston ,robert.wilson42@example.com,7262084672,n,campaign_a
+Robert Jones,33.0,"$89,000",09/06/2020,new york,robert.jones94@example.com,624-728-6394,y,friend_ref
+Bob Smyth,60.0,$98000 ,2021-12-15,chicago,BOB.SMYTH18@EXAMPLE.COM,123,n,promo_2024
+Robert Smyth,56.0,"62,000",2022-08-03,seattle,robert.smyth76@example.com,+1 (060) 827-7056,Y,promo_2024
+Emma Miller,55.0,"$90,000",11/10/2020,denver,emma.miller60@example.com,123,False,
+Robert Smyth,28.0,80000,2020/12/07, Austin ,robert.smyth23@example.com,685-760-6349,true,promo_2024
+Emma Jones,23.0,$151000 ,19/10/2024, Denver ,emma.jones23@example.com,+1 (248) 374-4417,1,friend_ref
+Michael Miller,22.0,156000,24/06/2024, Seattle ,michael.miller49@example.com  ,904-723-8641,false,
+Jessica Jones,33.0,137000,2021-06-25, Boston ,jessica.jones5@example.com,8146047614,true,
+Emma Smith,63.0,$89000 ,2022/07/28,AUSTIN,emma.smith17@example.com,3681541858,y,
+Robert Johnson,43.0,None,07/01/2024,Seattle,robert.johnson31@example.com,+1 (605) 033-7469,1,
+Emma Clark,29.0,"62,000",2021/07/14,San Francisco,emma.clark74@example.com,9087886538,yes,
+James Williams,32.0," $133,000 ",2024-08-13,SEATTLE,james.williams95@example.com,5049221704,no,
+David Clark,33.0,"$142,000",2023-03-19,BOSTON,david.clark61@example.com,9289198271,n,friend_ref
+Emma Smyth,41.0,$66000 ,2024-05-06,Austin,emma.smyth27@example.com,3135490145,yes,friend_ref
+Jon Taylor,60.0,"79,000",09/24/2024,CHICAGO,jon.taylor85@example.com,217-816-7806,n,campaign_a
+Emily Wilson,38.0,"119,000",2024-02-11,Seattle,emily.wilson26@example.com,1709264070,True,promo_2024
+Emma Johnson,48.0,128000,2022-09-11,austin,emma.johnson85@example.com,+1 (889) 592-7411,False,partner
+Jessica Smyth,57.0,,2020-04-20,san francisco,jessica.smyth59@example.com,+1 (263) 444-3596,true,
+Michael Clark,22.0,"82,000",03/22/2022,DENVER, michael.clark28@example.com ,2375302849,yes,
+David Clark,-10.0,"85,000",01/12/2022,DENVER,david.clark29@example.com,8187540364,no,
+Robert Taylor,67.0,"64,000",2021-04-14,AUSTIN,robert.taylor49@example.com,9864912594,Y,friend_ref
+Robert Smith,32.0," $117,000 ",Jan 13 2021,chicago,robert.smith51@example.com,+1 (996) 235-6999,N,friend_ref
+Alice Jones,54.0,$108000 ,Mar 12 2024,DENVER,alice.jones2@example.com,8208493153,False,
+Jane Miller,-3.0,$51000 ,2023-03-27,New York,jane.miller40@example.com,049-134-1038,Y,partner
+Jane Smith,46.0,"140,000",11/01/2022,SEATTLE,jane.smith8@example.com,309-766-9194,False,promo_2024
+Emily Jones,64.0,"$125,000",2023/10/14,austin,emily.jones13@example.com,+1 (572) 404-3474,n,friend_ref
+Emma Clark,25.0,"108,000",02/16/2021, Seattle ,emma.clark8@example.com  ,+1 (202) 599-9193,0,
+Bob Hall,50.0,"$122,000",2022-08-14,SAN-FRANCISCO,bob.hall57@example.com,235-107-6519,N,
+James Jones,32.0,120000,2020/05/12, New York, james.jones25@example.com ,858-055-8115,False,
+Charlie Williams,,"$105,000",01/05/2020,Seattle,charlie.williams2@example.com,4184039822,False,
+James Johnson,56.0,132000,2020-11-15,Denver,james.johnson20@example.com,+1 (516) 469-3335,yes,partner
+Bob Brown,25.0,$152000 ,Jan 17 2023,Denver,bob.brown6@example.com  ,1991843113,1,
+Charlie Wilson,47.0,"$129,000",2020/10/21, Chicago ,charlie.wilson5@example.com,220-539-7077,0,promo_2024
+Jessica Wilson,27.0,53000,12/03/2023,boston,jessica.wilson94@example.com,7662623596,y,promo_2024
+Robert Wilson,57.0,"45,000",2023-09-13,Chicago, robert.wilson43@example.com ,+1 (066) 360-5028,Y,
+Jessica Smith,24.0,"$66,000",01/11/2021,Seattle,jessica.smith47@example.com,5237597953,1,
+Sarah Hall,51.0,$149000 ,11/11/2022,SEATTLE,sarah.hall35@example.com,+1 (205) 489-4453,yes,promo_2024
+Robert Wilson,35.0,152000,13/07/2022,SEATTLE,robert.wilson22@example.com,217-970-5660,1,campaign_a
+Michael Miller,62.0,$98000 ,03/07/2020, New York,michael.miller9@example.com,153-017-3167,True,
+John Jones,37.0,$84000 ,2024/05/02,san francisco ,john.jones34@example.com,1579057191,True,
+Robert Brown,46.0,"115,000",2021/06/23,DENVER,robert.brown34@example.com,+1 (680) 570-2377,true,
+John Clark,,"107,000",28/04/2021,new york,john.clark89@example.com,3239644028,1,partner
+David Taylor,37.0,"135,000",12/18/2021,denver,david.taylor84@example.com  ,2091401693,true,
+Bob Davis,60.0,None,2022-06-28,Boston,bob.davis43@example.com,260-756-9991,yes,partner
+James Brown,49.0,"137,000",2021/08/15,san francisco ,james.brown60@example.com,680-664-7070,yes,
+Charlie Johnson,68.0,$126000 ,02/12/2022, Seattle ,charlie.johnson64@example.com,+1 (675) 826-7625,1,promo_2024
+Jessica Smith,44.0,$146000 ,2022-07-24,san francisco,jessica.smith37@example.com,9793183997,False,campaign_a
+Sarah Hall,42.0,46000,26/12/2024,SEATTLE,sarah.hall19@example.com,+1 (643) 223-9461,True,
+Michael Clark,61.0,"88,000",2022-01-01,New York  ,michael.clark24@example.com,2239847422,N,
+Jessica Wilson,50.0,$114000 ,06/22/2020,denver,jessica.wilson9@example.com  ,134-956-4799,yes,campaign_a
+Michael Miller,46.0," $131,000 ",Jan 28 2021,BOSTON,michael.miller20@example.com,123,1,
+Charlie Hall,64.0,96000,06/16/2022,AUSTIN,charlie.hall13@example.com,7640006875,y,
+John Jones,28.0,159000,2022/05/03, New York,bad@@domain.com,3868608357,n,
+John Taylor,63.0,"$67,000",02/12/2022, Chicago ,john.taylor4@example.com,4134909619,False,friend_ref
+Jessica Brown,45.0," $79,000 ",2020-05-11,chicago,jessica.brown60@example.com,+1 (674) 809-5739,false,
+Emily Wilson,32.0,77000,2021-11-28,new york ,emily.wilson30@example.com,+1 (892) 584-9073,n,
+Robert Davis,51.0,"$91,000",2022/02/17,BOSTON,robert.davis95@example.com,8230882958,true,
+David Johnson,23.0," $91,000 ",12/20/2023,san francisco ,david.johnson22@example.com,+1 (483) 173-0662,Y,promo_2024
+Charlie Smyth,40.0,$158000 ,06/19/2022,Denver,charlie.smyth54@example.com,0623272371,y,friend_ref
+Emma Clark,49.0," $79,000 ",01/22/2023,Denver,emma.clark60@example.com,4176755398,True,promo_2024
+Jessica Davis,59.0," $108,000 ",09/19/2020,boston,jessica.davis48@example.com,6268384887,yes,partner
+Jon Johnson,62.0,"$122,000",2022-12-03,san francisco,jon.johnson20@example.com,8861820706,yes,promo_2024
+Emma Taylor,57.0," $115,000 ",2021/04/09,san francisco ,emma.taylor85@example.com,0350675789,n,friend_ref
+Charlie Jones,37.0,"143,000",02/11/2021,BOSTON,charlie.jones44@example.com,5705218799,N,campaign_a
+John Brown,26.0,"$106,000",03/08/2020,chicago,john.brown7@example.com,7156891097,yes,friend_ref
+Alice Clark,38.0," $105,000 ",25/01/2022, Chicago ,alice.clark99@example.com,401-632-9573,no,
+Emma Jones,31.0,"$74,000",18/07/2024,austin,emma.jones91@example.com,1585423324,no,
+Emily Hall,23.0,71000,2022/07/28,chicago,emily.hall91@example.com,+1 (159) 584-1749,yes,
+Jane Johnson,57.0,151000,04/26/2020,new york,jane.johnson36@example.com,094-837-7402,1,
+Emily Williams,62.0,"$140,000",2024/12/21,San Francisco, emily.williams91@example.com ,+1 (667) 719-6666,false,friend_ref
+Bob Johnson,30.0,"134,000",2022-10-19,Denver,bob.johnson10@example.com,768-367-5901,y,campaign_a
+Jessica Miller,35.0,154000,2020/08/10,NEW-YORK,jessica.miller47@example.com,6018637263,N,partner
+Sarah Clark,33.0,$101000 ,2022-02-10, Chicago ,sarah.clark4@example.com,+1 (850) 255-1344,True,
+Jane Johnson,37.0,53000,2022-05-13,seattle,jane.johnson48@example.com,325-114-9788,y,promo_2024
+Bob Smith,63.0," $57,000 ",01/23/2021, Seattle ,bob.smith65@example.com  ,+1 (873) 143-9151,1,
+David Johnson,," $54,000 ",2023/02/02,Boston,david.johnson81@example.com,+1 (257) 068-0269,N,
+Bob Johnson,,"51,000",07/28/2024,boston,bob.johnson83@example.com,052-241-1420,no,
+Robert Taylor,47.0,"76,000",05/03/2024,seattle,ROBERT.TAYLOR18@EXAMPLE.COM,3922205620,yes,promo_2024
+James Williams,34.0,67000,2021-09-13, Chicago ,james.williams28@example.com,456-452-3428,0,
+John Johnson,25.0,119000,2021/07/25,CHICAGO,john.johnson82@example.com,3498529735,y,partner
+Charlie Jones,46.0,"92,000",Jan 20 2024,Seattle,charlie.jones54@example.com,5336952474,Y,
+Alice Wilson,58.0,"88,000",2021/05/07,SEATTLE,alice.wilson64@example.com,+1 (157) 127-6383,Y,
+Michael Jones,48.0," $95,000 ",2021/05/19,SEATTLE,michael.jones76@example.com,816-153-8116,0,
+Alice Smith,52.0,"$144,000",2020/05/18,austin,alice.smith62@example.com,082-649-3121,true,partner
+David Johnson,62.0,152000,07/07/2022, Chicago ,david.johnson77@example.com  ,9403694811,N,
+Emma Smyth,48.0,"115,000",2021-06-08,SEATTLE,emma.smyth5@example.com,+1 (259) 016-3994,no,
+Alice Brown,52.0,71000,2024-02-10,chicago,alice.brown73@example.com,+1 (101) 679-3014,1,
+Bob Taylor,,"160,000",Mar 17 2020,Boston,bob.taylor54@example.com,801-990-3421,N,campaign_a
+Michael Brown,49.0," $106,000 ",2020-08-27,San Francisco,michael.brown27@example.com,1571171321,yes,campaign_a
+Emma Clark,57.0,56000,2020/02/05,Denver,EMMA.CLARK81@EXAMPLE.COM,+1 (193) 678-5764,no,
+James Smyth,29.0,"$93,000",06/05/2024,New York  ,james.smyth83@example.com,013-153-5069,no,
+Bob Jones,63.0,"$84,000",03/21/2020,chicago,bob.jones37@example.com,+1 (798) 994-8856,False,friend_ref
+John Smith,68.0,102000,04/12/2023,Chicago, john.smith65@example.com ,123,1,partner
+John Clark,39.0,"$73,000",2023/09/21,New York,john.clark24@example.com,8710066890,no,
+Michael Johnson,68.0,"89,000",05/04/2021, New York,michael.johnson24@example.com,+1 (084) 752-8359,yes,
+John Hall,36.0,"$145,000",2020-04-12, Denver ,john.hall41@example.com,7228920641,0,
+John Taylor,,"$47,000",05/04/2020,DENVER,john.taylor92@example.com,1952814478,Y,
+John Johnson,61.0,"94,000",2022-08-18,New York  ,john.johnson87@example.com,+1 (912) 139-7436,false,
+Charlie Davis,23.0,"80,000",2024/12/01, Denver ,charlie.davis78@example.com,+1 (045) 289-8606,false,
+Alice Williams,27.0,$63000 ,2023/02/08, Austin ,alice.williams85@example.com,802-530-8437,False,campaign_a
+Bob Brown,22.0,"131,000",12/05/2021,AUSTIN,bob.brown23@example.com,041-724-1553,True,
+Emma Brown,58.0,"46,000",Mar 12 2022,Denver,emma.brown8@example.com,3295945231,True,
+John Brown,66.0,$56000 ,02/16/2021,new york ,john.brown21@example.com,0416782153,n,
+Jessica Smith,24.0,"60,000",2024-03-17,austin,jessica.smith39@example.com,502-206-1901,False,
+Sarah Davis,23.0,119000,13/02/2023,new york,sarah.davis24@example.com,4718559407,n,
+James Jones,46.0,$104000 ,02/10/2024,boston,james.jones49@example.com,3701945391,1,partner
+Charlie Smith,48.0," $48,000 ",09/03/2021,chicago,charlie.smith62@example.com,1902231167,1,partner
+Emily Miller,65.0,114000,03/03/2024,SAN-FRANCISCO,emily.miller49@example.com,+1 (485) 637-1142,yes,
+Robert Williams,56.0,"134,000",2021-12-23, Austin ,robert.williams27@example.com,986-693-2784,Y,
+Charlie Taylor,30.0,N/A,2022-11-28,NEW-YORK,charlie.taylor50@example.com,6642673512,false,
+James Williams,46.0,97000,08/17/2024, Austin ,james.williams76@example.com,9451046250,1,
+Michael Jones,48.0,$141000 ,16/12/2023,Denver,michael.jones77@example.com,0979344212,Y,
+John Johnson,57.0,"$133,000",2022/06/16,san francisco ,john.johnson18@example.com,4070339821,y,friend_ref
+Emma Clark,66.0,"$85,000",2023/08/13,boston,emma.clark2@example.com,123,yes,campaign_a
+Michael Brown,56.0,"141,000",2023/08/22,san francisco,michael.brown3@example.com,+1 (896) 713-6054,1,friend_ref
+John Wilson,25.0,"69,000",2022-10-12,CHICAGO,john.wilson73@example.com,0115461758,True,friend_ref
+Michael Hall,25.0,"79,000",2020/06/13,Seattle,michael.hall66@example.com,538-148-3747,False,promo_2024
+David Wilson,50.0,"$49,000",Jan 05 2024,CHICAGO,david.wilson85@example.com,8837161158,1,
+Sarah Taylor,67.0,"129,000",2021/07/03,AUSTIN,sarah.taylor6@example.com,5835345819,True,
+Charlie Williams,64.0,$104000 ,2022-09-02,san francisco ,charlie.williams88@example.com,668-793-0302,0,
+James Miller,45.0,"$135,000",06/05/2021,austin,james.miller39@example.com,087-308-9720,N,partner
+James Davis,29.0," $142,000 ",11/03/2022,AUSTIN,james.davis89@example.com,123,y,campaign_a
+Jane Williams,25.0,$129000 ,2023/08/04, Chicago ,jane.williams16@example.com,+1 (716) 596-5667,False,partner
+Michael Williams,,"91,000",2021/05/05,SAN-FRANCISCO,michael.williams88@example.com,7932219143,false,partner
+Emily Williams,62.0,55000,2020-12-23,Austin,emily.williams6@example.com,+1 (260) 080-2658,true,campaign_a
+Sarah Davis,54.0,$90000 ,2020-10-06,denver,sarah.davis37@example.com,123,n,
+Emma Hall,55.0," $95,000 ",28/05/2022,san francisco, emma.hall93@example.com ,0020860146,True,campaign_a
+Alice Johnson,68.0,"127,000",14/06/2021,Austin,alice.johnson49@example.com,+1 (301) 000-9089,0,
+Robert Smith,24.0,"127,000",2022-12-09, Denver ,robert.smith43@example.com,+1 (290) 930-4376,1,
+Michael Clark,30.0," $99,000 ",06/28/2020,new york,michael.clark59@example.com,705-311-0583,False,
+Alice Taylor,59.0,140000,14/11/2021, Austin ,alice.taylor61@example.com,501-676-7187,True,
+Alice Miller,64.0,$56000 ,13/08/2021,san francisco,alice.miller76@example.com,6788093761,y,
+Emily Taylor,37.0," $117,000 ",03/11/2020,Boston,emily.taylor80@example.com,659-764-0838,yes,campaign_a
+Jon Davis,34.0,"150,000",2024/06/28, New York,jon.davis45@example.com,123,False,
+Bob Taylor,53.0,"$104,000",01/11/2021,boston,bob.taylor76@example.com  ,2501860742,Y,friend_ref
+Jane Johnson,29.0,$47000 ,Jan 01 2021,san francisco ,jane.johnson82@example.com,4266249753,yes,campaign_a
+Emma Hall,64.0,$92000 ,2023/05/02,New York  ,emma.hall70@example.com,5445345146,Y,campaign_a
+Jessica Wilson,57.0,74000,21/07/2024,SAN-FRANCISCO,jessica.wilson54@example.com,+1 (648) 532-0775,True,campaign_a
+Alice Johnson,35.0,128000,2022/04/28,DENVER,alice.johnson77@example.com,050-450-5092,yes,
+Alice Brown,50.0,$139000 ,10/11/2021,san francisco ,alice.brown82@example.com,+1 (038) 016-2585,y,promo_2024
+Bob Jones,41.0,"$74,000",08/20/2021,New York  ,bob.jones99@example.com,337-953-1112,y,
+Jane Davis,65.0,68000,12/02/2020, Denver ,jane.davis64@example.com,554-514-6091,Y,campaign_a
+Charlie Jones,48.0," $68,000 ",15/07/2020,chicago,charlie.jones32@example.com,2157562641,True,
+James Clark,25.0,"$74,000",2024-07-08,AUSTIN,james.clark31@example.com,167-045-0599,Y,partner
+Emma Williams,35.0," $74,000 ",09/02/2024,Boston,emma.williams65@example.com,123,Y,
+Jane Hall,45.0,$101000 ,2023-03-20,San Francisco,jane.hall15@example.com,0443183436,no,friend_ref
+Emily Taylor,42.0,,2024/02/22,AUSTIN,emily.taylor78@example.com,+1 (517) 328-1629,True,
+Jessica Taylor,47.0,54000,2023/04/22,san francisco , jessica.taylor56@example.com ,5298770745,no,
+Alice Smith,,"45,000",26/12/2023, Chicago ,alice.smith72@example.com,+1 (345) 029-5867,Y,campaign_a
+John Taylor,51.0,"$83,000",24/12/2024,denver,john.taylor31@example.com,101-382-7210,true,
+Jon Wilson,56.0,66000,02/03/2021,chicago,jon.wilson88@example.com,6816360389,N,
+Alice Hall,67.0,$107000 ,2023-03-02,Austin,alice.hall3@example.com  ,1070716348,Y,
+Sarah Jones,,"$142,000",02/20/2024,new york ,sarah.jones83@example.com,5697296556,0,
+Emma Davis,54.0,$63000 ,2021/10/12,Boston,emma.davis14@example.com,6783055737,0,promo_2024
+Jane Hall,40.0,53000,13/07/2022,san francisco ,jane.hall64@example.com,+1 (041) 176-1421,n,
+David Wilson,38.0,152000,2023/06/13,BOSTON,david.wilson76@example.com,0368830048,n,
+Alice Hall,33.0," $63,000 ",21/11/2020,Denver,alice.hall62@example.com,934-104-0629,True,
+Emma Smyth,50.0,$143000 ,2020/08/11,seattle,emma.smyth68@example.com,+1 (849) 749-9799,y,
+Jon Smyth,44.0," $57,000 ",2024-09-22,CHICAGO,jon.smyth2@example.com,5631631297,y,partner
+Jon Miller,57.0," $56,000 ",2021-09-28, Seattle ,jon.miller51@example.com,013-071-6753,n,friend_ref
+David Smyth,55.0,"$119,000",2020-05-23,denver,david.smyth32@example.com,5458583563,no,
+Jessica Brown,42.0,159000,08/26/2020,boston,jessica.brown9@example.com,258-147-6212,N,
+Alice Taylor,35.0,116000,04/04/2022, Seattle , alice.taylor50@example.com ,0796859096,False,
+Jane Clark,60.0,"$134,000",21/08/2023,Chicago,jane.clark43@example.com,166-811-3397,N,
+Emma Clark,33.0,"128,000",12/28/2021,SAN-FRANCISCO,emma.clark13@example.com,3063236540,true,
+Jane Brown,23.0,"80,000",01/23/2022, Denver ,jane.brown57@example.com,+1 (118) 615-6409,true,
+Alice Taylor,42.0,"126,000",2022-06-03,Seattle,alice.taylor66@example.com,110-356-5942,Y,friend_ref
+Emma Miller,49.0,"144,000",08/06/2024,BOSTON,emma.miller69@example.com,118-390-9342,yes,
+Emily Johnson,41.0," $113,000 ",09/04/2021,seattle,emily.johnson61@example.com,+1 (866) 940-8654,True,
+Sarah Johnson,35.0,"$151,000",06/06/2024, Seattle ,sarah.johnson78@example.com,+1 (703) 969-6453,0,
+John Brown,22.0,,09/06/2024,Austin,john.brown71@example.com,4496686679,1,partner
+Robert Clark,38.0,"$55,000",04/26/2020, New York,robert.clark92@example.com,5675665051,Y,
+Emma Clark,33.0,"133,000",2022/10/21, Chicago ,EMMA.CLARK74@EXAMPLE.COM,123,N,campaign_a
+Jane Wilson,59.0,$87000 ,02/05/2020,Austin,jane.wilson43@example.com,385-762-6481,Y,
+Alice Hall,54.0,"$47,000",28/02/2020,Austin,alice.hall57@example.com,5193048527,yes,partner
+Charlie Miller,35.0,132000,11/20/2021,San Francisco,charlie.miller52@example.com,+1 (331) 812-3357,N,promo_2024
+Emma Williams,44.0,$158000 ,14/11/2021,Denver,emma.williams50@example.com,8508989774,False,
+Bob Clark,30.0,"153,000",12/15/2023,SAN-FRANCISCO,bob.clark4@example.com,123,0,
+Charlie Smyth,26.0,"105,000",2021-01-20,CHICAGO,CHARLIE.SMYTH5@EXAMPLE.COM,0656582344,false,partner
+Charlie Williams,30.0,"$100,000",Jan 09 2020,chicago,charlie.williams4@example.com,1103495611,False,campaign_a
+Jon Smyth,35.0,102000,07/03/2023,Seattle,jon.smyth94@example.com,1868704796,1,
+Jane Hall,45.0," $121,000 ",2022-01-17,Seattle,jane.hall36@example.com,302-927-6405,True,
+Jane Smyth,27.0,"$93,000",2022/08/10,Chicago,jane.smyth32@example.com,+1 (147) 852-4744,false,campaign_a
+Jon Smith,54.0,73000,2020/09/24,boston,jon.smith53@example.com,+1 (774) 131-3518,false,
+Alice Brown,35.0," $112,000 ",2022-11-06, Austin ,alice.brown63@example.com,9909841286,no,
+Charlie Taylor,28.0," $84,000 ",2024-02-18,san francisco ,charlie.taylor94@example.com,+1 (814) 634-2924,False,partner
+Robert Williams,28.0,110000,08/07/2021,Denver,robert.williams12@example.com,613-315-5530,yes,campaign_a
+John Davis,25.0,$158000 ,10/18/2022,Austin,john.davis85@example.com,+1 (663) 454-1829,False,campaign_a
+Charlie Johnson,61.0,"$147,000",2020/07/04, New York,charlie.johnson83@example.com,0082242168,y,partner
+Charlie Clark,61.0,"93,000",09/07/2020,austin,charlie.clark64@example.com,1005932572,N,
+Jane Smith,39.0,$123000 ,26/05/2021,New York  ,jane.smith72@example.com  ,5145205802,1,
+Michael Smith,44.0,$158000 ,2022/08/26,san francisco ,michael.smith89@example.com,090-418-9856,no,campaign_a
+Emily Jones,55.0,$110000 ,14/06/2023,austin,emily.jones10@example.com,0622901138,False,
+James Davis,23.0,60000,10/26/2024,new york,james.davis94@example.com,+1 (944) 191-4790,0,
+Alice Taylor,35.0," $149,000 ",08/12/2022,Chicago,alice.taylor85@example.com,+1 (848) 868-6562,Y,friend_ref
+Jessica Johnson,29.0,"64,000",2022/04/02,seattle,jessica.johnson66@example.com,4676780964,true,campaign_a
+Jessica Taylor,62.0,106000,11/26/2022, Austin ,jessica.taylor77@example.com,9748741148,1,
+James Smyth,49.0,73000,07/12/2024,Denver,james.smyth10@example.com,+1 (641) 967-8963,yes,
+Alice Jones,34.0,55000,21/08/2024,boston,alice.jones23@example.com  ,123,Y,
+Bob Miller,54.0,"$80,000",2021-04-10,Boston,bob.miller10@example.com,+1 (373) 586-6715,yes,
+Sarah Johnson,39.0,$150000 ,2021-08-05,Austin,sarah.johnson81@example.com,4991192856,True,
+John Johnson,63.0," $72,000 ",Jan 22 2021,NEW-YORK,john.johnson59@example.com,212-626-4395,N,
+Emma Wilson,27.0," $159,000 ",2024-02-20,Seattle,emma.wilson59@example.com,294-414-9253,True,
+James Clark,64.0,$79000 ,2023/07/12,denver, james.clark41@example.com ,5549434368,1,friend_ref
+Jane Hall,25.0,"133,000",12/02/2022,new york,jane.hall47@example.com,+1 (001) 154-7734,Y,
+Emily Brown,45.0,109000,04/05/2023,BOSTON,emily.brown44@example.com,+1 (741) 685-5739,y,
+Charlie Jones,59.0,152000,12/20/2023,Seattle,charlie.jones63@example.com,6602841362,Y,
+John Brown,59.0,"$101,000",2022/12/16, New York,john.brown93@example.com,341-855-9508,N,promo_2024
+Jon Davis,23.0," $89,000 ",2020-11-28,new york ,jon.davis98@example.com,6794907869,no,
+Robert Johnson,37.0," $143,000 ",13/08/2023,New York  ,robert.johnson46@example.com,+1 (735) 589-6070,True,
+James Smyth,34.0,54000,Jan 20 2021,san francisco ,james.smyth40@example.com,9366357967,true,
+John Williams,65.0,147000,18/06/2023,Boston,john.williams50@example.com,5263794128,False,
+James Johnson,32.0,"125,000",Mar 26 2022,boston,james.johnson11@example.com,+1 (892) 594-6574,false,friend_ref
+Charlie Clark,29.0," $147,000 ",2022/02/07, Denver ,charlie.clark58@example.com,5203881937,no,
+Bob Davis,23.0," $78,000 ",04/08/2021,NEW-YORK,bob.davis35@example.com,1272836030,true,
+Emma Smith,52.0,"114,000",07/05/2023,Boston,emma.smith1@example.com,162-172-0488,true,
+David Taylor,32.0,83000,2023/05/20,San Francisco,david.taylor60@example.com,123,False,partner
+Emily Smith,29.0,$121000 ,2020-02-18,SAN-FRANCISCO,emily.smith95@example.com,+1 (136) 829-6707,false,promo_2024
+Sarah Williams,43.0,"$96,000",Mar 04 2021,BOSTON,sarah.williams74@example.com,8875480293,True,friend_ref
+Emily Taylor,-10.0,158000,08/10/2020,Boston,emily.taylor33@example.com,+1 (510) 214-0128,false,
+Emily Taylor,," $148,000 ",2023/02/16,BOSTON,emily.taylor11@example.com,3056870941,yes,
+David Brown,59.0,$75000 ,2023-09-09,seattle,david.brown97@example.com,6776006434,False,partner
+Emily Clark,52.0,"50,000",Mar 09 2021,boston,emily.clark96@example.com,5745104848,0,friend_ref
+Jessica Smyth,43.0,$65000 ,08/20/2020,Seattle,jessica.smyth75@example.com,761-110-7976,N,
+Charlie Davis,58.0,109000,01/11/2022,san francisco,missingdot@domain,4685606699,1,
+Michael Johnson,50.0,$158000 ,2023/10/12,AUSTIN,michael.johnson6@example.com,962-637-7927,0,campaign_a
+Jon Johnson,24.0,"160,000",06/04/2022,SEATTLE,jon.johnson25@example.com,0239934460,1,
+Bob Hall,30.0," $101,000 ",25/06/2023,San Francisco,BOB.HALL77@EXAMPLE.COM,3700644885,n,
+Sarah Clark,41.0,"$112,000",2022/04/15,Denver,sarah.clark98@example.com,550-786-8878,N,
+Jane Johnson,24.0," $56,000 ",2022/09/13,new york ,jane.johnson27@example.com,287-987-2873,y,campaign_a
+James Miller,47.0,$59000 ,07/04/2020,San Francisco, james.miller70@example.com ,+1 (051) 028-7451,Y,
+Robert Clark,45.0,"$79,000",2023/05/17,Denver,robert.clark80@example.com,1046627501,0,
+Jane Smith,43.0,"114,000",01/19/2021,san francisco, jane.smith65@example.com ,836-806-0145,1,
+Bob Hall,62.0,57000,2020/12/04, Boston ,bob.hall64@example.com,7209251920,N,
+Alice Williams,22.0,"118,000",11/10/2023,boston,alice.williams76@example.com,5511639714,0,
+Emma Brown,33.0,$148000 ,14/10/2021,Boston,emma.brown50@example.com,8831249773,0,
+James Brown,43.0,$124000 ,2024/08/06,chicago,james.brown47@example.com,643-802-9903,true,
+Emma Taylor,68.0,nan,2020/10/03,DENVER,emma.taylor90@example.com,624-266-2254,False,
+Sarah Smyth,25.0,131000,2021-08-08, Boston ,sarah.smyth91@example.com,2641475690,y,friend_ref
+Alice Jones,32.0,"126,000",2022/10/14, Seattle ,alice.jones89@example.com,1539022624,yes,
+Alice Johnson,62.0,$83000 ,02/28/2023,Seattle,alice.johnson39@example.com,3554042316,N,
+David Davis,34.0," $74,000 ",10/01/2023, Chicago ,david.davis41@example.com,9252878357,no,friend_ref
+John Davis,65.0,"68,000",04/05/2023,SAN-FRANCISCO,john.davis20@example.com,+1 (409) 853-7203,no,
+Jane Williams,53.0,91000,2022/09/28,denver,jane.williams7@example.com,4042245641,false,friend_ref
+Charlie Williams,26.0,"153,000",12/01/2022,Seattle,charlie.williams94@example.com,4197157557,n,
+Michael Clark,23.0,"$100,000",2023-03-28,boston,michael.clark86@example.com,+1 (563) 520-0761,yes,
+Michael Clark,50.0,54000,2021/11/07, Austin ,michael.clark4@example.com,9010146103,True,
+Michael Taylor,47.0,"94,000",2024/09/04,San Francisco,michael.taylor66@example.com,5185690509,True,partner
+Emma Johnson,67.0,"$150,000",02/22/2024,Seattle,emma.johnson58@example.com,3564078308,True,campaign_a
+Jon Clark,35.0,"$159,000",07/16/2022, Chicago ,jon.clark73@example.com,8867518571,false,campaign_a
+Jessica Miller,54.0,None,2021-10-05,SAN-FRANCISCO,jessica.miller93@example.com,+1 (565) 337-7730,0,partner
+Jon Taylor,40.0,"131,000",02/05/2020,denver,jon.taylor86@example.com,4550054908,False,friend_ref
+Sarah Davis,30.0,$57000 ,01/07/2021,AUSTIN,sarah.davis32@example.com,0009143529,0,campaign_a
+Jon Davis,46.0,$124000 ,2021/06/04,SEATTLE,jon.davis21@example.com,+1 (560) 022-3023,false,
+Emma Davis,45.0,"$139,000",17/02/2022,Denver,emma.davis99@example.com,+1 (051) 666-0812,True,
+James Brown,34.0,"86,000",07/20/2023,Austin,james.brown71@example.com,4442022482,N,
+Jessica Davis,36.0,"$152,000",23/01/2024,san francisco,jessica.davis49@example.com,123,0,promo_2024
+Jessica Wilson,61.0,$85000 ,Mar 10 2024,Seattle,jessica.wilson53@example.com,341-034-1413,True,campaign_a
+John Jones,62.0," $156,000 ",2020/05/10,New York  ,john.jones5@example.com,+1 (940) 671-4878,no,
+James Jones,31.0,$129000 ,2024-05-26,DENVER, james.jones59@example.com ,+1 (744) 999-8709,no,partner
+Robert Taylor,41.0,$151000 ,2020/04/06,Chicago,robert.taylor98@example.com,123,True,campaign_a
+Bob Miller,24.0,"$81,000",05/15/2020,Denver,bob.miller67@example.com,869-894-8481,no,
+John Davis,-3.0,"142,000",06/19/2023,DENVER,john.davis77@example.com,078-111-7196,yes,
+Jon Brown,44.0,$120000 ,08/05/2023, Chicago ,jon.brown30@example.com,9655239170,yes,promo_2024
+Bob Taylor,44.0,"$94,000",2024/08/21,boston,bob.taylor31@example.com,9462487238,false,friend_ref
+Jessica Taylor,51.0,"$78,000",19/05/2021,san francisco,jessica.taylor16@example.com,+1 (967) 060-5581,false,
+Jane Smyth,47.0," $120,000 ",04/12/2024,Boston,jane.smyth51@example.com,123,n,
+Alice Brown,28.0,$95000 ,03/12/2024,boston,alice.brown17@example.com,050-926-0001,N,
+Jessica Jones,51.0,78000,2024-11-17,Austin,jessica.jones18@example.com,0088238469,N,partner
+Emma Johnson,38.0,$108000 ,11/14/2021,san francisco , emma.johnson41@example.com ,2188220631,no,
+Jon Clark,48.0,$59000 ,14/04/2024,boston,jon.clark41@example.com,1676403239,Y,
+Charlie Johnson,47.0,"58,000",2023/10/08,denver,charlie.johnson75@example.com,9522529644,n,partner
+James Hall,29.0,"145,000",01/14/2021,BOSTON,james.hall4@example.com,5877155590,y,partner
+Sarah Smith,23.0,$79000 ,2021-08-06,SAN-FRANCISCO,sarah.smith53@example.com,+1 (660) 323-5841,False,
+Emily Taylor,51.0," $146,000 ",10/27/2021,SEATTLE,emily.taylor63@example.com,+1 (519) 247-4111,1,partner
+John Williams,63.0,"$100,000",03/12/2020,BOSTON,john.williams94@example.com,+1 (008) 056-3082,true,friend_ref
+Michael Davis,," $136,000 ",03/04/2024,san francisco ,michael.davis82@example.com,548-522-0720,true,
+Emma Brown,53.0,"100,000",03/06/2023,Denver,emma.brown80@example.com,510-051-0819,y,
+Jane Williams,50.0,75000,24/03/2020,Boston,jane.williams1@example.com,+1 (424) 375-3916,True,
+Sarah Smyth,49.0,$145000 ,2024/07/27,DENVER, sarah.smyth94@example.com ,045-441-0616,Y,
+Bob Hall,28.0,"83,000",27/07/2024,Chicago,bad@@domain.com,411-505-0969,N,promo_2024
+Charlie Johnson,66.0," $129,000 ",17/06/2020, Boston ,charlie.johnson59@example.com,+1 (354) 047-6253,no,
+Charlie Johnson,33.0," $135,000 ",2024/09/06, Denver ,charlie.johnson6@example.com,123,False,
+Jessica Wilson,41.0,"61,000",04/12/2024,Austin,jessica.wilson89@example.com,5920559675,no,
+Alice Davis,43.0,$63000 ,2022-06-25,seattle,alice.davis12@example.com  ,+1 (589) 701-5221,N,
+James Miller,51.0,"$140,000",17/11/2021,New York,james.miller1@example.com,+1 (461) 139-9799,false,promo_2024
+James Williams,65.0,"151,000",2024/06/24,san francisco,james.williams66@example.com,439-763-0900,False,campaign_a
+James Brown,38.0,84000,Jan 15 2020,CHICAGO,james.brown75@example.com,6265434759,N,
+Charlie Taylor,62.0," $155,000 ",2020/08/26,boston,charlie.taylor47@example.com,8375681678,Y,
+Jessica Hall,28.0,$152000 ,04/07/2023,San Francisco,jessica.hall41@example.com,0788369223,yes,
+Alice Miller,65.0,"138,000",25/02/2021, Seattle ,alice.miller88@example.com,273-551-4972,y,
+Emma Davis,24.0,135000,2022/06/12,NEW-YORK, emma.davis6@example.com ,6174136445,no,promo_2024
+Michael Taylor,65.0,"$145,000",2023/06/01,San Francisco,michael.taylor95@example.com,2283056446,true,
+Charlie Jones,35.0,"$99,000",08/16/2023, Seattle ,CHARLIE.JONES28@EXAMPLE.COM,3990460082,1,friend_ref
+David Taylor,25.0,92000,2020/07/04,new york ,david.taylor99@example.com,+1 (701) 512-0039,False,
+David Taylor,68.0,"128,000",27/11/2021,austin,david.taylor76@example.com,192-969-2105,1,
+John Wilson,50.0,$68000 ,06/10/2020,san francisco ,john.wilson63@example.com,728-206-3228,no,friend_ref
+David Taylor,67.0," $109,000 ",03/24/2022,Seattle,david.taylor63@example.com,6064724525,true,
+Michael Wilson,66.0,98000,2023-08-15,Chicago,michael.wilson56@example.com,8897284268,y,promo_2024
+Robert Clark,22.0,$155000 ,2020/11/17,DENVER,robert.clark5@example.com,6880316647,no,
+Sarah Wilson,38.0,132000,06/22/2021,San Francisco,sarah.wilson11@example.com,199-198-4808,yes,partner
+Emma Smyth,28.0,$52000 ,10/01/2022,chicago,emma.smyth29@example.com,+1 (579) 672-4610,yes,promo_2024
+John Clark,45.0,,02/06/2020,Austin,john.clark45@example.com,2392010297,true,campaign_a
+Emily Williams,50.0,"77,000",03/13/2022,DENVER, emily.williams86@example.com ,641-537-4051,False,partner
+James Miller,65.0," $93,000 ",2020/12/22,DENVER,james.miller99@example.com,5571749058,no,
+Sarah Taylor,43.0,66000,2020/11/12,new york,sarah.taylor33@example.com  ,986-324-5352,no,
+John Hall,56.0,$131000 ,10/18/2024, Seattle ,john.hall77@example.com,3596183073,yes,promo_2024
+Jane Johnson,53.0,"$62,000",10/06/2022,BOSTON,jane.johnson74@example.com,+1 (781) 921-4749,true,
+Bob Johnson,52.0,$77000 ,2021/02/09,seattle,bob.johnson11@example.com,8045292676,0,
+Michael Wilson,54.0,102000,2020-04-09,AUSTIN,michael.wilson15@example.com,2936059627,False,
+David Williams,55.0,$82000 ,04/14/2024,Seattle,david.williams53@example.com,568-622-3070,yes,friend_ref
+Jon Miller,41.0,"51,000",2023/11/06,new york ,jon.miller9@example.com,+1 (244) 756-3112,N,
+Michael Johnson,47.0,85000,10/28/2022,SEATTLE,michael.johnson66@example.com,+1 (654) 180-2882,y,partner
+David Taylor,46.0," $136,000 ",06/05/2024,NEW-YORK,david.taylor89@example.com,7052031329,N,friend_ref
+Alice Hall,46.0,"82,000",2023/12/16,San Francisco,alice.hall18@example.com,123,0,
+Alice Brown,,"113,000",05/21/2021,Austin,alice.brown97@example.com,573-562-3277,false,
+Michael Jones,51.0,"126,000",2021/09/12,BOSTON,michael.jones3@example.com,402-555-4689,False,partner
+Emily Smith,57.0,53000,07/21/2024,Chicago,emily.smith52@example.com,8656904484,n,
+Jane Taylor,56.0," $90,000 ",2023-12-15,Denver,jane.taylor2@example.com,239-459-9426,True,
+Alice Smith,," $76,000 ",2024-01-23,new york ,alice.smith31@example.com,1628335689,no,
+Emily Smith,39.0,70000,01/08/2023,NEW-YORK,emily.smith82@example.com,8715659695,true,
+Emma Jones,45.0,nan,2022/11/08, Seattle ,emma.jones18@example.com,+1 (714) 854-1839,false,
+Jessica Clark,51.0," $144,000 ",2024-03-25,chicago, jessica.clark51@example.com ,+1 (921) 457-4452,Y,
+Emily Miller,,"115,000",01/07/2022, Denver ,emily.miller88@example.com,1244029363,False,
+Jane Hall,64.0," $106,000 ",2022-10-19,new york,plainaddress,941-232-5460,no,
+Bob Hall,45.0,"70,000",2024/11/20,boston,bob.hall89@example.com,8612734211,N,promo_2024
+Alice Smith,24.0," $112,000 ",2020-09-18,NEW-YORK,alice.smith75@example.com,523-191-9908,1,friend_ref
+Jon Davis,62.0,51000,2020-08-03,san francisco ,jon.davis84@example.com,9191874050,yes,friend_ref
+Bob Brown,26.0,$111000 ,2023/06/02, Seattle ,bob.brown59@example.com,5723163160,True,promo_2024
+Emily Clark,50.0,"48,000",13/10/2024,Boston,emily.clark8@example.com,+1 (005) 994-6966,N,
+James Williams,65.0,"$149,000",2020-10-16,san francisco,james.williams36@example.com,+1 (332) 343-0658,N,
+Michael Wilson,68.0,,03/05/2023,san francisco ,MICHAEL.WILSON70@EXAMPLE.COM,8545513919,true,
+Jane Williams,57.0,$70000 ,07/11/2024,AUSTIN,jane.williams31@example.com  ,3647584664,true,
+Alice Davis,28.0,"89,000",2024/08/16,Denver,alice.davis5@example.com,+1 (408) 114-4157,true,partner
+Jon Smyth,23.0,$157000 ,17/02/2020,AUSTIN,JON.SMYTH52@EXAMPLE.COM,5546542683,n,
+Jon Brown,65.0,132000,06/28/2022,Denver,jon.brown87@example.com,0301196227,1,partner
+Bob Clark,50.0,"147,000",09/08/2023,San Francisco,bob.clark85@example.com  ,5709340991,True,
+Alice Miller,23.0," $149,000 ",09/09/2022, Denver ,alice.miller96@example.com,+1 (006) 279-5951,false,
+Sarah Hall,27.0,$141000 ,2022/07/05,AUSTIN, sarah.hall44@example.com ,161-734-4794,false,partner
+Robert Williams,68.0,"$107,000",Jan 03 2020,seattle,robert.williams2@example.com,1294576130,False,
+Bob Smyth,62.0,"147,000",12/12/2022, Boston ,bob.smyth70@example.com,123,y,
+Charlie Miller,27.0,"116,000",2020/09/28,CHICAGO,charlie.miller5@example.com,941-079-1161,1,promo_2024
+Jon Taylor,45.0,67000,04/24/2023,denver,jon.taylor91@example.com,7487700788,y,
+Jon Johnson,23.0,"65,000",2023-08-19,New York  ,jon.johnson79@example.com,0286538395,Y,
+Jon Hall,52.0,,02/08/2020,New York,jon.hall63@example.com  ,866-932-0709,True,
+Jane Clark,50.0,"132,000",2024-07-12,BOSTON,jane.clark61@example.com,+1 (456) 572-6765,False,
+Michael Smyth,22.0,"$148,000",11/05/2021, Austin ,michael.smyth97@example.com,2693032645,n,
+Sarah Hall,38.0,$50000 ,2021/06/03,Denver,sarah.hall66@example.com,4767512583,yes,
+James Jones,48.0,"71,000",14/08/2021,denver,james.jones28@example.com  ,562-837-2372,yes,
+Alice Hall,-10.0,71000,2020/04/24,Austin,alice.hall2@example.com,3188384561,Y,campaign_a
+Emma Williams,63.0,"$141,000",2023/07/19,Austin,plainaddress,4554421578,1,
+Charlie Williams,63.0,$122000 ,12/09/2024,boston,charlie.williams34@example.com  ,390-397-9978,false,
+Jane Smyth,48.0,147000,2020-11-22, Seattle ,jane.smyth17@example.com,6860673476,False,partner
+Alice Johnson,68.0,,10/03/2022, Seattle ,alice.johnson61@example.com,5596374396,False,
+Alice Wilson,48.0,144000,2021-02-16, Seattle , alice.wilson66@example.com ,1027366325,N,friend_ref
+Jane Hall,58.0,$53000 ,2023-01-26,SAN-FRANCISCO,jane.hall75@example.com,4886607326,True,friend_ref
+Emily Davis,39.0,"$100,000",01/11/2024, Seattle ,emily.davis64@example.com,5810457346,0,friend_ref
+Michael Davis,67.0," $109,000 ",2020/11/11,Denver,michael.davis56@example.com,837-847-7198,0,
+Jessica Brown,42.0,"$109,000",03/24/2023,Chicago,jessica.brown8@example.com  ,9646924343,y,friend_ref
+Jessica Smyth,54.0," $45,000 ",01/07/2024, Boston ,jessica.smyth40@example.com,6049037647,no,promo_2024
+David Smyth,37.0,$149000 ,2022/06/18,san francisco ,david.smyth91@example.com,1900415893,1,partner
+John Smyth,22.0,"48,000",2024/06/26,denver, john.smyth25@example.com ,1245718158,no,
+Sarah Taylor,68.0,157000,2022-02-19,Denver,sarah.taylor86@example.com,3968718671,False,friend_ref
+Robert Johnson,66.0,"$99,000",08/10/2021, Denver ,robert.johnson18@example.com,9522094003,0,
+Michael Wilson,56.0,None,23/02/2020,CHICAGO,michael.wilson54@example.com,+1 (030) 695-1657,no,
+John Clark,68.0,"130,000",08/10/2024,new york,john.clark8@example.com,8792062314,Y,promo_2024
+Jessica Smith,47.0,51000,12/01/2022,SEATTLE,jessica.smith12@example.com,3608164180,yes,promo_2024
+Robert Taylor,57.0,$79000 ,06/09/2024,Austin,ROBERT.TAYLOR73@EXAMPLE.COM,095-806-2745,False,campaign_a
+Sarah Clark,39.0," $63,000 ",05/20/2020, New York,sarah.clark59@example.com,7625384766,n,
+David Brown,29.0,$82000 ,2024-06-19,austin,david.brown18@example.com,6297611662,n,
+Michael Johnson,62.0,$131000 ,2023-11-02,CHICAGO,michael.johnson51@example.com,7740215723,true,
+Alice Jones,24.0,nan,2024/10/10,SAN-FRANCISCO, alice.jones9@example.com ,5205353131,false,friend_ref
+Bob Clark,67.0,"$122,000",10/09/2021,san francisco ,BOB.CLARK96@EXAMPLE.COM,1408783437,y,campaign_a
+John Johnson,36.0," $107,000 ",2024-11-24,New York, john.johnson65@example.com ,962-426-5789,false,
+Emma Davis,66.0," $111,000 ",2021/04/24, Chicago ,emma.davis81@example.com,2253511788,n,
+Charlie Williams,22.0,$101000 ,2023/07/13,seattle,charlie.williams91@example.com  ,7458712075,N,campaign_a
+Sarah Williams,47.0,"$129,000",2023-05-23,NEW-YORK,sarah.williams33@example.com,0106144529,false,campaign_a
+Bob Williams,52.0,60000,27/04/2021,San Francisco,bob.williams36@example.com,296-970-1003,False,
+Charlie Hall,62.0," $112,000 ",2024/02/27, Boston ,charlie.hall66@example.com,215-992-7943,y,
+Bob Taylor,29.0,"68,000",2024-06-09,Denver,plainaddress,314-836-8747,0,
+David Miller,,"93,000",28/09/2021, Austin ,david.miller16@example.com,+1 (821) 938-6827,0,
+Bob Hall,22.0,137000,19/07/2024,denver,bob.hall85@example.com,660-485-3123,false,
+Robert Brown,41.0,$147000 ,02/05/2022,Seattle,robert.brown24@example.com,378-170-4836,N,
+Charlie Taylor,62.0,118000,20/02/2021, Chicago ,charlie.taylor64@example.com,1363659727,0,
+Alice Jones,41.0," $77,000 ",12/10/2020,DENVER,missingdot@domain,123,0,promo_2024
+Charlie Smith,28.0,"$112,000",06/05/2022,New York,charlie.smith53@example.com,2149901086,true,promo_2024
+Bob Clark,36.0,$48000 ,2023/10/19,Denver,bob.clark60@example.com,+1 (209) 610-2372,y,
+Michael Miller,45.0,"$105,000",2022/06/22,SEATTLE,michael.miller80@example.com,+1 (770) 115-4917,y,partner
+John Taylor,56.0," $132,000 ",02/02/2023, Austin ,john.taylor87@example.com,586-794-3364,n,
+David Davis,44.0,148000,2022/09/15,BOSTON,david.davis50@example.com,471-553-4745,yes,friend_ref
+Emma Davis,55.0,"85,000",2024-05-11,San Francisco,emma.davis31@example.com,4807805383,False,
+Robert Taylor,55.0,nan,2020/08/08,new york ,robert.taylor27@example.com,4150632405,1,
+Alice Wilson,47.0,$127000 ,2022/12/26,AUSTIN,alice.wilson56@example.com,+1 (273) 997-4159,False,
+Jessica Smyth,49.0,,11/28/2020,New York,jessica.smyth15@example.com,+1 (497) 797-3833,no,
+Alice Jones,55.0,154000,22/06/2020, Austin ,alice.jones53@example.com,0687567071,no,friend_ref
+Alice Hall,30.0,104000,10/21/2022,Austin,alice.hall87@example.com,+1 (337) 687-0580,yes,partner
+Jessica Clark,39.0,N/A,09/07/2023,Chicago,jessica.clark57@example.com,303-485-7365,true,friend_ref
+Emma Johnson,50.0," $149,000 ",2021/11/26,Seattle,emma.johnson33@example.com,6785984440,N,
+John Williams,49.0,nan,2021-07-20,San Francisco,john.williams16@example.com,029-996-6330,n,
+David Jones,,"$120,000",2022-05-26,Chicago,david.jones24@example.com,123,true,
+Jon Clark,66.0,"111,000",2020-05-17,seattle,jon.clark89@example.com,0548473857,n,
+Michael Hall,65.0,"$112,000",18/02/2022,SAN-FRANCISCO,michael.hall63@example.com,8264295185,Y,
+Michael Wilson,24.0,"$110,000",07/24/2024,Boston,michael.wilson39@example.com,6150488491,True,
+Emily Brown,,$48000 ,10/12/2023,CHICAGO,emily.brown46@example.com,3558810822,0,partner
+Bob Jones,29.0,$110000 ,24/05/2021,seattle,bob.jones62@example.com,0704559484,true,promo_2024
+David Miller,48.0,"$107,000",12/06/2021,san francisco ,david.miller44@example.com,7674906412,Y,
+Charlie Williams,29.0,70000,2020-08-21,Denver,charlie.williams8@example.com,5834559556,True,friend_ref
+Alice Jones,48.0," $51,000 ",2024-06-25,DENVER,alice.jones39@example.com,1086043171,false,promo_2024
+Emily Hall,57.0," $50,000 ",2021/02/22,SEATTLE,emily.hall5@example.com,+1 (888) 501-0558,no,
+Alice Johnson,,"69,000",14/10/2021,new york ,alice.johnson64@example.com,038-878-2188,0,
+James Miller,39.0,"147,000",09/08/2020,DENVER,james.miller66@example.com,+1 (266) 474-2644,Y,
+James Clark,49.0," $101,000 ",2022/09/03,denver,james.clark57@example.com,9924687144,False,campaign_a
+Alice Smyth,41.0," $70,000 ",Jan 05 2022, Denver ,alice.smyth75@example.com,9649666811,False,friend_ref
+Alice Clark,30.0,"51,000",2023/04/08,denver,alice.clark91@example.com,+1 (613) 867-4857,true,campaign_a
+Sarah Miller,47.0,130000,2023-09-13, Boston ,sarah.miller7@example.com,+1 (267) 644-9436,yes,
+Jon Brown,38.0,52000,2021/02/22, Austin ,jon.brown57@example.com,520-351-9198,false,
+Emily Smyth,42.0,N/A,06/04/2022,san francisco ,emily.smyth91@example.com,766-327-9042,yes,promo_2024
+Robert Davis,27.0,$89000 ,2022/10/27,New York, robert.davis47@example.com ,7025996114,n,
+Jessica Smith,68.0,"$73,000",01/02/2023,BOSTON,jessica.smith18@example.com,123,n,
+Jane Davis,49.0,"$95,000",2021/04/07,chicago,jane.davis12@example.com,580-624-7555,yes,partner
+Emily Davis,29.0,nan,2023-09-16,Boston,emily.davis55@example.com,1121816793,n,
+Alice Hall,55.0,119000,2020/07/11,San Francisco,alice.hall8@example.com,3218302426,false,campaign_a
+Robert Smyth,,"$144,000",2022-12-10,Seattle,robert.smyth41@example.com,3465336330,true,
+Robert Smith,29.0,"78,000",02/08/2023,new york,robert.smith13@example.com  ,4701259283,False,promo_2024
+Emma Clark,46.0,"$92,000",2022/10/04, Denver ,emma.clark95@example.com,930-105-5916,Y,
+Sarah Williams,,149000,01/13/2022, Austin ,sarah.williams91@example.com,+1 (525) 935-7076,true,
+Jessica Smith,68.0," $59,000 ",01/07/2021, Austin ,jessica.smith81@example.com,+1 (118) 680-1093,Y,
+Bob Taylor,25.0,$62000 ,2023-11-06,new york,bob.taylor45@example.com,877-770-1497,no,
+Charlie Miller,,70000,2024-06-13,BOSTON,CHARLIE.MILLER76@EXAMPLE.COM,+1 (135) 639-7489,0,
+David Davis,48.0,69000,18/02/2024, Boston ,david.davis94@example.com,4874779359,Y,
+Alice Wilson,52.0,67000,2021-01-27,SAN-FRANCISCO,alice.wilson79@example.com,4691267191,n,
+Emily Smith,57.0,$86000 ,Mar 17 2024,San Francisco,emily.smith48@example.com,526-202-9487,True,
+Sarah Clark,50.0,"66,000",2021-10-08,seattle,sarah.clark57@example.com,5039475055,0,promo_2024
+Emma Brown,35.0,"85,000",2022-04-17,San Francisco,emma.brown9@example.com,+1 (092) 720-9480,False,campaign_a
+Emma Clark,34.0,$57000 ,2024/07/27,CHICAGO,emma.clark1@example.com,506-943-9441,y,partner
+Bob Taylor,29.0,"$45,000",2024/02/17,SAN-FRANCISCO,bob.taylor79@example.com,1329357538,no,
+Robert Davis,25.0,$156000 ,2022/11/06,new york ,robert.davis24@example.com,5462021354,y,campaign_a
+John Davis,40.0,$94000 ,10/11/2020,Denver,john.davis61@example.com,0603981079,false,
+Bob Clark,,"$82,000",2023-06-13,Denver,bob.clark50@example.com,5641854133,yes,
+Charlie Taylor,42.0," $101,000 ",2020/11/12,Denver,CHARLIE.TAYLOR71@EXAMPLE.COM,2492219114,True,
+Jon Brown,45.0," $95,000 ",2024-04-19,New York,jon.brown37@example.com,2012017402,N,
+Sarah Wilson,56.0,"114,000",2023-03-26,SEATTLE,sarah.wilson32@example.com,5916449153,yes,promo_2024
+Alice Smith,44.0," $157,000 ",10/04/2021, Seattle ,alice.smith70@example.com,+1 (022) 462-6713,y,
+Jessica Brown,24.0,$105000 ,25/05/2020,san francisco ,jessica.brown80@example.com,+1 (987) 667-4087,yes,
+Charlie Johnson,37.0,"$134,000",2022/02/01, Denver ,charlie.johnson19@example.com,+1 (254) 265-4168,y,
+Jessica Miller,33.0,"$129,000",26/03/2024,denver,jessica.miller49@example.com,+1 (278) 680-7042,0,friend_ref
+Jon Wilson,27.0," $132,000 ",2024-03-22, Seattle ,jon.wilson84@example.com,7050707750,true,
+Emily Taylor,46.0,$135000 ,2021-02-08,SEATTLE,emily.taylor42@example.com,+1 (948) 454-2259,n,campaign_a
+Sarah Smyth,64.0,"$59,000",2020/10/14, Chicago ,sarah.smyth40@example.com,6365905041,y,
+Bob Johnson,51.0,"50,000",2021-04-21,AUSTIN,bob.johnson18@example.com,+1 (899) 354-7521,N,
+Sarah Miller,27.0,"152,000",2021/02/01,san francisco,SARAH.MILLER21@EXAMPLE.COM,5940038180,false,promo_2024
+John Johnson,38.0,N/A,01/05/2023,new york,john.johnson55@example.com,787-321-4999,Y,
+John Brown,68.0,"84,000",01/14/2020,SAN-FRANCISCO,john.brown9@example.com,4601041313,False,
+John Hall,36.0,$90000 ,2023-03-22,austin,john.hall63@example.com,8989878776,no,
+Emma Davis,56.0,"118,000",21/08/2024,Boston,emma.davis6@example.com,045-194-5586,N,friend_ref
+Bob Smyth,64.0,"$84,000",2021-11-21,Seattle,bob.smyth45@example.com,+1 (859) 391-8536,true,friend_ref
+James Williams,42.0,"97,000",2024/06/28,seattle,not_an_email,7153784205,n,campaign_a
+Bob Smith,54.0," $113,000 ",23/11/2021,AUSTIN, bob.smith14@example.com ,+1 (720) 409-4711,no,campaign_a
+Emily Davis,23.0," $84,000 ",2023-07-16,Seattle,emily.davis67@example.com,+1 (262) 447-0498,yes,partner
+Emma Smith,25.0,129000,15/01/2021,san francisco ,emma.smith18@example.com,6899749030,no,partner
+Sarah Taylor,32.0,47000,04/02/2024,boston,sarah.taylor8@example.com,+1 (432) 314-5651,0,
+Jon Davis,51.0,"138,000",2022/07/26,New York,jon@,362-512-3115,yes,promo_2024
+David Smith,59.0,"$145,000",2022-03-06,Austin,david.smith87@example.com,673-538-4256,Y,
+James Taylor,66.0,80000,04/15/2022, Seattle ,james.taylor69@example.com,+1 (295) 081-4994,n,
+Charlie Wilson,66.0,130000,2021-09-17,chicago,plainaddress,5078197354,false,
+Robert Hall,39.0," $78,000 ",Jan 10 2021,AUSTIN, robert.hall37@example.com ,6988264862,false,partner
+Emma Taylor,63.0," $47,000 ",2020-03-04,SAN-FRANCISCO,bad@@domain.com,5453960160,n,
+Emily Hall,47.0,"$91,000",2023-05-07,CHICAGO, emily.hall88@example.com ,5039439884,False,
+Emily Williams,38.0,137000,05/20/2022,Austin,emily.williams92@example.com,812-731-7427,y,campaign_a
+John Johnson,30.0,$58000 ,2023-05-23,san francisco ,john.johnson99@example.com,4655112863,false,
+Jane Hall,24.0,128000,12/10/2022,denver,jane.hall68@example.com,+1 (767) 742-3935,n,partner
+Alice Hall,35.0," $143,000 ",02/27/2021,denver, alice.hall16@example.com ,7721434869,false,
+Emma Smyth,23.0," $45,000 ",2024-09-07, Chicago ,emma.smyth72@example.com  ,5079337731,true,campaign_a
+Michael Jones,45.0,"$151,000",2024-03-14,new york ,michael.jones1@example.com,+1 (208) 712-1894,Y,partner
+James Smith,61.0," $159,000 ",12/15/2024,san francisco ,james.smith15@example.com,9032308880,true,partner
+Charlie Smith,23.0,,07/16/2024,SAN-FRANCISCO,charlie.smith67@example.com,123,False,partner
+Jane Williams,30.0,$109000 ,2022-02-18,AUSTIN,JANE.WILLIAMS37@EXAMPLE.COM,+1 (384) 504-6217,n,friend_ref
+Jessica Taylor,67.0,$93000 ,Jan 15 2022,Chicago,jessica.taylor73@example.com,5857491106,y,campaign_a
+Jon Wilson,61.0,$72000 ,03/01/2023,austin,jon.wilson36@example.com,+1 (164) 598-2437,yes,
+Emma Clark,54.0,$92000 ,14/03/2024,seattle,emma.clark97@example.com,3273571256,y,promo_2024
+John Wilson,58.0,"$120,000",04/05/2022, Denver ,john.wilson24@example.com,+1 (009) 805-7836,n,
+Bob Smyth,63.0," $120,000 ",07/24/2022,denver,bob.smyth79@example.com,+1 (770) 706-0074,true,friend_ref
+Jessica Davis,27.0,$129000 ,2022/05/07,New York,jessica.davis72@example.com,6387621577,true,partner
+David Smyth,53.0,"80,000",12/09/2023,seattle,david.smyth81@example.com  ,+1 (988) 726-3492,n,friend_ref
+Jon Jones,29.0,"$62,000",12/09/2022,Seattle,jon.jones45@example.com,7154176604,False,
+Jon Miller,53.0,$149000 ,2023/06/27, Boston ,jon.miller93@example.com,+1 (476) 085-2085,1,
+Charlie Johnson,61.0," $108,000 ",2021/10/18, New York,charlie.johnson19@example.com,+1 (422) 061-8506,True,
+Emily Williams,25.0,"106,000",2022/07/28,BOSTON,emily.williams26@example.com,+1 (143) 031-8393,no,
+Jon Wilson,56.0,$111000 ,06/05/2022,Chicago,jon.wilson46@example.com,5143697457,0,friend_ref
+Emily Wilson,47.0,$124000 ,11/07/2021,Austin,emily.wilson91@example.com,417-825-6019,N,
+Bob Miller,32.0," $95,000 ",03/14/2022, Seattle ,bob.miller15@example.com,367-990-1027,False,
+Robert Hall,64.0,"57,000",2020-06-21,boston,robert.hall74@example.com,562-446-2201,n,campaign_a
+John Wilson,30.0," $131,000 ",01/05/2020,SAN-FRANCISCO,john.wilson7@example.com,9841420248,0,
+John Hall,33.0," $154,000 ",2024/10/26,seattle,john.hall4@example.com,4310907718,n,friend_ref
+James Davis,38.0,$53000 ,2021/08/12,austin,james.davis29@example.com,+1 (147) 126-6615,n,friend_ref
+Sarah Brown,26.0,"$127,000",27/05/2021,san francisco, sarah.brown82@example.com ,7989582477,no,promo_2024
+Alice Davis,50.0," $76,000 ",2022-06-15,New York  ,alice.davis37@example.com  ,123,true,friend_ref
+David Brown,32.0,$117000 ,09/02/2024,san francisco,david.brown21@example.com,0072276835,True,partner
+Michael Jones,35.0,141000,2021-01-01,BOSTON,MICHAEL.JONES76@EXAMPLE.COM,3258677546,True,partner
+Emily Smith,35.0,136000,2023/06/21,SAN-FRANCISCO,emily.smith68@example.com,1546351757,True,
+James Hall,44.0,117000,2024/07/11,DENVER,james.hall2@example.com,+1 (337) 522-9648,yes,
+Jane Johnson,52.0,126000,21/08/2021,Chicago,jane.johnson30@example.com,+1 (414) 264-3029,no,
+Emma Johnson,34.0,"141,000",07/11/2022,san francisco ,emma.johnson22@example.com,1496284076,n,partner
+Michael Williams,65.0,$51000 ,03/10/2024, Boston ,michael.williams52@example.com,+1 (948) 360-9438,Y,promo_2024
+Michael Jones,32.0,"146,000",19/07/2023,chicago,michael.jones27@example.com,+1 (572) 734-6892,Y,
+Jane Williams,49.0,"$58,000",2022/02/10,denver,jane.williams12@example.com,+1 (862) 886-8879,true,campaign_a
+John Williams,61.0,"$98,000",11/10/2021, Boston ,john.williams7@example.com,+1 (331) 838-0169,1,
+James Johnson,37.0," $123,000 ",25/02/2020,boston,JAMES.JOHNSON21@EXAMPLE.COM,+1 (318) 520-0239,no,friend_ref
+Jessica Miller,22.0,"$67,000",02/08/2021,boston,jessica.miller32@example.com,672-012-9590,0,
+Charlie Miller,-3.0," $128,000 ",08/13/2020,Seattle,charlie.miller28@example.com,4483438715,true,
+Jon Smyth,50.0,None,2021-09-06,Austin,jon.smyth33@example.com,808-349-1232,false,friend_ref
+Jane Brown,44.0,$102000 ,2021-06-05,Boston,JANE.BROWN21@EXAMPLE.COM,+1 (795) 428-3267,no,
+Michael Smyth,56.0," $62,000 ",2020-03-11, New York,michael.smyth43@example.com,+1 (426) 730-2209,Y,campaign_a
+Alice Clark,45.0," $54,000 ",2024-05-25,Denver,ALICE.CLARK8@EXAMPLE.COM,508-485-2846,0,
+David Davis,,"$74,000",07/09/2023,SEATTLE,david.davis6@example.com,+1 (550) 172-7279,N,
+Jane Taylor,37.0,"$91,000",03/03/2020,New York,bad@@domain.com,680-199-0502,Y,
+Robert Brown,51.0,None,2022/09/12,DENVER,robert.brown73@example.com,631-240-7904,n,
+Emily Wilson,39.0,$87000 ,2023/12/13,new york,EMILY.WILSON57@EXAMPLE.COM,2496017092,no,partner
+Jessica Davis,35.0,77000,15/05/2021,Denver, jessica.davis57@example.com ,2095928489,True,
+Emma Johnson,66.0,"$132,000",2021-12-09,seattle,emma.johnson79@example.com,6398464844,n,
+James Miller,26.0,$115000 ,06/07/2023, Denver ,james.miller61@example.com,+1 (334) 062-0166,yes,
+Robert Johnson,66.0,$67000 ,2021/07/06,NEW-YORK,robert.johnson24@example.com,+1 (704) 445-5143,y,
+Jon Davis,58.0,127000,02/21/2021, Chicago ,jon.davis23@example.com,6381512911,Y,campaign_a
+Emily Miller,50.0,"101,000",2022/04/21,chicago,emily.miller48@example.com,1530075145,n,partner
+Sarah Johnson,57.0,"86,000",2020-01-24,boston,sarah.johnson18@example.com,+1 (378) 624-3014,1,partner
+Jon Hall,48.0,102000,26/02/2024, New York,jon.hall9@example.com,+1 (065) 061-4715,y,
+Jane Hall,,"51,000",Mar 18 2023,San Francisco,jane.hall66@example.com,+1 (120) 861-4984,0,partner
+Sarah Taylor,24.0,"$127,000",02/09/2022,DENVER,SARAH.TAYLOR18@EXAMPLE.COM,3723861595,N,
+Jessica Taylor,66.0,$159000 ,06/09/2024,CHICAGO,jessica.taylor4@example.com,979-836-7607,False,
+Bob Hall,36.0,75000,01/12/2023,Boston,bob.hall68@example.com,6966096354,0,
+Jon Johnson,46.0,$62000 ,2022-11-10,New York,bad@@domain.com,+1 (459) 408-5935,y,friend_ref
+Emma Davis,48.0,91000,04/16/2023, Denver ,emma.davis72@example.com,5251225846,no,campaign_a
+James Johnson,62.0,124000,2024/11/25,denver,james.johnson42@example.com,9674999020,yes,
+John Wilson,30.0," $98,000 ",11/08/2022,Chicago, john.wilson89@example.com ,9763529461,yes,
+Michael Jones,38.0,"$54,000",2024/10/16,San Francisco,michael.jones25@example.com,+1 (659) 338-0419,1,
+Alice Williams,40.0,112000,2021/07/21,denver,alice.williams7@example.com,123,n,partner
+Robert Hall,51.0,98000,07/10/2023,AUSTIN,robert.hall45@example.com,034-819-5435,yes,
+Sarah Williams,25.0,"138,000",08/12/2021, Seattle ,SARAH.WILLIAMS84@EXAMPLE.COM,1485507026,1,
+Emma Brown,41.0,$109000 ,Mar 04 2023,Boston,emma.brown37@example.com,4279730294,y,
+Emily Smith,45.0,$71000 ,02/06/2023,san francisco ,emily.smith70@example.com,8919949516,N,campaign_a
+Charlie Miller,42.0," $150,000 ",2020-01-09, Boston ,charlie.miller48@example.com,8678554701,Y,
+John Smyth,61.0,$74000 ,03/25/2023, Boston ,john.smyth6@example.com,0041770734,no,
+Alice Clark,30.0,"$140,000",2023/05/12,Chicago,alice.clark42@example.com,4283286785,1,partner
+Michael Wilson,66.0,$151000 ,2023/02/28,NEW-YORK,michael.wilson54@example.com,4093636460,N,
+Jessica Smyth,34.0,78000,09/05/2020,san francisco , jessica.smyth51@example.com ,1269748697,True,partner
+Robert Williams,44.0,"$125,000",2022/12/07,new york,robert.williams74@example.com,+1 (259) 164-2301,False,promo_2024
+Jon Davis,27.0,$109000 ,2021-08-22,austin,jon.davis68@example.com,+1 (606) 223-0635,N,
+Emma Jones,41.0,45000,02/12/2020, Austin ,emma.jones96@example.com,3248274635,1,
+Michael Wilson,56.0,None,2024/06/17,boston,michael.wilson18@example.com,123,n,partner
+David Miller,41.0,"$109,000",03/14/2021,san francisco,david.miller75@example.com,+1 (337) 902-9403,Y,promo_2024
+Emily Williams,66.0,133000,2023-08-27,SAN-FRANCISCO,emily.williams75@example.com  ,3056878071,y,
+Jessica Taylor,68.0,"109,000",2024-09-06,Chicago,jessica.taylor92@example.com  ,7776491361,false,
+Jane Johnson,42.0," $135,000 ",03/19/2020,BOSTON,jane.johnson72@example.com,4345776613,Y,
+James Hall,66.0,$89000 ,07/09/2023,New York  ,james.hall27@example.com,+1 (593) 601-9412,1,
+James Jones,53.0,"101,000",2020-11-05,boston,james.jones29@example.com,881-120-9966,y,friend_ref
+Emily Davis,46.0,"$106,000",2023-11-04,SAN-FRANCISCO,emily.davis45@example.com,7439677054,no,
+Robert Taylor,39.0," $159,000 ",24/08/2024,new york,robert.taylor92@example.com,886-810-2531,1,
+Bob Davis,55.0,"$46,000",07/04/2022,Denver,bob.davis78@example.com,0001900738,N,
+Bob Hall,58.0,"$118,000",2024-10-09, Austin ,bob.hall27@example.com,+1 (967) 183-2130,Y,
+Bob Clark,27.0,"$119,000",06/20/2021,denver,bob@,2941259799,n,friend_ref
+Alice Wilson,46.0,$49000 ,12/17/2021,SEATTLE,alice.wilson10@example.com,4039978387,yes,
+Michael Williams,64.0,$124000 ,Mar 13 2020,austin,michael.williams32@example.com,715-481-8513,0,
+John Jones,26.0," $135,000 ",2024-10-05,AUSTIN,john.jones30@example.com,+1 (757) 405-8923,1,
+Emma Davis,32.0,$121000 ,07/11/2021,SEATTLE,EMMA.DAVIS97@EXAMPLE.COM,4967451453,N,
+James Brown,68.0," $152,000 ",2024-01-23,boston, james.brown67@example.com ,+1 (156) 733-8515,1,
+John Clark,56.0,,17/04/2024,Chicago,john.clark9@example.com,+1 (650) 275-8603,N,partner
+Alice Hall,37.0,158000,05/25/2021,san francisco ,ALICE.HALL58@EXAMPLE.COM,7826388032,y,
+David Smyth,66.0,$125000 ,08/24/2024,BOSTON,david.smyth62@example.com,3703854787,no,
+Jessica Williams,39.0,"146,000",2021-03-17,new york,jessica.williams98@example.com,5394185455,false,
+Michael Williams,36.0,"$73,000",17/03/2021,NEW-YORK,michael.williams56@example.com,4904798657,N,
+Jane Smyth,25.0," $67,000 ",2023/09/11,san francisco ,jane.smyth38@example.com,760-882-3092,False,campaign_a
+David Davis,34.0," $154,000 ",2022-07-02,boston,david.davis61@example.com,+1 (280) 336-4908,Y,
+Sarah Smyth,38.0,"135,000",2020-04-04,Boston,SARAH.SMYTH92@EXAMPLE.COM,3662284554,false,
+Jessica Miller,28.0,110000,2024-07-03,san francisco ,jessica.miller49@example.com,0026046901,True,promo_2024
+Jessica Hall,23.0,$125000 ,09/10/2024,austin,jessica.hall61@example.com,2165024238,yes,
+James Smyth,61.0,"48,000",2021-11-22,Boston,james.smyth45@example.com,667-148-5333,0,
+Charlie Jones,57.0," $82,000 ",01/03/2021,Chicago,charlie.jones65@example.com,152-089-5217,y,
+David Johnson,52.0,"136,000",2022-12-20,Chicago,david.johnson30@example.com,032-502-7496,n,
+Bob Brown,47.0," $71,000 ",09/10/2024,New York  ,bob.brown94@example.com,8033086414,False,campaign_a
+James Smith,64.0,"$108,000",10/01/2022,Chicago,james.smith16@example.com,772-109-0744,no,partner
+Jon Davis,44.0," $131,000 ",09/13/2022,Chicago,jon.davis87@example.com,744-966-6072,true,partner
+Bob Smyth,34.0,"121,000",11/05/2024,San Francisco,bob.smyth17@example.com,123,1,campaign_a
+Emma Davis,57.0,"$116,000",2021-11-24,chicago,emma.davis55@example.com,175-248-1353,True,
+Sarah Williams,44.0,"91,000",01/17/2023,new york ,sarah.williams25@example.com,7340114997,true,friend_ref
+Emily Clark,61.0,None,09/03/2023,AUSTIN,emily.clark47@example.com,+1 (597) 739-6103,false,
+David Wilson,23.0,$59000 ,07/20/2022,Denver,david.wilson28@example.com,2188771699,n,
+Bob Smyth,50.0,$136000 ,2023/02/05,New York,bob.smyth42@example.com,8182912789,Y,
+Sarah Clark,62.0,57000,12/06/2024,Seattle,SARAH.CLARK60@EXAMPLE.COM,+1 (376) 318-5596,no,
+Sarah Brown,22.0,138000,2020/08/12,Chicago,sarah.brown6@example.com,106-407-9729,True,
+Charlie Hall,39.0,$120000 ,20/12/2024, Denver ,charlie.hall48@example.com,9736654758,Y,friend_ref
+Emily Davis,59.0,63000,Jan 26 2024,New York,emily.davis89@example.com,853-601-7430,1,promo_2024
+John Brown,47.0,104000,2021-08-25,new york ,john.brown57@example.com,797-176-3506,N,
+Sarah Hall,57.0,$107000 ,05/07/2023,Seattle,sarah.hall57@example.com,+1 (431) 639-1584,0,
+David Smith,54.0,"$128,000",2021-07-20, Denver ,david.smith51@example.com  ,502-613-4097,Y,
+Jessica Hall,42.0,45000,21/12/2021,AUSTIN,jessica.hall36@example.com,1694353286,false,
+Jon Williams,33.0,$93000 ,2024/11/18,Seattle,jon.williams38@example.com,+1 (261) 510-7055,y,campaign_a
+John Wilson,27.0,69000,2024/10/27,AUSTIN,john.wilson84@example.com,+1 (869) 263-5600,Y,
+Charlie Smyth,59.0," $157,000 ",11/10/2022,AUSTIN,charlie.smyth9@example.com,+1 (344) 580-1976,true,
+Jon Miller,66.0,100000,26/03/2021,CHICAGO,jon.miller17@example.com,7081014812,True,
+James Wilson,41.0,"$142,000",2021-07-17, Seattle ,james.wilson63@example.com,0080588990,yes,
+Bob Smith,43.0,"$115,000",13/06/2020,san francisco ,bob.smith44@example.com,6990213116,y,promo_2024
+Jane Brown,31.0,64000,28/09/2024,AUSTIN,JANE.BROWN51@EXAMPLE.COM,123,False,
+Alice Williams,45.0,132000,2023-12-28,New York  ,alice.williams98@example.com,8130499504,1,
+Jon Miller,68.0,117000,25/03/2021, Chicago ,bad@@domain.com,4876412613,false,
+Charlie Wilson,,"109,000",2024-04-10,Austin,charlie.wilson67@example.com,+1 (427) 885-9881,False,
+David Taylor,48.0,$103000 ,Mar 08 2021,san francisco ,david.taylor69@example.com,7534183995,True,promo_2024
+Jane Johnson,27.0,$48000 ,10/10/2021,Seattle,jane.johnson3@example.com,944-735-3414,n,
+Alice Hall,64.0," $104,000 ",2020/07/14,Boston,alice.hall96@example.com,2011040838,y,
+James Smyth,61.0,"127,000",10/12/2021,BOSTON,james.smyth18@example.com,+1 (922) 425-7772,0,promo_2024
+Jane Smyth,40.0,"$100,000",13/12/2021, Boston ,jane.smyth68@example.com,8788420475,True,
+Emily Wilson,46.0,"137,000",03/17/2024, Denver ,emily.wilson31@example.com,2546167946,Y,partner
+Alice Hall,42.0,82000,2024-03-23,Austin,alice.hall15@example.com,723-501-9473,Y,
+James Taylor,61.0,$131000 ,2024/02/23, Austin ,james.taylor71@example.com,2008100142,yes,
+Charlie Smyth,38.0,"$143,000",2024/12/13,CHICAGO,charlie.smyth13@example.com,+1 (080) 045-8724,Y,campaign_a
+Robert Hall,30.0," $149,000 ",2021-01-12,SEATTLE,robert.hall59@example.com,5123433536,0,
+Bob Hall,43.0,106000,2020-04-22,denver,bob.hall2@example.com,123,1,
+Emily Taylor,47.0,$135000 ,08/27/2024,Seattle,emily.taylor61@example.com,+1 (171) 243-5668,N,
+Jane Jones,58.0,63000,2022/09/15,denver,jane.jones63@example.com,781-072-8394,N,
+Emily Smyth,62.0,$71000 ,2021/02/25,san francisco,emily.smyth23@example.com,5644390951,1,
+John Smith,29.0,51000,2020-07-09,BOSTON,john.smith58@example.com,048-113-5373,Y,campaign_a
+Sarah Hall,25.0," $83,000 ",2024-10-23,SEATTLE,sarah.hall61@example.com,996-991-5482,Y,
+Alice Williams,54.0,105000,2023-01-06,Denver,alice.williams32@example.com,+1 (841) 577-1291,Y,promo_2024
+Robert Taylor,64.0,91000,06/10/2024,CHICAGO,robert.taylor29@example.com,2858706302,y,friend_ref
+James Williams,61.0,"92,000",2022/10/21,chicago,james.williams39@example.com,847-464-5507,yes,promo_2024
+Michael Jones,,$85000 ,2022-06-25,Boston,michael.jones96@example.com,058-010-8867,0,
+Sarah Williams,62.0,142000,04/08/2021,AUSTIN,sarah.williams57@example.com,6337922628,y,
+Bob Williams,25.0,"$66,000",05/01/2024,SEATTLE,plainaddress,2609796291,n,partner
+David Smith,27.0,$83000 ,07/14/2021, Seattle ,david.smith27@example.com,+1 (858) 748-9557,Y,campaign_a
+Bob Brown,58.0,$88000 ,2022/08/16,DENVER,bob.brown36@example.com,+1 (123) 848-7756,False,
+Michael Taylor,64.0,"73,000",2021-10-02,DENVER,MICHAEL.TAYLOR8@EXAMPLE.COM,5173658540,true,
+Jane Brown,52.0,"62,000",2024-04-08,austin,jane.brown98@example.com,5359759809,N,partner
+John Wilson,52.0," $155,000 ",2021/12/26,AUSTIN,john.wilson25@example.com,3097739836,Y,
+Emma Wilson,25.0,82000,2022/11/02, Denver ,emma.wilson91@example.com,901-079-3226,true,
+John Jones,49.0,$53000 ,2023/06/07, Seattle ,john.jones22@example.com,8198708840,N,
+John Jones,31.0," $72,000 ",Jan 25 2022,san francisco, john.jones95@example.com ,306-967-2128,0,friend_ref
+Emma Wilson,57.0,59000,2024-03-10,chicago,emma.wilson29@example.com,+1 (063) 908-5830,True,
+Jessica Miller,56.0,$88000 ,2020/07/16,Denver,jessica.miller48@example.com,+1 (573) 541-0577,yes,
+Jane Jones,42.0,$112000 ,2021/04/11,Boston,jane.jones65@example.com,+1 (720) 802-4104,0,campaign_a
+Sarah Williams,29.0,"$132,000",06/21/2020, New York,sarah.williams81@example.com,3404750004,True,
+Jane Clark,61.0,$128000 ,10/26/2022,Austin,jane.clark80@example.com,5803638364,false,promo_2024
+Emma Smith,40.0,"130,000",2022/05/21,seattle,emma.smith52@example.com,0004539804,True,partner
+Emma Clark,,$59000 ,2020/10/19,SAN-FRANCISCO,emma.clark27@example.com,981-668-8130,False,
+Jane Wilson,42.0,$97000 ,15/06/2021,NEW-YORK,jane.wilson15@example.com,+1 (612) 769-8762,False,
+Emma Hall,57.0," $117,000 ",2024/08/04, Boston ,EMMA.HALL30@EXAMPLE.COM,7160426144,true,
+Jon Jones,65.0,"139,000",07/24/2024,san francisco,jon.jones94@example.com,+1 (913) 780-4987,False,
+Michael Williams,32.0,$67000 ,Jan 23 2023,austin,MICHAEL.WILLIAMS37@EXAMPLE.COM,4402613534,True,
+Jessica Miller,38.0,155000,2022-02-27,boston,jessica.miller74@example.com,252-750-5688,True,promo_2024
+Emma Johnson,41.0,,2024-04-16,Austin,emma.johnson94@example.com,727-332-6277,False,
+Michael Wilson,46.0,$102000 ,22/10/2022,Denver,michael.wilson74@example.com,3136757266,yes,campaign_a
+Alice Miller,35.0,"49,000",04/07/2020,BOSTON,alice.miller14@example.com,5340388333,N,
+John Smyth,32.0," $62,000 ",28/02/2020,AUSTIN,john.smyth65@example.com,+1 (953) 115-4397,0,
+James Smyth,65.0,"$99,000",28/07/2024, Denver ,james.smyth31@example.com,+1 (460) 262-2478,false,
+James Wilson,63.0,"146,000",14/01/2022,boston,james.wilson9@example.com,+1 (157) 997-0629,False,partner
+Emily Jones,45.0,,2021-07-18,san francisco,emily.jones98@example.com,2140737308,n,
+Alice Taylor,25.0,$146000 ,2021-07-26,new york,bad@@domain.com,+1 (474) 857-9888,y,
+Michael Smyth,35.0,$118000 ,2021-06-09,chicago,michael.smyth15@example.com,3847543188,0,
+John Davis,49.0," $97,000 ",04/16/2024,denver,john.davis47@example.com,0458387500,yes,promo_2024
+Robert Williams,26.0,143000,2024-12-17, New York,robert.williams37@example.com,+1 (569) 640-1014,False,friend_ref
+Charlie Johnson,46.0,"117,000",07/24/2020, New York,charlie.johnson17@example.com,+1 (331) 614-0823,no,promo_2024
+Sarah Taylor,24.0," $59,000 ",2024-06-01, Chicago ,SARAH.TAYLOR77@EXAMPLE.COM,673-526-3595,y,
+Alice Clark,55.0,$93000 ,Jan 13 2020,new york ,ALICE.CLARK42@EXAMPLE.COM,923-577-7414,false,
+Jane Hall,44.0,60000,2024-08-17,AUSTIN,jane.hall52@example.com,+1 (317) 151-1142,true,campaign_a
+Charlie Brown,35.0,$139000 ,2022-02-19,AUSTIN,charlie.brown88@example.com,4508570340,0,
+Jon Davis,24.0,"131,000",18/04/2023, New York,jon.davis12@example.com,172-035-7965,no,
+Emily Clark,47.0,$135000 ,03/28/2024, Boston ,emily.clark10@example.com,342-411-4754,True,
+Alice Smith,30.0,"$146,000",2023/09/09,BOSTON,alice.smith8@example.com,+1 (951) 592-3466,0,
+Bob Jones,39.0,"$85,000",01/25/2023,san francisco ,bob.jones83@example.com  ,371-346-3107,0,
+Sarah Clark,29.0," $143,000 ",2021-01-09, Boston ,sarah.clark90@example.com,4474733435,0,
+James Taylor,45.0,"91,000",2020/11/26,Austin,james.taylor41@example.com,937-011-8596,yes,campaign_a
+Jane Taylor,44.0,nan,2023-10-05,NEW-YORK,jane.taylor68@example.com,668-063-9924,False,
+Bob Smith,63.0,"$123,000",2024-09-24,DENVER,bob.smith51@example.com,121-795-9282,no,
+David Davis,67.0,111000,14/02/2023,austin,DAVID.DAVIS89@EXAMPLE.COM,+1 (134) 277-3235,0,friend_ref
+James Smyth,,$49000 ,04/16/2024, Boston ,james.smyth15@example.com,1994250592,Y,promo_2024
+Jessica Taylor,57.0," $122,000 ",10/07/2021, Chicago ,jessica.taylor63@example.com,723-816-1292,Y,
+Emily Williams,45.0,"$131,000",05/13/2021,New York,emily.williams68@example.com,+1 (123) 222-3208,false,partner
+John Hall,28.0," $46,000 ",15/09/2022, Seattle , john.hall62@example.com ,+1 (682) 260-8099,no,promo_2024
+Emma Wilson,37.0,$70000 ,15/11/2022, Chicago ,emma.wilson70@example.com,+1 (370) 494-6245,0,promo_2024
+John Jones,55.0,71000,2024-12-04,SAN-FRANCISCO,missingdot@domain,2938502847,false,
+Robert Jones,40.0,"158,000",2021/12/02,san francisco,plainaddress,6706331191,False,
+Robert Williams,29.0,"$77,000",2021-08-16,new york,bad@@domain.com,+1 (793) 061-8920,false,
+John Davis,50.0,"83,000",07/18/2022,San Francisco,john.davis62@example.com,5065299053,Y,
+John Davis,64.0,"47,000",12/23/2022,San Francisco,john.davis2@example.com,9968445657,no,partner
+Bob Brown,62.0,55000,07/16/2022,San Francisco,bob.brown2@example.com,+1 (167) 599-3001,Y,
+Jessica Smith,58.0,77000,06/10/2023,Chicago,JESSICA.SMITH1@EXAMPLE.COM,+1 (004) 645-4976,N,partner
+Charlie Johnson,57.0,63000,07/05/2023,CHICAGO, charlie.johnson57@example.com ,+1 (807) 951-1812,1,
+Emily Clark,58.0,47000,2021-02-11,Chicago,emily.clark57@example.com,174-164-7763,yes,friend_ref
+James Johnson,52.0,91000,02/14/2023,boston,james.johnson38@example.com,458-924-4183,no,friend_ref
+Jessica Davis,65.0," $108,000 ",10/15/2021,boston,jessica.davis74@example.com,489-400-9465,1,
+James Taylor,54.0,$47000 ,2021/08/13,SAN-FRANCISCO,james.taylor54@example.com,+1 (737) 805-3425,True,
+David Johnson,51.0,$133000 ,2020-12-20,DENVER,david.johnson76@example.com,5264259931,yes,
+Charlie Miller,62.0,$128000 ,2021/12/19,DENVER,charlie.miller63@example.com,+1 (477) 714-0577,false,promo_2024
+Robert Smyth,40.0,,2024/09/11, Chicago ,robert.smyth42@example.com,3744845557,1,
+Jessica Jones,,"$87,000",2024-06-07, Boston ,jessica.jones88@example.com,7282769588,true,friend_ref
+Robert Clark,49.0,"$114,000",08/14/2021,AUSTIN,robert.clark34@example.com,+1 (943) 500-7961,0,partner
+Emily Wilson,40.0," $53,000 ",2020/07/07,chicago,emily.wilson75@example.com,7259250169,yes,
+Michael Johnson,,"70,000",2022-12-19,San Francisco,michael.johnson19@example.com,+1 (432) 692-4941,1,campaign_a
+Sarah Taylor,41.0,"$78,000",04/02/2021,New York,sarah.taylor71@example.com,1465951120,N,campaign_a
+Sarah Miller,35.0,"82,000",2024/11/07,AUSTIN,sarah.miller46@example.com,4288463773,yes,promo_2024
+Jessica Hall,27.0,"118,000",07/06/2020,san francisco,jessica.hall6@example.com,3267992448,True,partner
+Sarah Williams,32.0,$100000 ,2021/09/16, Boston ,sarah.williams33@example.com,9104076296,y,campaign_a
+Jon Hall,25.0,"$81,000",2022-02-23,CHICAGO,jon.hall59@example.com,294-337-0265,1,
+Charlie Jones,26.0,"$48,000",09/10/2022,New York,charlie.jones51@example.com,1370017493,yes,friend_ref
+John Johnson,50.0,"72,000",2024-08-26,New York  ,john.johnson11@example.com,+1 (149) 262-1892,N,campaign_a
+John Smith,39.0,$120000 ,01/06/2023,Austin,john.smith11@example.com,580-471-1800,false,promo_2024
+Robert Smyth,62.0,"151,000",20/07/2023, Seattle ,robert.smyth90@example.com,7796605485,true,
+Bob Miller,38.0," $133,000 ",2023/02/25, Denver ,bob.miller44@example.com,8277114881,no,
+Emily Jones,53.0,93000,05/09/2020,CHICAGO,emily.jones12@example.com,429-426-7088,false,friend_ref
+Emma Clark,48.0," $157,000 ",10/01/2023,SEATTLE,emma.clark33@example.com,+1 (814) 207-6817,True,
+Bob Williams,36.0,$128000 ,2023-07-24, Austin ,bob.williams88@example.com,7150076017,True,promo_2024
+Emma Davis,45.0,"$100,000",2024/11/14, Seattle ,emma.davis62@example.com,+1 (721) 922-8349,yes,friend_ref
+Jon Jones,61.0,"73,000",2023-08-09,san francisco,jon.jones68@example.com  ,059-944-7698,Y,campaign_a
+James Miller,28.0," $155,000 ",01/05/2024,denver, james.miller63@example.com ,6206370355,false,
+Emma Miller,58.0,148000,28/07/2024,Denver,EMMA.MILLER50@EXAMPLE.COM,+1 (368) 732-0922,yes,promo_2024
+David Taylor,51.0," $150,000 ",27/02/2023,Chicago,david.taylor82@example.com,000-665-8484,N,friend_ref
+John Smith,42.0,$136000 ,2020/12/18,CHICAGO,john.smith5@example.com,3759044790,n,
+Emma Smith,32.0,99000,2022-02-07,san francisco,emma.smith88@example.com  ,019-857-5473,true,
+Bob Smith,22.0,89000,03/01/2021,austin,bob.smith89@example.com,1550135247,0,campaign_a
+John Hall,66.0,112000,09/01/2020,Chicago,john.hall96@example.com,2007404515,n,friend_ref
+Emma Miller,58.0,119000,2023/04/17,boston,emma.miller79@example.com,2523906056,y,
+Jessica Smyth,61.0,127000,19/02/2024,san francisco,jessica.smyth56@example.com,3643653145,false,promo_2024
+Charlie Smith,46.0,"$146,000",2024/08/20, Denver ,charlie.smith53@example.com,023-042-3338,False,
+James Johnson,31.0,"$78,000",2020/05/08,Chicago,james.johnson49@example.com,072-602-7578,True,
+Alice Davis,31.0,"$158,000",2024-08-01,San Francisco,alice.davis78@example.com,+1 (247) 707-5186,True,partner
+Jessica Williams,33.0,"$128,000",2023/09/19,AUSTIN,plainaddress,8812790425,True,partner
+Michael Smyth,40.0," $123,000 ",2023-10-15,BOSTON,michael.smyth28@example.com,8348098544,yes,campaign_a
+Michael Williams,56.0,$133000 ,02/07/2021,SAN-FRANCISCO,michael.williams13@example.com,806-664-0599,yes,
+Robert Wilson,63.0,"135,000",2023/02/05,New York  ,robert.wilson95@example.com,7041557813,true,promo_2024
+Jessica Davis,52.0,80000,2021-04-27, Boston ,jessica.davis64@example.com,+1 (305) 976-6208,0,
+Robert Miller,50.0,"94,000",2020/10/20,Chicago,robert.miller66@example.com,+1 (525) 542-4586,y,
+John Davis,61.0,"$100,000",06/25/2020,san francisco ,john.davis14@example.com,3868833923,1,
+Charlie Clark,33.0,$159000 ,01/08/2020,CHICAGO,charlie.clark52@example.com,8084371492,yes,promo_2024
+John Hall,40.0,"$126,000",07/03/2024,new york ,john.hall78@example.com,1009166595,n,
+Jon Davis,53.0,"155,000",11/11/2020, Seattle ,jon.davis92@example.com,8987307321,1,
+Jon Smith,64.0,"$53,000",02/07/2023,BOSTON,jon.smith1@example.com,0642276434,1,
+David Clark,34.0,$158000 ,2022/02/03, Boston ,david.clark2@example.com,9538875598,y,
+Robert Smyth,55.0,"152,000",2021-01-26, Boston ,robert.smyth52@example.com,3032977444,False,campaign_a
+Emily Davis,66.0,"$81,000",15/08/2022,SEATTLE,emily.davis34@example.com,4972834190,no,
+Sarah Taylor,54.0,"117,000",07/21/2020, Austin ,sarah.taylor17@example.com,+1 (658) 597-0248,Y,
+Sarah Taylor,55.0,74000,2022-07-12,Seattle,sarah.taylor84@example.com,+1 (434) 407-0806,N,
+Charlie Taylor,56.0,128000,2022/10/01, Boston ,charlie.taylor27@example.com,+1 (128) 211-1264,Y,
+Charlie Brown,35.0,$126000 ,08/02/2020,CHICAGO,charlie.brown4@example.com,0626327624,n,
+Charlie Davis,55.0,$139000 ,17/08/2020,San Francisco,charlie.davis57@example.com,+1 (752) 399-9636,True,
+Bob Brown,36.0,$91000 ,17/03/2024,New York  ,bob.brown52@example.com,+1 (016) 515-9952,True,partner
+Jon Jones,35.0,$127000 ,03/04/2024, Boston ,jon.jones83@example.com,+1 (619) 617-6502,yes,friend_ref
+Emma Wilson,44.0," $150,000 ",2023-01-25, Austin ,EMMA.WILSON45@EXAMPLE.COM,3806319053,False,
+Robert Wilson,53.0,$152000 ,Mar 13 2021,austin,ROBERT.WILSON41@EXAMPLE.COM,2438720757,Y,
+Emily Taylor,64.0," $131,000 ",03/21/2023,Chicago,emily.taylor86@example.com,927-715-7368,Y,
+Michael Johnson,23.0," $56,000 ",2023-08-05,Chicago,MICHAEL.JOHNSON62@EXAMPLE.COM,566-196-6760,true,
+John Smyth,51.0,$83000 ,2022/07/28,new york ,john.smyth47@example.com,2977410506,N,
+Alice Smith,66.0,$84000 ,2020-07-27, Seattle ,alice.smith49@example.com,730-534-2890,1,
+Alice Smith,52.0,"$152,000",2023/07/04,SEATTLE,alice.smith78@example.com,7059041179,1,promo_2024
+Sarah Taylor,61.0," $51,000 ",2023/05/20,CHICAGO,sarah.taylor9@example.com  ,308-788-4779,n,
+Sarah Miller,33.0," $77,000 ",2021-12-08,SEATTLE,sarah.miller5@example.com,5475950133,no,
+Charlie Miller,56.0,$82000 ,2022-10-21,Austin,CHARLIE.MILLER83@EXAMPLE.COM,0942315963,no,promo_2024
+Charlie Smyth,59.0,48000,10/02/2023,Seattle,charlie.smyth56@example.com,+1 (405) 815-1939,True,
+Jon Hall,49.0," $113,000 ",Jan 20 2020,Boston,jon.hall87@example.com,814-416-6611,False,
+John Miller,43.0,140000,2024-03-09,DENVER,john.miller33@example.com,+1 (957) 240-0303,True,promo_2024
+Emma Jones,41.0,$126000 ,2023-05-21,SEATTLE,emma.jones79@example.com,123,1,
+Bob Taylor,53.0,"$105,000",06/19/2024,denver,bob.taylor87@example.com,395-543-4482,no,
+Jessica Jones,65.0,"$156,000",10/18/2021,AUSTIN,jessica.jones48@example.com,3750839731,y,friend_ref
+Jane Brown,35.0,$147000 ,2024/07/11,SAN-FRANCISCO,jane.brown22@example.com,3500645580,False,promo_2024
+Emma Clark,44.0,"140,000",2024/04/28,seattle,emma.clark3@example.com,+1 (258) 736-0805,Y,
+Jane Williams,45.0,"$53,000",28/04/2022,Boston,jane.williams82@example.com,3414775688,no,
+Emma Taylor,-3.0,133000,2021-09-06,SEATTLE,emma.taylor23@example.com,396-575-3764,false,friend_ref
+Jane Johnson,39.0,151000,Mar 19 2022,new york, jane.johnson16@example.com ,+1 (860) 699-3994,1,friend_ref
+Michael Hall,59.0,$138000 ,23/05/2020,san francisco ,michael.hall63@example.com,1036305695,y,
+John Clark,35.0," $115,000 ",2024-10-19,SEATTLE,john.clark87@example.com,8860811071,n,promo_2024
+Alice Miller,57.0,81000,2022/04/26,Seattle,alice.miller18@example.com,267-763-8319,true,
+Bob Hall,58.0,$87000 ,12/26/2024,San Francisco, bob.hall23@example.com ,1874729131,N,
+David Smith,30.0,"$112,000",10/01/2023,San Francisco,DAVID.SMITH91@EXAMPLE.COM,+1 (888) 118-5920,true,
+Charlie Johnson,57.0,"$58,000",2024-06-08,DENVER,not_an_email,+1 (792) 513-6223,n,promo_2024
+Jane Smith,26.0,141000,2023-10-13,Denver,jane.smith91@example.com,+1 (772) 720-4509,N,friend_ref
+Robert Clark,23.0,"96,000",2023-03-11,chicago,robert.clark5@example.com,461-730-5151,1,
+John Taylor,,"126,000",2022/10/21,denver,john.taylor54@example.com,0363857433,yes,promo_2024
+James Wilson,53.0,56000,2023-09-08,Chicago, james.wilson35@example.com ,3945584642,False,
+Alice Johnson,60.0,"$122,000",2023-12-01,New York,ALICE.JOHNSON63@EXAMPLE.COM,192-677-5046,y,campaign_a
+Alice Hall,62.0,$142000 ,2021-01-05,SEATTLE,alice.hall33@example.com,+1 (710) 365-3476,true,partner
+Jon Clark,26.0," $91,000 ",2022-06-01,SEATTLE,jon.clark7@example.com,069-547-3564,true,
+Emily Smyth,32.0," $52,000 ",2020/05/23,new york, emily.smyth86@example.com ,+1 (607) 417-0602,false,friend_ref
+Emily Clark,48.0," $68,000 ",10/12/2020,new york ,emily.clark9@example.com,0163790584,False,
+James Taylor,23.0," $142,000 ",10/14/2021,BOSTON, james.taylor56@example.com ,6464676478,yes,
+Charlie Smith,41.0," $151,000 ",10/05/2024,Boston,charlie.smith60@example.com,+1 (928) 610-2855,n,
+Jessica Johnson,65.0,$114000 ,2022-10-04, Chicago ,jessica.johnson73@example.com,5283905306,True,
+John Williams,62.0,$146000 ,2024-03-23, Seattle , john.williams75@example.com ,5071970957,N,
+Jessica Miller,51.0,"105,000",10/11/2024,Seattle,jessica.miller15@example.com,5567695979,n,
+Emma Williams,24.0," $155,000 ",2020-10-22,SAN-FRANCISCO,emma.williams42@example.com,+1 (141) 343-0768,False,partner
+David Hall,24.0,"$148,000",2024-02-16,Seattle,david.hall21@example.com,3637437380,true,
+Jon Williams,57.0,"$60,000",2020/12/10,CHICAGO,jon.williams49@example.com,7347873541,1,partner
+Alice Smyth,42.0,$96000 ,2021-08-21,Boston,alice.smyth2@example.com,9438301485,1,
+David Smith,38.0," $110,000 ",11/05/2020,Seattle,david.smith37@example.com,123,True,
+James Miller,66.0,"55,000",25/03/2023,denver,james.miller76@example.com,+1 (045) 030-8349,true,
+Bob Taylor,48.0,"57,000",16/12/2021,san francisco,bob.taylor90@example.com,818-155-3925,y,
+David Davis,54.0,$137000 ,2024-08-13, New York,david.davis20@example.com,+1 (072) 648-8105,no,
+Michael Smyth,60.0," $87,000 ",25/01/2021,san francisco ,michael.smyth24@example.com,8146953953,y,
+James Johnson,54.0,"$155,000",26/07/2022, New York,james.johnson30@example.com,+1 (678) 019-4670,no,promo_2024
+Bob Brown,32.0,,07/05/2021,Austin,bob.brown71@example.com,+1 (623) 788-6173,0,
+David Smith,63.0,"$126,000",2021-07-18,BOSTON,david.smith55@example.com,1698436633,no,campaign_a
+Charlie Williams,55.0," $62,000 ",17/06/2022,CHICAGO,charlie.williams53@example.com,837-448-9239,true,
+John Johnson,29.0," $148,000 ",2021-10-11,CHICAGO,john.johnson51@example.com,376-329-4038,n,
+Jon Clark,22.0,93000,2022/02/01,san francisco,jon.clark14@example.com,+1 (078) 393-1329,0,campaign_a
+Jane Jones,50.0,$85000 ,13/09/2022,New York, jane.jones82@example.com ,7056055738,no,
+David Smith,29.0,"$147,000",2022/04/03,Denver,david.smith49@example.com,+1 (244) 569-7918,N,partner
+Jessica Taylor,45.0,"$145,000",09/07/2023, Austin ,jessica.taylor24@example.com,+1 (388) 249-9696,N,promo_2024
+Michael Davis,,"$126,000",07/08/2021, Denver ,michael.davis68@example.com,261-937-9022,yes,campaign_a
+Bob Williams,39.0,136000,2022-08-20,New York  ,bob.williams6@example.com,687-230-6365,N,
+Emily Jones,53.0,$93000 ,26/06/2024,New York,emily.jones96@example.com,4967371967,no,promo_2024
+Jessica Taylor,," $135,000 ",07/05/2022, Chicago ,jessica.taylor49@example.com,9413667488,1,promo_2024
+Michael Davis,41.0,"133,000",10/02/2022,SEATTLE,michael.davis79@example.com,447-427-0725,True,
+John Taylor,57.0,"$160,000",03/06/2023, Chicago ,john.taylor79@example.com,0378280356,Y,campaign_a
+Michael Davis,180.0,"58,000",22/11/2024,AUSTIN,michael.davis77@example.com,6797463177,N,
+James Wilson,36.0,"95,000",2024-02-08,Austin,james.wilson26@example.com,249-864-0946,0,
+James Jones,37.0,117000,2022-02-05,san francisco,james.jones84@example.com,8012893482,False,
+John Jones,44.0," $99,000 ",2023-10-02,san francisco,john.jones11@example.com,3152404157,y,
+Michael Miller,50.0," $138,000 ",08/04/2021,Denver,michael.miller43@example.com,+1 (420) 184-4576,N,friend_ref
+Sarah Hall,26.0,N/A,2024/05/03, Denver ,sarah.hall32@example.com,523-465-5461,True,
+David Davis,25.0," $122,000 ",2024-03-23,boston,david.davis39@example.com,354-256-2860,n,campaign_a
+Robert Davis,38.0,104000,02/17/2024, Denver ,robert.davis3@example.com,2405546512,Y,
+Jon Taylor,62.0,"87,000",04/04/2020, Denver ,jon.taylor69@example.com,+1 (944) 280-5400,N,promo_2024
+Sarah Jones,43.0,"$119,000",04/25/2020, New York,sarah.jones82@example.com,2926205555,y,campaign_a
+Sarah Davis,50.0,"73,000",04/20/2024,CHICAGO,sarah.davis27@example.com,5188857878,yes,campaign_a
+Emma Johnson,22.0," $54,000 ",09/14/2024,boston,emma.johnson81@example.com,8460745625,n,partner
+Jon Wilson,43.0," $119,000 ",2020-11-05,DENVER,jon.wilson63@example.com,123,1,campaign_a
+Emma Davis,38.0,144000,16/11/2020,san francisco ,emma.davis82@example.com,8901120367,no,campaign_a
+Jane Miller,64.0,"$106,000",23/08/2020,New York  ,jane.miller45@example.com,+1 (520) 831-3001,True,
+Jon Jones,40.0,$139000 ,12/23/2023,San Francisco,jon.jones27@example.com,0428316723,N,
+Bob Davis,25.0,"127,000",17/08/2023,New York,bob.davis10@example.com,0072908479,N,
+Jon Davis,51.0,$131000 ,09/21/2022,New York  ,jon.davis59@example.com,033-675-9479,False,friend_ref
+Robert Davis,42.0,"$143,000",01/10/2024, Seattle ,robert.davis28@example.com,0498207000,false,
+Charlie Williams,27.0," $71,000 ",2021-06-03,DENVER,charlie.williams61@example.com  ,3035821726,True,promo_2024
+James Hall,67.0,"$133,000",03/25/2020,Chicago,james@,3065772112,yes,
+Jon Clark,36.0,"$61,000",Mar 14 2022,DENVER,jon.clark26@example.com,1070686864,true,
+Alice Jones,34.0,"82,000",Mar 11 2022, Denver ,alice.jones57@example.com,+1 (977) 395-1660,Y,partner
+Robert Smith,,"$136,000",2023-11-26,NEW-YORK,robert.smith45@example.com,9963230477,N,
+Emily Clark,36.0," $144,000 ",13/02/2022, Seattle ,emily.clark97@example.com,062-881-5660,False,
+Charlie Smyth,58.0,76000,2023/09/02,boston,charlie.smyth57@example.com,3472441676,true,
+Sarah Miller,34.0,"112,000",2022-09-16,CHICAGO,sarah.miller78@example.com,951-628-9084,y,
+Alice Williams,64.0," $152,000 ",13/07/2023,new york ,not_an_email,9744765224,false,promo_2024
+David Taylor,28.0,"133,000",05/11/2024,San Francisco,david.taylor83@example.com,5005745807,true,
+Michael Clark,53.0,"75,000",10/10/2022,San Francisco,michael.clark82@example.com,4524881603,0,
+Jessica Jones,28.0,"$119,000",11/04/2020,CHICAGO,jessica.jones87@example.com,912-983-5844,no,
+Emma Smyth,42.0,109000,2021-10-01,san francisco,emma.smyth88@example.com,9408030892,true,partner
+Charlie Wilson,37.0,77000,07/21/2021, Boston , charlie.wilson72@example.com ,2386562600,Y,promo_2024
+John Hall,250.0," $64,000 ",2023/09/24,San Francisco,john.hall81@example.com,+1 (203) 071-0816,y,
+Robert Taylor,29.0,53000,2020-10-18,AUSTIN,bad@@domain.com,729-294-2863,False,
+David Williams,42.0,"$56,000",25/03/2024,SEATTLE,david.williams31@example.com,+1 (857) 283-4638,1,
+Sarah Smith,45.0,"134,000",07/03/2024, Chicago ,sarah.smith93@example.com,0941679520,False,promo_2024
+Bob Jones,26.0,"$123,000",11/06/2023, Denver ,bob.jones44@example.com,7494009262,false,promo_2024
+Emma Clark,64.0,None,2020/02/19,San Francisco,emma.clark37@example.com,5752925556,1,promo_2024
+John Smyth,31.0,68000,11/22/2024,Chicago,JOHN.SMYTH62@EXAMPLE.COM,1906724460,N,
+Jane Brown,37.0," $51,000 ",15/06/2021,SEATTLE,jane.brown86@example.com  ,123,true,friend_ref
+John Clark,58.0,$89000 ,2021/04/25,san francisco ,john.clark72@example.com,8765755525,True,
+Robert Miller,52.0,$129000 ,2022-09-16,DENVER,ROBERT.MILLER29@EXAMPLE.COM,+1 (546) 453-3479,true,campaign_a
+Bob Davis,41.0,$87000 ,2021-04-16,NEW-YORK,bob.davis55@example.com,1181961387,false,
+Jane Johnson,63.0," $54,000 ",2024/08/28,Seattle,jane.johnson93@example.com,+1 (167) 743-6048,False,
+Sarah Johnson,48.0,$79000 ,10/07/2022,Austin,sarah.johnson62@example.com,8938616187,false,
+John Wilson,62.0,"$137,000",2023-10-24,chicago,john.wilson82@example.com,3126055740,true,campaign_a
+Michael Davis,28.0," $98,000 ",2020/04/02, Austin ,michael.davis67@example.com,183-594-1234,false,promo_2024
+Robert Johnson,28.0,$67000 ,2022-04-11, Chicago ,robert.johnson37@example.com,632-702-3174,N,
+David Smith,39.0,$80000 ,Mar 21 2020,DENVER,david.smith27@example.com,4162987025,no,
+Emily Hall,30.0,$130000 ,06/02/2024,SAN-FRANCISCO,emily.hall94@example.com,+1 (852) 602-3547,yes,campaign_a
+James Williams,36.0,45000,17/11/2022, New York,james.williams61@example.com,3408705683,n,
+Sarah Wilson,35.0,$144000 ,2022/09/26,new york,SARAH.WILSON75@EXAMPLE.COM,+1 (573) 380-7926,Y,
+Bob Brown,42.0,None,06/26/2023, Austin ,bob.brown67@example.com,+1 (065) 869-7223,true,
+John Miller,49.0,"$105,000",25/07/2021,San Francisco,john.miller44@example.com,1420286122,no,
+Robert Johnson,31.0,"121,000",2021-05-08, Boston ,robert.johnson20@example.com  ,000-132-7892,n,
+Emily Taylor,36.0,"142,000",2024-06-13,DENVER,emily.taylor82@example.com,2948467640,False,partner
+Sarah Jones,57.0,$127000 ,2020/10/02,san francisco,sarah.jones32@example.com,0273156726,n,
+Sarah Johnson,58.0,$102000 ,24/09/2021, Chicago ,sarah.johnson89@example.com,214-629-2222,N,friend_ref
+Michael Jones,23.0,"$107,000",2024-12-10,san francisco ,michael.jones93@example.com,4124522924,True,friend_ref
+Sarah Hall,32.0,"123,000",11/15/2021,SAN-FRANCISCO,sarah.hall15@example.com,5833878959,yes,
+James Smith,58.0,"110,000",05/08/2022, Seattle ,james.smith24@example.com,007-086-1869,Y,
+Emma Hall,39.0,139000,2023/06/02, Boston ,emma.hall74@example.com,7025254110,1,
+Bob Smyth,63.0," $145,000 ",01/24/2022,san francisco,bob.smyth73@example.com,+1 (336) 424-5320,N,friend_ref
+David Clark,25.0,"160,000",12/02/2023,NEW-YORK,david.clark92@example.com,091-568-3095,y,
+Charlie Johnson,50.0,$52000 ,2023/11/21,BOSTON,charlie.johnson38@example.com,+1 (307) 078-1010,true,
+John Jones,54.0," $136,000 ",01/09/2020, Austin ,john.jones75@example.com  ,+1 (072) 314-9204,N,campaign_a
+John Brown,64.0,"132,000",01/26/2020,new york ,john.brown48@example.com,5887850660,Y,
+Jon Brown,47.0,nan,24/05/2020,seattle,jon.brown59@example.com,153-861-1511,N,
+Jon Brown,24.0,$127000 ,01/21/2022,SAN-FRANCISCO,jon.brown90@example.com,5531073712,yes,
+Bob Jones,,"$137,000",22/07/2024,denver,bob.jones41@example.com,360-109-9931,N,promo_2024
+John Taylor,61.0,"$135,000",22/03/2024,Seattle,john.taylor67@example.com,415-949-2543,1,
+Emily Johnson,62.0,$95000 ,2022-09-03,austin,emily.johnson5@example.com,292-724-3067,1,
+Michael Smyth,250.0," $51,000 ",04/21/2024, New York,michael.smyth11@example.com,3315792082,N,
+Jane Smith,59.0,"$86,000",2021/07/21, New York,jane.smith8@example.com,696-110-8403,Y,partner
+David Davis,36.0,"71,000",10/21/2024,san francisco,david.davis6@example.com,+1 (760) 550-8005,False,
+Alice Smith,59.0,"$151,000",06/14/2022,austin,alice.smith40@example.com,123,y,
+James Taylor,29.0,"$109,000",18/10/2022,Seattle,james.taylor53@example.com,0321774911,yes,promo_2024
+Bob Williams,28.0,102000,03/20/2021,DENVER,bob.williams7@example.com,8603903674,1,
+Charlie Williams,37.0,$134000 ,20/04/2022, Denver ,not_an_email,+1 (207) 800-3781,n,promo_2024
+Michael Johnson,47.0,,10/15/2020,denver,michael.johnson63@example.com,516-619-0764,n,campaign_a
+Robert Clark,63.0,"133,000",2023/12/27,BOSTON,ROBERT.CLARK17@EXAMPLE.COM,0260284655,False,
+Michael Wilson,61.0,"72,000",08/09/2024,DENVER,michael.wilson25@example.com,802-384-8761,N,friend_ref
+Emily Clark,63.0,"$124,000",06/15/2024,DENVER,emily.clark29@example.com,123,y,
+Sarah Johnson,32.0,$82000 ,03/06/2020,BOSTON,sarah.johnson15@example.com,6089601066,True,campaign_a
+Jane Hall,58.0,149000,2022-12-21,CHICAGO,jane.hall81@example.com,5039863834,yes,
+Bob Brown,67.0,"87,000",18/11/2021,SEATTLE,bob.brown10@example.com,0707919048,no,
+Michael Hall,39.0,"54,000",09/05/2024,denver, michael.hall45@example.com ,123,true,
+Jessica Johnson,25.0,"$147,000",2023/09/14,new york ,jessica.johnson58@example.com,053-576-0367,y,partner
+Bob Smyth,31.0,$100000 ,09/11/2020,Chicago,bob.smyth90@example.com,+1 (485) 178-2757,1,
+Jessica Miller,27.0,"$84,000",27/01/2020,New York,jessica.miller42@example.com,359-627-8387,y,
+Emma Smyth,39.0,"45,000",26/11/2024, Chicago ,emma.smyth54@example.com,6529367562,true,
+James Brown,44.0,96000,2021-03-22,seattle,JAMES.BROWN75@EXAMPLE.COM,4765839018,False,
+Emma Smith,68.0," $156,000 ",02/28/2023,chicago,emma.smith99@example.com,430-299-7385,true,
+Sarah Brown,55.0," $137,000 ",2024-11-20,Denver,sarah.brown70@example.com,4272477115,True,
+David Smyth,35.0,"$105,000",2021/12/17,DENVER,david.smyth26@example.com  ,3191666162,N,
+Robert Taylor,33.0," $54,000 ",Mar 10 2021,BOSTON,robert.taylor73@example.com,2476867071,True,campaign_a
+Emma Taylor,33.0,"85,000",2024-09-02,SAN-FRANCISCO,emma.taylor80@example.com,3734542471,y,promo_2024
+Michael Smyth,60.0,"$102,000",2023/08/16, Denver ,michael.smyth86@example.com,+1 (131) 645-3833,false,
+John Williams,68.0,"$149,000",02/06/2020,chicago,john.williams39@example.com,123,no,partner
+John Jones,24.0,"79,000",2022/05/12,austin,john.jones25@example.com,9883686364,False,
+Jon Smith,30.0,$155000 ,2021-10-05,BOSTON,jon.smith49@example.com,+1 (429) 429-9211,0,
+Alice Clark,52.0,"$66,000",24/10/2024, Denver ,alice.clark65@example.com,1203829983,yes,
+John Clark,53.0,$55000 ,Jan 24 2024, Denver ,john.clark66@example.com,400-546-8013,n,
+Charlie Davis,28.0,89000,20/06/2024,chicago,charlie.davis74@example.com,9196909136,N,
+John Jones,47.0,,2020-02-14, Seattle ,john.jones14@example.com,3609643945,False,
+Jane Smith,45.0,"$70,000",04/06/2022,new york,jane.smith56@example.com,8888049704,false,
+Jon Clark,43.0,$126000 ,03/02/2022,austin, jon.clark48@example.com ,389-166-7709,True,campaign_a
+Emily Wilson,38.0," $69,000 ",2022-03-19,DENVER,emily.wilson5@example.com,892-585-7839,0,
+Emma Davis,57.0," $97,000 ",12/09/2022,San Francisco,emma.davis89@example.com,123,yes,promo_2024
+Alice Hall,22.0,nan,2024-06-10,DENVER,alice.hall93@example.com,2348109452,1,
+Jessica Jones,31.0," $136,000 ",2024-08-02,Austin,jessica.jones8@example.com,1529417611,n,
+James Hall,30.0,"$97,000",2021/02/13,new york,james.hall92@example.com,0011233016,false,partner
+Emily Davis,34.0,"$84,000",04/10/2022,san francisco ,emily.davis51@example.com,+1 (807) 490-5389,N,promo_2024
+Sarah Hall,56.0,64000,2023-08-06,chicago,sarah.hall4@example.com,7410591579,false,
+Jon Wilson,32.0,"77,000",2022-03-05, Chicago ,jon.wilson62@example.com,2487298020,0,partner
+Charlie Smyth,41.0,$152000 ,2024-02-08,boston,charlie.smyth38@example.com,+1 (625) 303-0241,no,
+Bob Miller,51.0,"$109,000",22/06/2022, Chicago ,bob.miller95@example.com,7026049769,True,friend_ref
+Charlie Miller,26.0,$46000 ,2023/05/20,BOSTON,charlie.miller58@example.com,633-968-0071,false,
+James Jones,31.0,$145000 ,10/12/2020,boston,james.jones17@example.com,9332381433,1,partner
+Bob Clark,," $122,000 ",2024-06-03,CHICAGO,bob.clark16@example.com,723-903-7155,1,
+Alice Miller,54.0,$81000 ,2024-04-15,denver,alice.miller36@example.com,508-057-1178,y,campaign_a
+James Wilson,36.0,"150,000",2023-07-14, Seattle ,james.wilson37@example.com,7118816182,true,partner
+Bob Taylor,45.0,"104,000",2021-11-21,AUSTIN,bob.taylor82@example.com,8156754135,false,partner
+Emily Smith,52.0,"$127,000",11/21/2022,BOSTON, emily.smith44@example.com ,+1 (173) 141-2725,y,
+Michael Jones,45.0,"145,000",2022/02/16,AUSTIN,michael.jones37@example.com,+1 (526) 424-3742,y,
+Jane Smith,-10.0,"$96,000",03/13/2023,Chicago,jane.smith21@example.com,148-760-9673,n,promo_2024
+Robert Taylor,34.0,52000,07/24/2020,CHICAGO,robert.taylor6@example.com,158-844-5236,N,
+John Clark,47.0,"$83,000",08/03/2023,San Francisco,JOHN.CLARK13@EXAMPLE.COM,519-679-2960,true,friend_ref
+Bob Johnson,,"$55,000",06/08/2023,San Francisco,bob.johnson19@example.com,+1 (958) 936-7428,0,partner
+Emily Wilson,55.0,"$58,000",01/21/2021,austin,emily.wilson23@example.com,123,true,promo_2024
+David Clark,61.0,$77000 ,2020-05-28,san francisco ,david.clark92@example.com  ,+1 (554) 279-3399,true,promo_2024
+Robert Miller,26.0,$123000 ,2022-05-10,Seattle,robert.miller76@example.com,+1 (437) 702-9670,1,friend_ref
+Alice Davis,64.0,$86000 ,05/18/2020,denver,alice.davis12@example.com,+1 (656) 322-6791,0,
+Jon Johnson,59.0,121000,05/03/2021,chicago,jon.johnson45@example.com,8757617657,false,friend_ref
+David Miller,64.0,"110,000",17/08/2021, New York,david.miller51@example.com  ,9266866808,false,
+John Smith,61.0,"$97,000",2022-08-28,san francisco , john.smith80@example.com ,7142137472,Y,
+David Hall,32.0,"98,000",24/04/2024, Boston ,david.hall51@example.com,832-407-2819,Y,
+Jon Clark,23.0,"$116,000",20/01/2022,Seattle,jon.clark30@example.com,2445227594,N,partner
+Jane Johnson,37.0,"$51,000",28/10/2023,San Francisco,jane.johnson24@example.com,451-165-1608,False,promo_2024
+Alice Williams,43.0,"86,000",07/13/2024,SEATTLE,alice.williams62@example.com,+1 (813) 207-2391,true,campaign_a
+Charlie Smith,66.0,110000,2020/07/15,DENVER,charlie.smith84@example.com,+1 (991) 966-9760,1,
+Bob Taylor,37.0,45000,09/11/2021, Boston ,bob.taylor38@example.com,+1 (263) 177-7442,y,friend_ref
+Emily Smyth,64.0," $147,000 ",2020/04/09,DENVER,emily.smyth27@example.com,+1 (029) 583-8508,0,
+Bob Jones,63.0,70000,2021/02/23,SAN-FRANCISCO,bob.jones10@example.com,+1 (163) 354-7154,Y,friend_ref
+Charlie Brown,31.0,"$63,000",09/05/2023, New York,charlie.brown44@example.com,2845718691,no,
+Jane Jones,37.0,"$88,000",2021/04/17,chicago,jane.jones15@example.com,4616160543,Y,friend_ref
+David Davis,22.0,141000,2021-02-06,new york ,david.davis59@example.com,940-697-2967,True,
+Sarah Williams,46.0,$115000 ,2022/12/23,new york,sarah.williams89@example.com,+1 (019) 255-3175,1,partner
+Jon Brown,39.0,,Mar 28 2023,boston,jon.brown62@example.com,6909414250,N,
+Michael Jones,33.0,"71,000",2024/10/14, Boston ,michael.jones66@example.com,435-859-9197,false,
+David Hall,66.0,$74000 ,2023/04/14,denver,DAVID.HALL23@EXAMPLE.COM,165-359-5539,Y,
+Sarah Jones,37.0," $52,000 ",15/12/2024,seattle,sarah.jones67@example.com,417-939-4314,no,
+Bob Hall,46.0," $63,000 ",2022-08-09,Denver,bob@,277-035-4766,0,partner
+Sarah Taylor,59.0,nan,10/28/2020, Austin ,sarah.taylor3@example.com,123,y,
+Jane Smith,66.0,"$48,000",10/23/2021,seattle,jane.smith6@example.com,+1 (474) 729-9055,True,
+Sarah Smith,40.0,114000,Mar 27 2022,CHICAGO,sarah.smith30@example.com,3884651903,True,
+Jon Williams,,146000,02/10/2022,New York,jon.williams47@example.com,417-733-4307,no,friend_ref
+Jon Miller,58.0,"$73,000",2024-07-15,Boston,jon.miller87@example.com,0802388369,y,campaign_a
+Emma Taylor,39.0,"$160,000",22/11/2024,chicago,emma.taylor45@example.com,+1 (286) 399-6240,N,
+Sarah Johnson,61.0,"$86,000",2024-01-20,new york ,sarah.johnson84@example.com,7286939539,no,
+Jessica Hall,33.0,"85,000",2022-09-22,austin,jessica.hall23@example.com,689-923-8585,yes,promo_2024
+Emily Hall,41.0,$84000 ,Mar 01 2024, Boston ,emily.hall35@example.com  ,+1 (870) 322-1775,false,friend_ref
+Sarah Smyth,28.0,$74000 ,2021-09-25,new york ,sarah.smyth8@example.com,9729575512,0,partner
+James Clark,,"$89,000",2023/07/14,boston,james.clark69@example.com,2746213345,Y,campaign_a
+David Jones,60.0," $86,000 ",10/24/2020,austin,david.jones39@example.com,5376378256,1,partner
+David Miller,53.0,45000,09/14/2020, Seattle ,david.miller7@example.com,9645115905,1,
+John Brown,61.0,"$90,000",01/26/2024,denver,john.brown89@example.com,638-285-0416,Y,promo_2024
+Emily Taylor,36.0," $67,000 ",2022/05/23,san francisco ,emily.taylor18@example.com,+1 (514) 874-9715,False,campaign_a
+Charlie Wilson,36.0,"155,000",09/28/2022,seattle,charlie.wilson74@example.com,9169535952,false,
+John Taylor,64.0,$118000 ,2021-02-04,Boston,john.taylor37@example.com,3609891050,1,promo_2024
+Sarah Clark,45.0," $91,000 ",05/22/2021, Austin ,sarah.clark46@example.com,1042084182,true,
+Jessica Davis,67.0,60000,02/10/2020,SEATTLE,jessica.davis59@example.com,+1 (707) 960-6169,false,friend_ref
+Jessica Wilson,45.0," $91,000 ",2021-08-15,chicago,jessica.wilson89@example.com,123,yes,friend_ref
+Emma Miller,44.0,"129,000",10/25/2020,New York,emma.miller47@example.com,6915734943,n,
+Charlie Taylor,68.0," $105,000 ",2023-01-04, Denver ,charlie.taylor81@example.com,+1 (113) 379-5233,true,
+Emma Smith,31.0," $107,000 ",2023/04/08,BOSTON,emma.smith98@example.com,8132208220,N,
+Charlie Smyth,57.0,157000,2024-06-16,SEATTLE,charlie.smyth98@example.com,2599002842,N,
+James Clark,37.0,131000,02/05/2021,denver,james.clark8@example.com,+1 (792) 517-3335,True,
+Jane Smith,61.0,$133000 ,07/18/2024,New York  ,JANE.SMITH37@EXAMPLE.COM,7006208212,1,
+Robert Clark,31.0,"$61,000",2021-12-11, Boston ,ROBERT.CLARK82@EXAMPLE.COM,496-895-0929,False,campaign_a
+Charlie Brown,44.0,"152,000",05/16/2020, Boston ,charlie.brown40@example.com,7563949046,true,
+James Jones,42.0," $62,000 ",2024/09/22, Austin ,james.jones39@example.com,+1 (893) 043-1784,False,
+James Miller,61.0,$107000 ,2021/12/25,BOSTON,james.miller95@example.com,+1 (224) 125-0383,true,
+Jane Williams,," $53,000 ",2023/06/07,DENVER,JANE.WILLIAMS7@EXAMPLE.COM,323-998-8773,yes,
+Michael Williams,56.0,"145,000",2023-04-06,BOSTON,michael.williams68@example.com,5108858998,no,campaign_a
+Jane Wilson,37.0,"$144,000",07/05/2023, New York,jane.wilson85@example.com,5534334971,true,
+Jessica Taylor,34.0,"$143,000",2020-10-21,boston,jessica.taylor88@example.com,3163324308,y,
+Emma Wilson,30.0,"160,000",2022/08/20,San Francisco,EMMA.WILSON77@EXAMPLE.COM,+1 (198) 272-4495,1,
+Emily Smyth,27.0," $144,000 ",08/17/2023,chicago,emily.smyth14@example.com,018-005-4402,y,
+David Johnson,,,07/25/2023,CHICAGO,david.johnson61@example.com,7384718458,y,
+Sarah Smyth,52.0,"$87,000",2020-03-20,seattle,sarah.smyth96@example.com,102-623-7050,N,campaign_a
+Jane Johnson,47.0,149000,2023-07-08,seattle,jane.johnson56@example.com,+1 (590) 365-3542,y,campaign_a
+David Miller,48.0,$106000 ,2020/08/10,AUSTIN,david@,+1 (522) 420-5964,true,promo_2024
+David Brown,63.0,"50,000",2022/09/20,san francisco,david.brown29@example.com,1565399521,Y,
+James Johnson,,$72000 ,Jan 23 2024,Chicago,missingdot@domain,3585583645,False,
+Sarah Hall,32.0,"$127,000",13/04/2022, Austin ,sarah.hall62@example.com,+1 (978) 507-8672,True,
+Michael Smith,60.0,"$58,000",22/04/2024,SEATTLE,michael.smith37@example.com  ,123,yes,campaign_a
+Jessica Taylor,57.0,$89000 ,07/06/2020,BOSTON,jessica.taylor6@example.com,+1 (130) 144-6419,False,campaign_a
+Jon Clark,22.0,"144,000",12/24/2021,new york , jon.clark6@example.com ,303-709-7184,0,
+Robert Williams,48.0,"146,000",20/06/2023,austin,robert.williams63@example.com,100-697-7400,n,
+Emily Clark,56.0,N/A,11/09/2020,BOSTON,emily.clark59@example.com,0102221268,yes,
+Jessica Hall,56.0,$138000 ,04/26/2024,New York,JESSICA.HALL93@EXAMPLE.COM,+1 (769) 871-0149,1,
+Jane Wilson,38.0,120000,2024-11-13,san francisco ,JANE.WILSON56@EXAMPLE.COM,0254496550,y,promo_2024
+Jessica Wilson,38.0,51000,06/20/2023,boston,jessica.wilson1@example.com,242-633-5231,0,
+Jon Clark,-3.0,"133,000",2024-11-05,san francisco ,jon.clark31@example.com,767-448-2287,yes,
+Jessica Brown,46.0,$155000 ,Mar 19 2023,SEATTLE,jessica.brown5@example.com,+1 (964) 991-0471,False,
+Bob Jones,44.0,"$136,000",2021/12/27, Boston ,bob.jones15@example.com,7893287322,false,
+Robert Wilson,60.0,$82000 ,06/21/2022, Boston ,robert.wilson83@example.com,002-143-6659,True,
+Alice Johnson,37.0,$94000 ,Mar 05 2024,SAN-FRANCISCO,alice.johnson47@example.com,4920398013,no,promo_2024
+Charlie Clark,41.0,"$59,000",2022-12-25,AUSTIN,charlie.clark82@example.com,1539428115,false,
+James Smyth,62.0,$92000 ,03/04/2024,austin,james.smyth9@example.com,810-094-4300,yes,campaign_a
+David Taylor,34.0," $151,000 ",28/07/2021,chicago,david.taylor22@example.com,6311431075,0,campaign_a
+Jon Brown,30.0,$48000 ,2022-12-13,denver,jon.brown37@example.com,3816742895,true,campaign_a
+Alice Wilson,54.0,"106,000",2022/06/27, Denver ,alice.wilson73@example.com,123,no,
+Sarah Taylor,52.0,86000,2022-04-19,Austin,sarah.taylor93@example.com,+1 (866) 269-2339,N,promo_2024
+Robert Clark,34.0,"155,000",23/07/2022,boston,robert.clark59@example.com,3125245870,no,
+Charlie Smyth,34.0,159000,2024-11-06,austin,charlie.smyth44@example.com,4438787171,n,
+Robert Clark,39.0,"143,000",2022/07/06,Seattle,robert.clark28@example.com,3316120992,N,campaign_a
+Jane Clark,36.0,"101,000",2020/12/19,BOSTON,JANE.CLARK96@EXAMPLE.COM,+1 (699) 128-5685,no,
+Jessica Taylor,27.0," $141,000 ",01/05/2022,san francisco ,jessica.taylor50@example.com  ,060-363-2351,Y,
+Jessica Jones,50.0," $75,000 ",08/03/2024,Austin,jessica.jones66@example.com,+1 (443) 007-4577,Y,partner
+Jessica Hall,28.0,"70,000",28/04/2022, Denver ,JESSICA.HALL91@EXAMPLE.COM,123,N,partner
+David Smith,67.0,"$55,000",2023/09/20, Austin ,david.smith48@example.com,+1 (326) 474-1412,true,
+David Wilson,46.0,"$45,000",22/11/2024,chicago,david.wilson1@example.com,+1 (638) 819-3927,False,
+Alice Wilson,60.0,97000,2020-02-28,Denver,alice.wilson60@example.com,0180867522,false,
+Michael Taylor,47.0,"$88,000",2023-08-07,san francisco ,michael.taylor27@example.com,7493135276,False,
+Emma Miller,30.0,$141000 ,13/02/2022, Boston ,emma.miller77@example.com,+1 (154) 836-2813,false,
+Alice Brown,59.0," $126,000 ",06/15/2023,Austin,alice.brown83@example.com,544-821-8739,y,campaign_a
+Michael Wilson,,"52,000",03/06/2020,AUSTIN,michael.wilson40@example.com,+1 (086) 569-9638,0,promo_2024
+Alice Brown,55.0,"160,000",2022/02/01,new york ,alice.brown48@example.com,2997665620,n,friend_ref
+Alice Miller,28.0,,2022/04/19,AUSTIN,alice.miller16@example.com,8200340935,Y,
+Emma Williams,35.0,$46000 ,2023/07/10,boston,emma.williams90@example.com,8478879788,Y,partner
+Sarah Hall,28.0,"$121,000",10/27/2023,CHICAGO,sarah.hall54@example.com,0692395108,N,friend_ref
+James Davis,56.0," $122,000 ",2024-05-05,BOSTON,james.davis3@example.com,+1 (503) 052-4114,0,campaign_a
+Jessica Smyth,58.0,$92000 ,Jan 08 2023,denver,JESSICA.SMYTH89@EXAMPLE.COM,929-704-5386,False,
+Emma Miller,34.0,125000,09/02/2023,San Francisco,emma.miller16@example.com,834-899-5312,false,
+John Brown,65.0,$72000 ,Mar 08 2022,New York,JOHN.BROWN93@EXAMPLE.COM,+1 (241) 471-8976,0,partner
+Sarah Clark,63.0,"$57,000",2020/08/05, Denver ,sarah.clark35@example.com  ,+1 (517) 507-9631,yes,campaign_a
+Sarah Miller,63.0,"$85,000",13/07/2024,Denver,sarah.miller62@example.com,0658686237,no,partner
+Jon Johnson,66.0,"$122,000",2023/07/24,new york,jon.johnson1@example.com,+1 (700) 227-9624,True,campaign_a
+Alice Smith,54.0,$50000 ,07/11/2022,Boston,alice.smith95@example.com,+1 (868) 498-7493,N,
+Jane Miller,,105000,2022/12/26,SEATTLE,jane.miller69@example.com,+1 (576) 530-9246,True,
+Jane Johnson,38.0,$65000 ,25/05/2023,SAN-FRANCISCO,jane.johnson89@example.com,0945573149,y,campaign_a
+Emma Davis,65.0,$52000 ,02/01/2020,Austin,emma.davis33@example.com,8641793996,Y,
+James Taylor,34.0,$149000 ,2024/09/07,denver,james.taylor67@example.com,581-738-6816,yes,
+Jessica Clark,36.0,"91,000",2020-10-20,seattle,jessica.clark49@example.com,960-334-2995,N,
+Emily Clark,50.0,$103000 ,15/07/2024,austin, emily.clark90@example.com ,+1 (905) 974-6899,n,campaign_a
+John Clark,29.0,"75,000",2021/05/18,austin,john.clark64@example.com,884-919-8661,n,partner
+Jane Brown,44.0,$63000 ,2024-06-02,AUSTIN,jane.brown60@example.com,4385800999,N,
+James Hall,26.0,"$123,000",2022/09/25, Chicago ,james.hall96@example.com,+1 (754) 345-3649,yes,
+Robert Taylor,31.0,$84000 ,08/06/2020,SEATTLE,plainaddress,+1 (027) 507-6976,True,campaign_a
+Jon Brown,60.0,$59000 ,2024-02-05,chicago, jon.brown64@example.com ,699-155-8593,y,campaign_a
+Charlie Jones,28.0," $113,000 ",2022-05-25, Austin ,charlie.jones25@example.com,+1 (951) 769-9330,1,
+Sarah Smith,49.0,"$135,000",27/07/2020,Austin,sarah.smith53@example.com,1287408117,False,friend_ref
+Jessica Wilson,50.0," $148,000 ",2024/10/25,San Francisco,jessica.wilson18@example.com,3028405218,True,promo_2024
+Sarah Smyth,56.0," $112,000 ",2023-06-09,san francisco,sarah.smyth71@example.com,0938654719,yes,campaign_a
+Bob Wilson,,"64,000",12/02/2020, Austin ,bob.wilson51@example.com,4461501235,1,
+John Jones,45.0,$134000 ,16/06/2023,NEW-YORK,john.jones61@example.com,+1 (919) 474-3729,n,
+Jane Smyth,,$62000 ,2023-05-16,BOSTON,jane.smyth98@example.com,432-111-9026,0,
+Emily Wilson,22.0,"113,000",12/05/2020,new york ,emily.wilson32@example.com,0346332874,1,partner
+David Wilson,57.0,N/A,09/19/2022,New York  ,david.wilson90@example.com,+1 (575) 015-4385,Y,
+Emma Davis,28.0," $157,000 ",2024-02-12, Seattle ,emma.davis38@example.com,995-417-1006,1,
+Michael Wilson,43.0,$156000 ,2021/08/26, Chicago ,michael.wilson55@example.com,5990234423,y,
+David Brown,63.0,$84000 ,17/09/2021, Seattle ,david.brown52@example.com,+1 (053) 315-1313,no,promo_2024
+Jane Davis,51.0,"118,000",24/03/2023, Seattle ,jane.davis30@example.com,1761968225,true,promo_2024
+Alice Clark,41.0,None,2022-08-09, Boston ,alice.clark58@example.com,9617565779,True,campaign_a
+Bob Johnson,,87000,22/10/2020,Chicago,bob.johnson38@example.com,+1 (863) 484-0161,Y,campaign_a
+Sarah Smyth,53.0,"89,000",02/27/2020, Chicago ,sarah.smyth49@example.com,164-157-3376,False,
+Bob Smyth,,N/A,2024-06-16,BOSTON,bob.smyth85@example.com,1495149558,1,
+Jessica Davis,55.0,nan,2021-09-17,san francisco,jessica.davis49@example.com,2723099070,true,
+Alice Smith,,"$137,000",2024-10-02,Boston,alice.smith66@example.com,+1 (027) 632-7223,1,campaign_a
+John Brown,24.0,51000,12/04/2023,denver,john.brown42@example.com,549-305-3973,Y,partner
+Bob Johnson,67.0,,15/12/2024,Austin,BOB.JOHNSON60@EXAMPLE.COM,1431641199,1,
+John Clark,33.0,$50000 ,25/09/2021,denver,john.clark22@example.com,5799389594,y,
+Emily Davis,61.0,$90000 ,04/06/2022,CHICAGO,emily.davis66@example.com,956-383-6766,N,
+Jane Johnson,66.0,108000,11/25/2021,Boston,jane.johnson23@example.com,+1 (835) 457-4988,1,friend_ref
+Michael Hall,35.0,,12/08/2022,SAN-FRANCISCO,michael.hall23@example.com,734-660-6899,N,
+Jon Jones,56.0,N/A,2020-04-27, Austin , jon.jones21@example.com ,+1 (395) 512-1698,True,
+Bob Smyth,36.0,"97,000",05/09/2020,chicago,bob.smyth26@example.com  ,0451967877,no,campaign_a
+James Taylor,33.0,$67000 ,06/12/2021,new york , james.taylor54@example.com ,+1 (693) 105-7197,True,
+Bob Jones,57.0,"100,000",06/01/2023,chicago,bob.jones43@example.com  ,9309998689,0,partner
+Emma Taylor,58.0," $60,000 ",2022/09/27,austin,emma.taylor35@example.com,1900241551,1,partner
+Alice Jones,30.0," $149,000 ",2024/07/14,san francisco ,alice.jones65@example.com,8584311621,no,
+Sarah Brown,47.0,132000,02/01/2021,DENVER, sarah.brown46@example.com ,3027596088,False,
+Alice Jones,34.0,117000,2022-03-24, Denver ,alice.jones22@example.com,123,true,
+Sarah Hall,41.0,"$82,000",01/18/2022,Boston,sarah.hall2@example.com,+1 (474) 296-3641,1,
+Jane Jones,33.0," $72,000 ",01/28/2023, Boston ,jane.jones17@example.com,174-425-3968,1,
+Jane Smith,32.0,$145000 ,09/02/2023,Seattle,jane.smith99@example.com,7020979096,Y,
+Jon Smyth,50.0,130000,2021/04/16, Austin ,jon.smyth1@example.com  ,+1 (377) 587-2537,Y,
+Alice Williams,250.0," $93,000 ",05/15/2023,San Francisco,alice.williams9@example.com,1151968394,y,
+Emily Miller,23.0," $151,000 ",04/21/2020,San Francisco,emily.miller89@example.com,5653667136,false,
+Bob Jones,35.0,"86,000",09/22/2022,san francisco ,bob.jones93@example.com,+1 (799) 349-6577,Y,
+Jane Smyth,180.0,100000,2020-03-07,BOSTON,jane.smyth42@example.com,478-307-5016,n,promo_2024
+Bob Smyth,60.0,$70000 ,15/03/2022,Denver,bob.smyth94@example.com,6454367687,1,
+Jessica Johnson,,"133,000",2021/04/05,AUSTIN,jessica.johnson79@example.com,+1 (821) 702-6719,False,
+Jon Wilson,49.0,"$98,000",09/10/2021,Chicago,JON.WILSON89@EXAMPLE.COM,8228795614,1,
+Emily Jones,68.0," $102,000 ",01/18/2024,seattle, emily.jones6@example.com ,123,Y,
+Alice Wilson,66.0,"57,000",2024-11-05, Boston ,alice.wilson60@example.com,+1 (335) 823-3989,N,
+Alice Clark,37.0,$129000 ,Mar 15 2024,DENVER,alice.clark50@example.com,2360842296,false,
+Bob Clark,23.0,"$64,000",09/03/2023,CHICAGO,bob.clark87@example.com,499-198-7202,yes,campaign_a
+Alice Clark,59.0,"$59,000",14/10/2023,San Francisco,alice@,0749504432,False,
+Emily Smith,29.0,"$97,000",2023/10/07,SAN-FRANCISCO,emily.smith23@example.com  ,8516323813,0,campaign_a
+Jon Smith,48.0," $87,000 ",02/23/2022,san francisco,jon.smith17@example.com,8385163578,true,partner
+Jessica Wilson,65.0,"$52,000",2020-03-27,CHICAGO,jessica.wilson44@example.com,+1 (511) 858-1101,n,campaign_a
+Alice Jones,22.0,"$79,000",28/02/2024,BOSTON,alice.jones89@example.com,+1 (167) 660-2716,True,campaign_a
+Jessica Davis,61.0,"113,000",2022/08/22,SEATTLE,jessica.davis96@example.com,+1 (047) 308-0282,N,
+Bob Wilson,41.0,47000,2022/05/13,SAN-FRANCISCO,bob.wilson69@example.com,5963490019,n,
+Charlie Smith,64.0,"$125,000",Jan 15 2021,NEW-YORK,charlie.smith50@example.com  ,166-846-4820,true,promo_2024
+Michael Smyth,36.0,77000,2020/06/12,SEATTLE,michael.smyth19@example.com,7213963620,Y,campaign_a
+Jon Davis,61.0,None,2020/12/26,boston,jon.davis55@example.com,637-218-5893,N,promo_2024
+James Brown,66.0,"150,000",06/13/2023,Austin,james.brown50@example.com,1656667157,no,
+Emma Smith,," $112,000 ",2021/06/19,new york,emma.smith63@example.com,123,N,friend_ref
+Alice Jones,48.0," $100,000 ",01/27/2021, Denver ,alice.jones27@example.com  ,9785321013,n,
+John Brown,48.0," $84,000 ",2020-02-10,New York,john.brown44@example.com,+1 (257) 870-9095,0,promo_2024
+Bob Miller,60.0," $59,000 ",09/14/2021,san francisco,bob.miller68@example.com,2696163677,false,
+David Hall,66.0,57000,2022/12/18, Boston ,david.hall70@example.com  ,123,True,partner
+Charlie Jones,56.0," $140,000 ",2024/11/27,NEW-YORK,charlie.jones57@example.com,5013919387,no,
+Jane Smith,64.0,154000,24/09/2021,new york ,jane.smith70@example.com,4046247863,y,
+Emily Johnson,58.0,nan,2022/05/10,austin,emily.johnson84@example.com,3210954968,Y,
+James Davis,68.0," $127,000 ",2022/07/15,Seattle,james.davis9@example.com,+1 (511) 035-6257,yes,promo_2024
+Jane Wilson,59.0,88000,2020-01-26,NEW-YORK,jane.wilson98@example.com,5663057275,y,
+Jon Davis,58.0,"86,000",04/01/2023,chicago,jon.davis83@example.com,+1 (072) 032-4893,Y,
+Emma Jones,46.0,114000,2021-03-09,AUSTIN,emma.jones98@example.com,6898807757,false,
+Emily Hall,27.0,"119,000",15/03/2022, Austin ,emily.hall34@example.com,+1 (985) 165-2287,no,
+Emma Davis,26.0,$116000 ,2023/08/10,SEATTLE,emma.davis53@example.com,1031887277,1,partner
+Emma Clark,22.0,"$134,000",08/18/2022, Boston ,emma.clark52@example.com,+1 (634) 651-8651,no,
+Jon Clark,61.0,$152000 ,Jan 18 2024,denver,jon.clark85@example.com,146-601-7059,N,
+Robert Johnson,38.0,160000,03/23/2022,san francisco,robert.johnson92@example.com,351-683-2022,n,promo_2024
+John Johnson,24.0,113000,11/11/2023,New York  ,john.johnson47@example.com,432-823-9132,Y,
+David Taylor,59.0," $46,000 ",2022/07/20, Denver ,david.taylor27@example.com,758-456-2713,true,
+Sarah Wilson,68.0,N/A,2023-07-27, Chicago ,sarah.wilson74@example.com,0626465889,true,partner
+Alice Smyth,24.0,$67000 ,2022-10-08,SAN-FRANCISCO,alice.smyth76@example.com,220-215-1285,false,
+Jon Hall,22.0,,08/16/2023, Austin ,jon.hall10@example.com,+1 (322) 607-3478,1,
+Bob Wilson,26.0,"149,000",04/08/2021,CHICAGO,bob.wilson33@example.com,7305858219,False,partner
+Michael Johnson,65.0,"55,000",17/06/2022,SAN-FRANCISCO,michael.johnson95@example.com,078-141-2570,0,friend_ref
+Jessica Brown,52.0,$122000 ,2020-02-08, Chicago ,jessica.brown48@example.com,6873102426,1,campaign_a
+David Wilson,22.0,"46,000",09/22/2022, Chicago , david.wilson65@example.com ,+1 (275) 027-1926,yes,
+Michael Davis,57.0,,07/24/2023,denver,michael.davis73@example.com  ,959-901-9643,1,
+Sarah Jones,29.0,$110000 ,2020-11-02,Denver, sarah.jones6@example.com ,0532208939,True,
+John Brown,22.0,$81000 ,Mar 09 2024,AUSTIN,john.brown46@example.com,1173906650,True,
+Robert Miller,34.0,"47,000",01/05/2022,Denver,bad@@domain.com,2705241694,true,
+David Miller,68.0," $97,000 ",05/06/2020,AUSTIN,not_an_email,123,0,
+James Johnson,64.0,"133,000",14/08/2021,san francisco ,james.johnson83@example.com,3345015417,1,partner
+Jon Smith,60.0," $60,000 ",03/21/2023,Boston,jon.smith64@example.com,3348914026,n,
+Charlie Hall,,None,08/25/2022, Chicago ,charlie.hall59@example.com,+1 (318) 382-3708,True,campaign_a
+John Smyth,54.0,160000,10/09/2020,boston,john.smyth79@example.com,+1 (457) 017-7337,1,
+David Smith,53.0," $105,000 ",2021-02-21, Chicago ,david.smith69@example.com,7756999060,1,
+Charlie Miller,57.0,"118,000",2020/12/01,Austin,charlie.miller41@example.com,5830975336,y,
+Sarah Miller,64.0,$127000 ,07/07/2024,Seattle,sarah.miller41@example.com,642-206-9925,yes,
+Jessica Jones,51.0,"125,000",2022-12-10,Seattle,jessica.jones93@example.com  ,+1 (534) 883-1927,0,partner
+Michael Williams,62.0," $62,000 ",2020/09/03,Chicago,michael.williams85@example.com,771-103-4020,no,
+Charlie Davis,26.0," $126,000 ",2020-01-26, Denver ,charlie.davis4@example.com,+1 (133) 021-4890,no,friend_ref
+Jessica Clark,57.0,"$157,000",Mar 15 2024,seattle,jessica.clark19@example.com,+1 (764) 561-8468,N,friend_ref
+Alice Miller,62.0,58000,2024-08-24,CHICAGO,alice.miller78@example.com,0833826561,False,
+Jon Johnson,29.0," $153,000 ",Mar 24 2024,AUSTIN,jon.johnson58@example.com,8665748659,0,
+Emma Williams,24.0," $97,000 ",21/04/2021,Boston,emma.williams61@example.com,9347412678,0,
+Jessica Wilson,,"91,000",07/08/2020, Chicago ,JESSICA.WILSON9@EXAMPLE.COM,8789288022,0,
+James Williams,65.0,,2024-12-03,new york,james.williams54@example.com,154-344-9197,True,campaign_a
+Michael Hall,32.0,112000,07/08/2024,AUSTIN,michael.hall26@example.com,123,False,
+Michael Clark,31.0,$92000 ,2023-08-02,Austin,MICHAEL.CLARK87@EXAMPLE.COM,+1 (171) 045-9992,no,promo_2024
+Jane Johnson,63.0,"$85,000",2021-05-13,new york ,jane.johnson82@example.com,1741465545,n,campaign_a
+Charlie Taylor,61.0,$128000 ,01/04/2023, New York,charlie.taylor49@example.com,4865007443,Y,
+Sarah Smyth,23.0,$128000 ,2024/07/28, Austin , sarah.smyth63@example.com ,+1 (414) 524-4864,false,
+John Taylor,26.0,"$80,000",20/04/2023,New York  ,john.taylor77@example.com,6513271004,1,campaign_a
+James Williams,68.0," $57,000 ",11/01/2021, Seattle ,JAMES.WILLIAMS7@EXAMPLE.COM,3392362593,N,promo_2024
+Robert Taylor,30.0,"140,000",14/01/2020,SAN-FRANCISCO, robert.taylor31@example.com ,+1 (924) 516-7917,N,
+John Davis,31.0,135000,08/02/2024,Seattle,john.davis47@example.com,3562872450,N,
+Bob Smyth,49.0," $113,000 ",03/03/2024,CHICAGO,bob.smyth38@example.com,1636297038,N,partner
+Alice Johnson,30.0,$154000 ,28/08/2021,boston,ALICE.JOHNSON51@EXAMPLE.COM,+1 (414) 528-7847,true,
+Robert Smyth,26.0,None,2024-05-22,AUSTIN,robert.smyth50@example.com,+1 (532) 932-4448,false,
+Sarah Jones,60.0,85000,2023-03-23,Chicago,sarah.jones96@example.com,6625016220,no,
+Jessica Brown,59.0,"$99,000",17/03/2022,SEATTLE,jessica.brown1@example.com,208-082-0780,yes,
+Jane Jones,-10.0,70000,2022-08-19,San Francisco,jane.jones28@example.com,929-902-5100,False,
+James Johnson,58.0," $160,000 ",06/26/2021, Denver ,james.johnson28@example.com,123,0,promo_2024
+Emma Smyth,42.0,"$93,000",09/18/2024, Denver ,emma.smyth74@example.com,+1 (851) 512-2866,False,
+Robert Davis,28.0,59000,Jan 08 2024, Boston ,robert.davis38@example.com,737-259-0125,N,
+James Williams,66.0,$129000 ,02/11/2023,boston,james.williams85@example.com,959-957-1947,0,promo_2024
+Robert Clark,47.0,160000,Mar 04 2024,Boston,ROBERT.CLARK23@EXAMPLE.COM,155-886-6314,no,
+Bob Johnson,55.0,124000,2024-05-20,Denver,bob.johnson80@example.com,+1 (595) 173-3666,n,
+James Davis,66.0,"$114,000",2020/02/01,Chicago,james.davis32@example.com,432-654-9518,False,
+Emily Clark,29.0,"156,000",2023-10-18, Chicago ,emily.clark83@example.com,948-930-4940,yes,
+Charlie Miller,34.0,"159,000",16/07/2020,Seattle,charlie.miller50@example.com,307-505-9990,no,
+Emma Smyth,45.0,147000,2024-03-27,new york,emma.smyth70@example.com,7494558393,1,
+Robert Jones,54.0,$63000 ,2024-09-17,chicago,robert.jones1@example.com,123,Y,promo_2024
+Emma Hall,42.0," $112,000 ",2020-02-21,austin,emma.hall22@example.com,1518078442,yes,
+Jessica Clark,42.0,68000,05/28/2022,SAN-FRANCISCO,jessica.clark70@example.com,+1 (951) 961-4990,Y,promo_2024
+Robert Taylor,41.0,"99,000",2022-03-27,NEW-YORK,robert.taylor54@example.com,+1 (973) 907-6667,true,friend_ref
+John Williams,22.0,160000,04/02/2024,NEW-YORK,JOHN.WILLIAMS36@EXAMPLE.COM,123,no,
+Jane Davis,60.0,"90,000",Jan 03 2023, New York,jane.davis81@example.com,6558132613,0,promo_2024
+Jon Clark,30.0,"$52,000",28/06/2021,denver,jon.clark6@example.com,+1 (674) 071-8533,1,
+Michael Williams,57.0,"88,000",09/09/2020,CHICAGO,michael.williams31@example.com,+1 (152) 964-5871,False,
+John Williams,57.0,"$110,000",04/01/2023,san francisco ,john.williams11@example.com,+1 (557) 412-5121,N,
+John Clark,41.0,134000,2022/08/14, New York,john.clark75@example.com,5367117120,0,promo_2024
+Emily Davis,61.0,"67,000",05/01/2020,CHICAGO,EMILY.DAVIS38@EXAMPLE.COM,1664333519,no,
+Bob Johnson,32.0,114000,2024-11-17,Chicago,bob.johnson86@example.com,1241182449,true,
+Bob Smith,22.0,61000,2021/12/15,New York  ,not_an_email,2805982620,yes,friend_ref
+Emily Williams,48.0,"140,000",26/03/2021,Boston,emily@,6342160733,n,
+Emily Williams,39.0,$110000 ,2024-06-01, Austin ,emily.williams34@example.com,401-965-5698,yes,promo_2024
+Michael Wilson,64.0,124000,12/10/2020,boston,michael.wilson86@example.com,4823662994,n,
+James Miller,41.0,$119000 ,2021/08/18, Chicago ,james.miller45@example.com,6753396360,1,
+Emily Clark,59.0,$57000 ,2020-09-15,san francisco,emily.clark93@example.com,2174596158,0,promo_2024
+Sarah Smith,49.0,"$142,000",03/23/2023,SAN-FRANCISCO,sarah.smyth4@example.com,+1 (455) 623-8692,1,friend_ref
+Emma Taylor,38.0,$160000 ,18/11/2022,san francisco ,emma.taylor10@example.com,9464743671,N,
+Jessica Clark,-3.0,$140000 ,04/20/2022, Austin ,jessica.clark29@example.com,2104709521,n,
+Michael Jones,52.0,82000,03/08/2020, Seattle ,michael.jones97@example.com,685-160-4817,1,campaign_a
+Jon Clark,57.0,"123,000",2020/11/27,san francisco,jon.clark90@example.com,2004711382,N,partner
+Sarah Hall,53.0,"$80,000",2022/04/15,boston,sarah.hall31@example.com  ,5850643171,yes,
+Charlie Williams,35.0,"149,000",2022-03-26,san francisco , charlie.williams36@example.com ,+1 (842) 102-0539,yes,
+David Wilson,45.0,$58000 ,2024-04-20,New York  ,david.wilson94@example.com,8470076617,false,promo_2024

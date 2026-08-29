@@ -60,21 +60,21 @@ export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps)
     <motion.div
       initial={{ opacity: 0, y: -10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="rounded-xl border border-zinc-200 bg-white theme-dark:border-zinc-800 theme-dark:bg-[#141416] p-4 shadow-sm"
+      className="rounded-2xl border border-[#43483f] bg-[#1e201d] p-4 shadow-sm"
     >
       {/* Compact bar */}
       <div className="flex flex-wrap items-center gap-3">
         {/* Date range presets */}
-        <div className="flex items-center gap-1 bg-zinc-100 theme-dark:bg-zinc-900 rounded-lg p-0.5 border border-zinc-200 theme-dark:border-zinc-800">
-          <Calendar size={12} className="text-zinc-400 ml-2" />
+        <div className="flex items-center gap-1 bg-[#1a1c19] rounded-xl p-0.5 border border-[#43483f]">
+          <Calendar size={12} className="text-[#8d9287] ml-2" />
           {(config.date_presets || ["7d", "30d", "3mo", "1yr"]).map((preset) => (
             <button
               key={preset}
               onClick={() => setDateRange(preset)}
-              className={`px-2.5 py-1 rounded-md text-[10px] font-bold transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all cursor-pointer ${
                 dateRange === preset
-                  ? "bg-white text-zinc-900 border border-zinc-250 shadow-sm theme-dark:bg-zinc-800 theme-dark:text-white theme-dark:border-zinc-700"
-                  : "text-zinc-500 hover:text-zinc-900 theme-dark:text-zinc-400 theme-dark:hover:text-white"
+                  ? "bg-[#9fbf8f] text-[#1c3713] font-semibold shadow-sm"
+                  : "text-[#c3c8bc] hover:text-[#e3e3dd]"
               }`}
             >
               {DATE_PRESET_LABELS[preset] || preset}
@@ -90,8 +90,8 @@ export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps)
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search data..."
-            className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs text-zinc-900
-                       placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-600/25 dark:focus:ring-blue-400/25 theme-dark:bg-zinc-900 theme-dark:border-zinc-800 theme-dark:text-white transition"
+            className="w-full pl-8 pr-3 py-1.5 rounded-full bg-[#1a1c19] border border-[#43483f] text-xs text-[#e3e3dd]
+                       placeholder-[#8d9287] focus:outline-none focus:border-[#9fbf8f] transition"
           />
         </div>
 
@@ -99,13 +99,13 @@ export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps)
         {config.category_options.length > 1 && (
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-zinc-200
-                       text-[10px] font-bold text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 theme-dark:bg-zinc-900 theme-dark:border-zinc-800 theme-dark:text-zinc-450 theme-dark:hover:text-white transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1e201d] border border-[#43483f]
+                       text-[10px] font-bold text-[#c3c8bc] hover:text-[#e3e3dd] hover:bg-[#292a27] transition cursor-pointer"
           >
             <Filter size={10} />
             Filters
             {selectedCategories[0] !== "All" && (
-              <span className="w-4 h-4 rounded-full bg-blue-600 text-[8px] text-white flex items-center justify-center font-bold theme-dark:bg-blue-500">
+              <span className="w-4 h-4 rounded-full bg-[#9fbf8f] text-[8px] text-[#1c3713] flex items-center justify-center font-extrabold">
                 {selectedCategories.length}
               </span>
             )}
@@ -116,15 +116,15 @@ export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps)
         <div className="flex items-center gap-2 ml-auto">
           <button
             onClick={handleReset}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[10px] font-bold text-zinc-500
-                       hover:text-zinc-900 hover:bg-zinc-50 theme-dark:text-zinc-400 theme-dark:hover:text-white theme-dark:hover:bg-zinc-800 transition cursor-pointer"
+            className="flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[10px] font-bold text-[#c3c8bc]
+                       hover:text-[#e3e3dd] hover:bg-[#292a27] transition cursor-pointer"
           >
             <RotateCcw size={10} />
             Reset
           </button>
           <button
             onClick={handleApply}
-            className="flex items-center gap-1 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-500 dark:hover:bg-blue-650
+            className="flex items-center gap-1 px-4 py-1.5 rounded-full bg-[#9fbf8f] hover:bg-[#badba9] text-[#1c3713]
                        text-[10px] font-bold transition cursor-pointer shadow-sm"
           >
             <Check size={10} />
@@ -139,18 +139,18 @@ export default function SwarmFilterBar({ config, onApply }: SwarmFilterBarProps)
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
-          className="mt-3 pt-3 border-t border-zinc-200 theme-dark:border-zinc-800"
+          className="mt-3 pt-3 border-t border-[#43483f]"
         >
-          <div className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wide mb-2">Categories</div>
+          <div className="text-[10px] font-semibold text-[#8d9287] uppercase tracking-wide mb-2">Categories</div>
           <div className="flex flex-wrap gap-2">
             {config.category_options.map((cat) => (
               <button
                 key={cat}
                 onClick={() => handleCategoryToggle(cat)}
-                className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-[10px] font-medium transition-all cursor-pointer ${
                   selectedCategories.includes(cat)
-                    ? "bg-blue-500/10 text-blue-600 border border-blue-500/20 theme-dark:text-blue-450"
-                    : "text-zinc-500 bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 theme-dark:bg-zinc-900 theme-dark:border-zinc-800 theme-dark:text-zinc-400 theme-dark:hover:bg-zinc-800"
+                    ? "bg-[#9fbf8f]/20 text-[#badba9] border border-[#9fbf8f]/40 font-semibold"
+                    : "text-[#c3c8bc] bg-[#1a1c19] border border-[#43483f] hover:bg-[#292a27]"
                 }`}
               >
                 {cat}

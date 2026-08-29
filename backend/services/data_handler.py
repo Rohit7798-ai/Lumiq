@@ -1,7 +1,11 @@
 import pandas as pd
 from services.code_executor import clean_value
 from services.csv_utils import smart_read_csv
-from services.schema_cache import get_cached_schema, set_cached_schema, get_cached_preview, set_cached_preview
+from services.schema_cache import (
+    get_cached_schema, set_cached_schema,
+    get_cached_preview, set_cached_preview,
+    get_cached_profile, set_cached_profile
+)
 
 
 def _is_hashable_series(series: pd.Series) -> bool:
@@ -118,7 +122,12 @@ def _profile_dataset_for_llm(file_path: str) -> str:
     """
     Profile the dataset to extract column list, dtypes, and up to 5 unique values
     for categorical columns to prevent filter hallucinations.
+    Cached by (file_path, mtime).
     """
+    cached = get_cached_profile(file_path)
+    if cached is not None:
+        return cached
+
     try:
         # ponytail: 500 rows is enough to profile dtypes and sample categoricals.
         df = smart_read_csv(file_path, nrows=500)
@@ -140,7 +149,9 @@ def _profile_dataset_for_llm(file_path: str) -> str:
             else:
                 val_str = ""
             lines.append(f"  - Column: '{col}' | Dtype: {col_dtype}{val_str}")
-        return "\n".join(lines)
+        result = "\n".join(lines)
+        set_cached_profile(file_path, result)
+        return result
     except Exception as e:
         return f"Error profiling dataset: {str(e)}"
 

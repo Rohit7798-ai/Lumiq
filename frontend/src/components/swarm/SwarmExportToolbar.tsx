@@ -102,12 +102,12 @@ export default function SwarmExportToolbar({ dashboardRef, filename, onExportCSV
         <button
           key={label}
           onClick={onClick}
-          className="group flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-zinc-200
-                     hover:bg-zinc-50 theme-dark:bg-zinc-900 theme-dark:border-zinc-800 theme-dark:hover:bg-zinc-800 transition-all cursor-pointer shadow-sm"
+          className="group flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1a1c19] border border-[#43483f]
+                     hover:border-[#9fbf8f]/50 hover:bg-[#292a27]/50 transition-all cursor-pointer shadow-sm"
           title={`Export as ${label}`}
         >
-          <Icon size={12} className="text-zinc-500 theme-dark:text-zinc-400 transition-transform group-hover:scale-105" />
-          <span className="text-[10px] font-bold text-zinc-550 group-hover:text-zinc-900 theme-dark:text-zinc-400 theme-dark:group-hover:text-white transition">{label}</span>
+          <Icon size={12} className="text-[#8d9287] group-hover:text-[#9fbf8f] transition-transform group-hover:scale-105" />
+          <span className="text-[10px] font-semibold text-[#c3c8bc] group-hover:text-[#e3e3dd] transition">{label}</span>
         </button>
       ))}
     </motion.div>

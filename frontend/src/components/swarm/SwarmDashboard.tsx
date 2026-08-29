@@ -43,26 +43,26 @@ export default function SwarmDashboard({ config, filename, onFollowUp }: SwarmDa
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4
-                   p-5 rounded-lg border border-zinc-200 bg-white theme-dark:border-zinc-800 theme-dark:bg-[#141416] shadow-sm"
+                   p-5 rounded-2xl border border-[#43483f] bg-[#1e201d] shadow-sm"
       >
         <div className="space-y-1">
-          <h1 className="text-base font-semibold text-zinc-900 theme-dark:text-white tracking-tight">
+          <h1 className="text-base font-semibold text-[#e3e3dd] tracking-tight">
             {config.header.title}
           </h1>
           {config.header.subtitle && (
-            <p className="text-xs text-zinc-550 theme-dark:text-zinc-400 max-w-xl leading-relaxed line-clamp-2">
+            <p className="text-xs text-[#c3c8bc] max-w-xl leading-relaxed line-clamp-2">
               {config.header.subtitle}
             </p>
           )}
           <div className="flex items-center gap-3 mt-1.5">
-            <span className="text-[10px] text-zinc-400 theme-dark:text-zinc-500 flex items-center gap-1">
+            <span className="text-[10px] text-[#8d9287] flex items-center gap-1">
               <Clock size={10} />
               {config.header.date_generated
                 ? new Date(config.header.date_generated).toLocaleString()
                 : "Just now"}
             </span>
-            <span className="text-[10px] text-zinc-400 theme-dark:text-zinc-500">
-              Source: <span className="text-zinc-700 theme-dark:text-zinc-350 font-mono">{config.header.data_source}</span>
+            <span className="text-[10px] text-[#8d9287]">
+              Source: <span className="text-[#c3c8bc] font-mono">{config.header.data_source}</span>
             </span>
           </div>
         </div>
@@ -71,13 +71,13 @@ export default function SwarmDashboard({ config, filename, onFollowUp }: SwarmDa
           {/* Theme toggle */}
           <button
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            className="p-2 rounded-lg bg-zinc-50 border border-zinc-200 hover:bg-zinc-100 theme-dark:bg-zinc-800 theme-dark:border-zinc-700 theme-dark:hover:bg-zinc-700 transition cursor-pointer group"
+            className="p-2 rounded-xl bg-[#1a1c19] border border-[#43483f] hover:border-[#9fbf8f]/50 transition cursor-pointer group"
             title={`Switch to ${isDark ? "light" : "dark"} mode`}
           >
             {isDark ? (
-              <Sun size={14} className="text-amber-500 group-hover:rotate-180 transition-transform duration-500" />
+              <Sun size={14} className="text-[#e3c283] group-hover:rotate-180 transition-transform duration-500" />
             ) : (
-              <Moon size={14} className="text-blue-500 group-hover:rotate-180 transition-transform duration-500" />
+              <Moon size={14} className="text-[#9fbf8f] group-hover:rotate-180 transition-transform duration-500" />
             )}
           </button>
 
